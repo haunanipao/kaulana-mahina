@@ -6,7 +6,7 @@ interface MoonVisualProps {
   index: number;
 }
 
-const MoonVisual = ({ illumination, index }: MoonVisualProps) => {
+export const MoonVisual = ({ illumination, index }: MoonVisualProps) => {
   const isWaxing = index <= 15;
   const imagePath = "/kamahina.png";
 
