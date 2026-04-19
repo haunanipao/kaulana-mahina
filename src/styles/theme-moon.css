@@ -4,6 +4,12 @@
 
 :root {
   /* brand colours */
+
+  --moon-bg: #050505;
+  --moon-gold: #f59e0b;
+  --moon-silver: #a1a1aa;
+  --moon-accent: #3f3f46;
+
   --bg: #210635;            /* Dark Purple */
   --bgAlt: #0D0A20;         /* Darker Purple */
   --primary: #DC7FE0;       /* Plum Purple */
@@ -26,7 +32,7 @@
 @layer components {
     /* Headings / Eye-Candy */
     .font-brand {
-    font-family: 'Fraunces', serif;
+    font-family: 'Montserrat Alternates', sans-serif;
   }
     /* Buttons / Nav / Labels */
     .font-ui {

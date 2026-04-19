@@ -17,7 +17,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6 font-sans">
       <header className="text-center mb-16">
-        <h2 className="text-[12px] uppercase tracking-[0.6em] text-zinc-500 mb-4">
+        <h2 className="text-1xl uppercase tracking-[0.5em] text-zinc-300 mb-4">
           Kaulana Mahina | Hawaiian Lunar Calendar
         </h2>
         <p className="text-7xl font-extralight tracking-tighter">
