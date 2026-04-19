@@ -2,3 +2,17 @@ node_modules
 dist
 .DS_Store
 .env
+src/components/ui
+src/components/Button.tsx
+src/components/Logo.tsx
+src/components/Navigation.tsx
+src/data/portfolioData.tsx
+src/sections/Contact.tsx
+src/sections/Footer.tsx
+src/sections/Hero.tsx
+src/sections/MyArt.tsx
+src/assets/rangitoto2026.png
+styles/animations.ts
+styles/fonts.css
+styles/theme-dsn.css
+README.md
