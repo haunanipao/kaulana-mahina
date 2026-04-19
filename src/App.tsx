@@ -40,19 +40,19 @@ export default function App() {
         </div> 
         */}
         
-        <div className="h-[5px] w-full bg-zinc-900 overflow-hidden">
+        {/* <div className="h-[5px] w-full bg-zinc-900 overflow-hidden">
           <div 
             className="h-full bg-zinc-400 transition-all duration-1000" 
             style={{ width: `${(index / 30) * 100}%` }}
           />
-        </div>
+        </div> */}
       </div>
 
-      <div className="mt-20 flex flex-col items-center gap-6">
+      {/* <div className="mt-20 flex flex-col items-center gap-6">
         <span className="text-zinc-700 text-[10px] uppercase tracking-[0.4em]">
           Current Moon until moonset at: {moonsetTime || "18:00"} NZST
         </span>
-      </div>
+      </div> */}
 
     </div>
   );
