@@ -37,7 +37,7 @@ export const Hero = () => {
           {currentNight.label} is night {currentNight.id} of the {currentNight.anahulu} ʻAnahulu cycle.
         </p>
         <p className="max-w-md mx-auto text-zinc-400 font-regular leading-relaxed text-xl text-left">
-         The ʻAnahulu (Na ʻAnahulu) are the grouping of the nights of the moon into three 10 night cycles - Hoʻonui, Poepoe and Hōʻemi, and together they make up a Malama or 30 day month, and subsequently a 360 day year. The ʻAnahulu are used to track time through the changes in phases of the moon and to make space for the cultural significance associated with each night .
+         The ʻAnahulu (Na ʻAnahulu) are the grouping of the moon phases into three 10 night cycles - Hoʻonui, Poepoe and Hōʻemi, and together they make up a Malama or 30 day month, and subsequently a 360 day year. The ʻAnahulu are used to track time through the changes in seasons and to make space for the cultural significance associated with each night.
         </p>
       </div>
     </header>
