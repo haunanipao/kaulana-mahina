@@ -15,7 +15,7 @@ export const MoonVisual = ({ illumination, index }: MoonVisualProps) => {
       {/* My Drawing */}
       <img 
         src={imagePath} 
-        alt="Ka Mahina" 
+        alt="Ka Mahina drawn by Haunani Pao" 
         className="absolute inset-0 w-full h-full object-cover opacity-85"
       />
       
