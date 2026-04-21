@@ -1,24 +1,29 @@
-// src/services/lunarMath.ts
-// This grabs the Lunar data and process it 
+import { calculateLunarIndex } from "../utils/lunarMath";
 
 const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
-const REFERENCE_DATE = new Date(2000, 0, 6, 18, 14).getTime();
+// Calibrating the engine: April 18, 2026 was a Hilo (Index 1).
+const REFERENCE_DATE = new Date(2026, 3, 18, 12, 0, 0).getTime();
 
-export const calculateLunarIndex = (date: Date, apiMoonset: string | null): number => {
-  // We use the date passed from the engine (which is already midnight-adjusted)
+/**
+ * Calculates the current lunar index (1-30) based on the date.
+ * Adjusts for the Hawaiian "Midnight Shield" logic where between 12:00 AM and 6:00 AM,
+ * the night belongs to the previous day.
+ */
+export const calculateLunarIndex = (date: Date): number => {
   const calculationDate = new Date(date);
-
-  // Calculate Phase based on the milliseconds elapsed since the reference moon
-  const elapsed = calculationDate.getTime() - REFERENCE_DATE;
-  const fraction = (elapsed / CYCLE) % 1;
-  const normalized = fraction < 0 ? fraction + 1 : fraction;
   
-  // Convert to 1-30 scale
-  // We add 1.2 or 1.5 to "nudge" the calculation into the correct Hawaiian night
-  // The +1 is essential because Math.floor starts at 0 (Hilo should be 1)
-  let dayNum = Math.floor(normalized * 30) + 1; 
+  // Apply Midnight Shield
+  const hours = calculationDate.getHours();
+  if (hours >= 0 && hours < 6) {
+    calculationDate.setDate(calculationDate.getDate() - 1);
+  }
 
-  if (dayNum > 30) dayNum = 1;
+  const elapsed = calculationDate.getTime() - REFERENCE_DATE;
+  // Ensure negative elapsed days wrap properly
+  const fraction = ((elapsed % CYCLE) + CYCLE) % CYCLE / CYCLE;
+  
+  // Convert fraction (0 - 0.999) to index (1 - 30)
+  const dayNum = Math.floor(fraction * 30) + 1; 
 
-  return dayNum + 1;
+  return dayNum === 31 ? 0 : dayNum;
 };
