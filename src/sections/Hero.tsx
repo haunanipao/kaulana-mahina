@@ -12,7 +12,7 @@ export const Hero = () => {
   const currentNight = nightData.find(n => n.id === index) || nightData[0];
 
   return (
-    <header className="text-center mb-16">
+    <header className="text-center mb-16 ">
       <div className="hidden sm:block uppercase tracking-[0.5em] mb-2">
         <p className="text-3xl text-zinc-300 pb-1">Kaulana Mahina</p>
         <p className="text-xl  text-zinc-400 pb-1">The Position of the Moon</p>

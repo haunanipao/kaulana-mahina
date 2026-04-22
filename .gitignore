@@ -11,3 +11,7 @@ src/sections/MyArt.tsx
 src/assets/rangitoto2026.png
 styles/animations.ts
 styles/theme-dsn.css
+sections/MoonDial-2.tsx
+data/contentData.tsx
+data/moonsInfo.ts
+

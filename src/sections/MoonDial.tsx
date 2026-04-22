@@ -57,7 +57,7 @@ export const MoonDial = () => {
            * - 450 degrees is exactly 90 degrees (Dead Bottom).
            * - This keeps your 30th moon anchored at the base.
            */
-          const angleDeg = (index * 12) + 102; 
+          const angleDeg = 90 + moon.id * 12;
           const angleRad = (angleDeg * Math.PI) / 180;
 
           const x = radius * Math.cos(angleRad);

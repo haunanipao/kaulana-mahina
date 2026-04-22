@@ -8,7 +8,7 @@ const MOON_NAMES = [
 ];
 
 export const MOON_DATA = MOON_NAMES.map((name, i) => {
-  const id = i ; // Array starts at 0, but your moons start at 1
+  const id = i+1 ; // Array starts at 0, but your moons start at 1
   return {
     id: id,
     name: name,

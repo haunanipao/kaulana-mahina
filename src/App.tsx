@@ -15,7 +15,7 @@ export default function App() {
         <Hero />
         <div className="border-t border-white/5">
         <MoonDial />
-      </div>
+        </div>
       </main>
       <Footer />
     </div>
