@@ -41,7 +41,7 @@ const dynamicRadius = windowWidth < 768
   }, [selectedDate]);
 
   return (
-    <section className="relative w-full flex flex-col items-center pt-20 md:pt-28 pb-12 overflow-hidden min-h-screen">
+    <section className="relative w-full flex flex-col items-center pt-20 md:pt-28 pb-12 min-h-screen">
       <div className="z-30 scale-90 md:scale-100">
         <MoonHeader 
           selectedDate={selectedDate}
@@ -66,7 +66,8 @@ const dynamicRadius = windowWidth < 768
           isSouthernHemisphere={isSouthernHemisphere}
         />
         {/* BACKGROUND GLOW */}
-        <div className="absolute inset-0 rounded-full border border-white/10 pointer-events-none" />
+        {/* BACKGROUND GLOW - CSS focused, no hard container lines */}
+<div className="absolute inset-[-50%] rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none z-0" />
       </div>
     </section>
   );

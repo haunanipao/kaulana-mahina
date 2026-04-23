@@ -87,7 +87,6 @@ export const MoonHeader = ({
       {/* The Sliding Hemisphere Toggle */}
       <div className="flex items-center justify-between w-full px-2">
         <div className="relative flex items-center bg-white/5 p-1 rounded-full border border-white/10 w-96 h-10">
-          {/* The Sliding Pill */}
           <motion.div
             className="absolute top-1 bottom-1 left-1 bg-[var(--color-accent-soft)]/40 rounded-full border border-[var(--color-accent-soft)]/60"
             initial={false}

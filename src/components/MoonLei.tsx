@@ -30,13 +30,14 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
         return (
           <motion.div
             key={moon.id}
-            className="absolute origin-center pointer-events-auto"
+            className="absolute origin-center flex items-center justify-center" // Center the button inside the div
             style={{
               left: `calc(50% + ${x}px)`,
               top: `calc(50% + ${y}px)`,
+              width: "60px",  // Give the moon a defined "slot"
+              height: "60px", // Keep it square
               x: "-50%",
               y: "-50%",
-              zIndex: isActive || isHovered ? 40 : 10,
             }}
           >
             <button
