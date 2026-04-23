@@ -8,7 +8,7 @@ import { Moon } from "lucide-react";
 
 export const Footer = () => {
   return (
-    <footer className="border-t border-white/10 py-16 px-8 text-center relative z-10 bg-black backdrop-blur-xl">
+    <footer className="border-t border-white/10 py-16 px-8 text-center relative z-10 backdrop-blur-xl">
       <div className="flex flex-col items-center justify-center gap-6">
         <div className="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-tr from-[var(--color-accent-soft)] to-[var(--color-accent-magenta)] p-[1px] shadow-[0_0_15px_rgba(212,80,150,0.3)]">
           <Moon size={24} strokeWidth={2} />
