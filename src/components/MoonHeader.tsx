@@ -47,10 +47,10 @@ export const MoonHeader = ({
           onClick={() => dateInputRef.current?.showPicker?.()}
         >
           <span className="text-base text-[var(--color-accent-soft)]/90 tracking-widest uppercase font-bold">
-            {format(selectedDate, "EEEE")}
+            {/* {format(selectedDate, "EEEE")} */}
           </span>
-          <span className="text-lg md:text-2xl font-bold text-white flex items-center gap-4">
-            {format(selectedDate, "d, MMMM yyyy")}
+          <span className="text-lg md:text-2xl font-regular text-white flex items-center gap-4">
+            {format(selectedDate, "EEEE")}  {format(selectedDate, "d, MMMM yyyy")}
             <button
             onClick={() => setSelectedDate(subDays(selectedDate, 1))}
               className="p-3 hover:bg-white/20 rounded-full transition-colors text-[var(--color-accent-soft)]">

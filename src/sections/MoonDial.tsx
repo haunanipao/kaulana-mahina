@@ -3,7 +3,6 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react"; 
 import { MOON_DATA } from "../data/moons";
 import { calculateLunarIndex } from "../utils/lunarMath";
-import { MoonInfoCards } from "../components/MoonInfoCards";
 import { MoonHeader } from "../components/MoonHeader";
 import { MoonLei } from "../components/MoonLei";
 import { MoonHeart } from "../components/MoonHeart";
@@ -16,16 +15,24 @@ export const MoonDial = () => {
   const [windowWidth, setWindowWidth] = useState(
     typeof window !== "undefined" ? window.innerWidth : 1200
   );
+  const [windowHeight, setWindowHeight] = useState(
+  typeof window !== "undefined" ? window.innerHeight : 800
+);
 
    // RESPONSIVE RADIUS
-  useEffect(() => {
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+useEffect(() => {
+  const handleResize = () => {
+    setWindowWidth(window.innerWidth);
+    setWindowHeight(window.innerHeight);
+  };
+  window.addEventListener("resize", handleResize);
+  return () => window.removeEventListener("resize", handleResize);
+}, []);
 
   // CALCULATED RADIUS
-  const dynamicRadius = windowWidth < 768 ? windowWidth / 2 - 50 : 360;
+const dynamicRadius = windowWidth < 768 
+  ? Math.min(windowWidth / 2 - 60, windowHeight / 3.5) // Mobile constraint
+  : Math.min(360, windowHeight / 2.8);
   const activeMoon = MOON_DATA.find((m) => m.id === activeMoonId) || MOON_DATA[0];
 
   useEffect(() => {
@@ -34,8 +41,8 @@ export const MoonDial = () => {
   }, [selectedDate]);
 
   return (
-    <section className="relative w-full flex flex-col items-center justify-center overflow-hidden">
-      <div>
+    <section className="relative w-full flex flex-col items-center pt-20 md:pt-28 pb-12 overflow-hidden min-h-screen">
+      <div className="z-30 scale-90 md:scale-100">
         <MoonHeader 
           selectedDate={selectedDate}
           setSelectedDate={setSelectedDate}
@@ -43,10 +50,11 @@ export const MoonDial = () => {
           setIsSouthernHemisphere={setIsSouthernHemisphere}
         />
       </div>
-      {/* Container for the moon dial */}
-      <div className="relative flex items-center justify-center"
-        style={{ width: dynamicRadius * 2.5, height: dynamicRadius * 2.5 }}
-      >
+      {/* Container for the Moon Dial */}
+      <div 
+      className="relative flex items-center justify-center mt-[-20px] md:mt-[-40px]" 
+      style={{ width: dynamicRadius * 2.2, height: dynamicRadius * 2.2 }}
+    >
         <MoonLei 
           activeMoonId={activeMoonId}
           isSouthernHemisphere={isSouthernHemisphere}
@@ -58,7 +66,7 @@ export const MoonDial = () => {
           isSouthernHemisphere={isSouthernHemisphere}
         />
         {/* BACKGROUND GLOW */}
-        <div className="absolute inset-0 rounded-full border border-white/10 shadow-[inset_0_0_100px_rgba(212,80,150,0.05)] pointer-events-none" />
+        <div className="absolute inset-0 rounded-full border border-white/10 pointer-events-none" />
       </div>
     </section>
   );

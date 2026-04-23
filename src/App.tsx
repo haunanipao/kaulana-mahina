@@ -12,7 +12,7 @@ export default function App() {
     <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6">
       <Navigation />
       <main>
-        <Hero />
+        {/* <Hero /> */}
         <div className="border-t border-white/5">
         <MoonDial />
         </div>
