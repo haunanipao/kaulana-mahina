@@ -6,41 +6,37 @@ import React from "react";
 
 export const Background = () => {
   return (
-    <div className="fixed inset-0 z-0 bg-[#0a0514] overflow-hidden pointer-events-none">
+    <div className="fixed inset-0 z-0 bg-[#06040d] overflow-hidden pointer-events-none">
       
-      {/* 1. ATMOSPHERIC NEBULA - Soft color depth */}
-      <div className="absolute top-[-10%] left-[-10%] w-[70%] h-[70%] rounded-full bg-[var(--color-accent-soft)] opacity-[0.04] blur-[120px]" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-blue-900 opacity-[0.03] blur-[150px]" />
-
-      {/* 2. TAPA PATTERN - Geometric texture */}
+      {/* 1. THE MAIN CORE - A massive, tangible structural beam of light */}
       <div 
-        className="absolute inset-0 opacity-[0.07]"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200vw] h-[400px] opacity-20"
         style={{
-          backgroundImage: `
-            linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%, rgba(255, 255, 255, 0.05)),
-            linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%, rgba(255, 255, 255, 0.05))
-          `,
-          backgroundSize: '80px 80px',
-          backgroundPosition: '0 0, 40px 40px',
-          // Masking makes the pattern fade out toward the edges
-          WebkitMaskImage: 'radial-gradient(circle at center, black 20%, transparent 80%)',
-          maskImage: 'radial-gradient(circle at center, black 20%, transparent 80%)'
+          background: 'linear-gradient(90deg, transparent 0%, var(--color-accent-soft) 50%, transparent 100%)',
+          transform: 'translate(-50%, -50%) rotate(-35deg) skewX(-20deg)',
+          filter: 'blur(40px)' // Still sharp enough to see the 'beam'
         }}
       />
 
-      {/* 3. TAPA DOTS - Finer detail layer */}
-      <div 
-        className="absolute inset-0 opacity-[0.1]"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px)',
-          backgroundSize: '30px 30px',
-          WebkitMaskImage: 'radial-gradient(circle at 50% 50%, black, transparent)',
-          maskImage: 'radial-gradient(circle at 50% 50%, black, transparent)'
-        }}
-      />
+      {/* 2. GEOMETRIC ARCS - Tangible 'orbital' lines that frame the center */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px]">
+        {/* These are thick, visible rings that create a 'blueprint' look */}
+        <div className="absolute inset-0 rounded-full border-[2px] border-white/20 scale-[0.8]" />
+        <div className="absolute inset-0 rounded-full border-[1px] border-white/10 scale-[1.1]" />
+        
+        {/* A Magenta 'Pulse' ring */}
+        <div className="absolute inset-0 rounded-full border-[4px] border-[var(--color-accent-soft)] opacity-20 blur-sm scale-[1.4]" />
+      </div>
 
-      {/* 4. VIGNETTE - Focuses the eye on the MoonDial */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(10,5,20,0.8)_100%)]" />
+      {/* 3. LIGHT LEAKS - Sharp, vibrant geometric bursts in the corners */}
+      <div className="absolute -top-20 -left-20 w-96 h-96 bg-purple-600/20 rounded-full blur-[100px]" />
+      <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-[var(--color-accent-soft)]/20 rounded-full blur-[120px]" />
+
+      {/* 4. TANGIBLE DEPTH - A bottom 'floor' that isn't just black */}
+      <div className="absolute bottom-0 w-full h-[30%] bg-gradient-to-t from-[var(--color-accent-soft)]/10 to-transparent" />
+
+      {/* 5. THE FINISHER - High-contrast noise to make it feel like a physical screen */}
+      <div className="absolute inset-0 opacity-[0.05] contrast-150 mix-blend-screen bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
     </div>
   );
 };

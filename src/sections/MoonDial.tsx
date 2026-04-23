@@ -55,6 +55,7 @@ const dynamicRadius = windowWidth < 768
       className="relative flex items-center justify-center mt-[-20px] md:mt-[-40px]" 
       style={{ width: dynamicRadius * 2.2, height: dynamicRadius * 2.2 }}
     >
+      
         <MoonLei 
           activeMoonId={activeMoonId}
           isSouthernHemisphere={isSouthernHemisphere}
