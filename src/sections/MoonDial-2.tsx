@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { format, addDays, subDays, isValid, parse,} from "date-fns";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Info, Globe2, Moon as MoonIcon,} from "lucide-react";
-import { MOON_DATA } from "../data/moonsInfo.ts";
+import { MOON_DATA } from "../data/../data/moons";
 import { calculateLunarIndex } from "../utils/lunarMath";
 // import { LunarJournal } from "./LunarJournal";
 import "../styles/theme-moon.css";

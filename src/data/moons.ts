@@ -1,3 +1,5 @@
+// This file defines the data for the 30 moons of the Hawaiian lunar calendar.
+
 const MOON_NAMES = [
   "Hilo", "Hoaka", "Kū Kahi", "Kū Lua", "Kū Kolu", "Kū Pau", 
   "ʻOle Kū Kahi", "ʻOle Kū Lua", "ʻOle Kū Kolu", "ʻOle Pau", "Huna", 
@@ -8,11 +10,11 @@ const MOON_NAMES = [
 ];
 
 export const MOON_DATA = MOON_NAMES.map((name, i) => {
-  const id = i+1 ; // Array starts at 0, but your moons start at 1
+  const id = i+1 ; // Array starts at 0, but the moon number start at 1, eg in public/moons/1.png etc
   return {
     id: id,
     name: name,
-    image: `/moons/${id}.png`, // This looks for public/moons/1.png, etc.
-    anahulu: id <= 10 ? "Hoʻonui" : id <= 20 ? "Poepoe" : "Hoʻēmi"
+    image: `/moons/${id}.png`, 
+    anahulu: id <= 10 ? "Hoʻonui/Growing" : id <= 20 ? "Poepoe/Rounding" : "Hoʻēmi/ Diminishing"
   };
 });

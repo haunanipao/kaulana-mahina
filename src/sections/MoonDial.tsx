@@ -1,26 +1,65 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect } from "react";
+// Ensure this import matches your other files (motion/react vs framer-motion)
+import { motion, AnimatePresence } from "motion/react"; 
 import { MOON_DATA } from "../data/moons";
 import { calculateLunarIndex } from "../utils/lunarMath";
+import { MoonInfoCards } from "../components/MoonInfoCards";
+import { MoonHeader } from "../components/MoonHeader";
+import { MoonLei } from "../components/MoonLei";
 
 export const MoonDial = () => {
-  const [activeMoonId, setActiveMoonId] = useState(() => 
-    calculateLunarIndex(new Date())
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [isSouthernHemisphere, setIsSouthernHemisphere] = useState(false);
+  const [activeMoonId, setActiveMoonId] = useState<number>(1);
+
+  const [windowWidth, setWindowWidth] = useState(
+    typeof window !== "undefined" ? window.innerWidth : 1200
   );
-  
-  const radius = 320; 
+
+   // RESPONSIVE RADIUS
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // CALCULATED RADIUS
+  const dynamicRadius = windowWidth < 768 ? windowWidth / 2 - 50 : 360;
+
   const activeMoon = MOON_DATA.find((m) => m.id === activeMoonId) || MOON_DATA[0];
 
+  useEffect(() => {
+    const index = calculateLunarIndex(selectedDate);
+    setActiveMoonId(index);
+  }, [selectedDate]);
+
   return (
-    <section className="relative w-full  flex flex-col items-center justify-center overflow-hidden">
+    <section className="relative w-full flex flex-col items-center justify-center overflow-hidden">
+      <div>
+        <MoonHeader 
+          selectedDate={selectedDate}
+          setSelectedDate={setSelectedDate}
+          isSouthernHemisphere={isSouthernHemisphere}
+          setIsSouthernHemisphere={setIsSouthernHemisphere}
+        />
+      </div>
 
       <div 
         className="relative flex items-center justify-center"
-        style={{ width: radius * 2.5, height: radius * 2.5 }}
+        style={{ width: dynamicRadius * 2.5, height: dynamicRadius * 2.5 }}
       >
-        <div className="absolute inset-0 rounded-full border border-white/5 shadow-[inset_0_0_100px_rgba(212,80,150,0.05)]" />
+        <MoonLei 
+          activeMoonId={activeMoonId}
+          isSouthernHemisphere={isSouthernHemisphere}
+          onMoonClick={setActiveMoonId}
+          radius={dynamicRadius} 
+        />
 
-        <div className="absolute z-10 flex flex-col items-center justify-center text-center p-8 bg-black/30 backdrop-blur-2xl rounded-full border border-white/10 w-[320px] h-[320px] shadow-[0_0_80px_rgba(0,0,0,0.6)]">
+        {/* BACKGROUND GLOW */}
+        <div className="absolute inset-0 rounded-full border border-white/5 shadow-[inset_0_0_100px_rgba(212,80,150,0.05)] pointer-events-none" />
+
+        {/* CENTER ACTIVE MOON INFO */}
+        <div className="absolute z-10 flex flex-col items-center justify-center text-center p-8 bg-black/30 backdrop-blur-2xl rounded-full border border-white/10 w-[280px] h-[280px] md:w-[420px] md:h-[420px] shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeMoon.id}
@@ -33,77 +72,27 @@ export const MoonDial = () => {
               <img
                 src={activeMoon.image}
                 alt={activeMoon.name}
-                className="w-50 h-50 object-contain mb-6 drop-shadow-[0_0_40px_rgba(212,80,150,0.3)]"
+                className={`w-28 h-28 md:w-56 md:h-56 object-cover transition-transform duration-700 
+                  ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`} 
               />
-              <div className="flex flex-col gap-1">
-                <span className="text-[var(--color-accent-soft)] text-[14px] uppercase tracking-[0.4em] font-bold">
-                  Night {activeMoon.id} • {activeMoon.anahulu}
+              
+              <div className="flex flex-col gap-2 mt-2 md:mt-4">
+                <span className="text-[var(--color-accent-soft)] text-[12px] md:text-[14px] uppercase tracking-[0.4em] font-bold">
+                  Night {activeMoon.id} of 30 <br /> {activeMoon.anahulu}
                 </span>
-                <h2 className="text-5xl font-bold text-white tracking-tight font-['Montserrat_Alternates',sans-serif]">
+                <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight font-['Montserrat_Alternates',sans-serif]">
                   {activeMoon.name}
                 </h2>
               </div>
             </motion.div>
           </AnimatePresence>
         </div>
-
-        {/* ORBITING MOONS (The mathematical wheel) */}
-        {MOON_DATA.map((moon, index) => {
-          /**
-           * CALIBRATION LOGIC:
-           * index * 12: Each of the 30 moons gets a 12-degree slot.
-           * + 102: This is the rotation offset.
-           * - At index 29 (Muku), the math is (29 * 12) + 102 = 450 degrees.
-           * - 450 degrees is exactly 90 degrees (Dead Bottom).
-           * - This keeps your 30th moon anchored at the base.
-           */
-          const angleDeg = 90 + moon.id * 12;
-          const angleRad = (angleDeg * Math.PI) / 180;
-
-          const x = radius * Math.cos(angleRad);
-          const y = radius * Math.sin(angleRad);
-          
-          const isActive = moon.id === activeMoonId;
-
-          return (
-            <motion.div
-              key={moon.id}
-              className="absolute"
-              style={{
-                left: `calc(50% + ${x}px)`,
-                top: `calc(50% + ${y}px)`,
-                x: "-50%",
-                y: "-50%",
-              }}
-              animate={{ 
-                opacity: isActive ? 1 : 0.4, 
-                scale: isActive ? 1.4 : 1 
-              }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            >
-              <button
-                onClick={() => setActiveMoonId(moon.id)}
-                className="relative group outline-none"
-              >
-
-                {isActive && (
-                  <motion.div 
-                    layoutId="activeGlow"
-                    className="absolute inset-[-6px] rounded-full border border-[var(--color-accent-soft)] shadow-[0_0_15px_rgba(212,80,150,0.5)]"
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                  />
-                )}
-                
-                <img
-                  src={moon.image}
-                  alt={moon.name}
-                  className="w-10 h-10 md:w-12 md:h-12 object-contain rounded-full transition-opacity group-hover:opacity-100"
-                />
-              </button>
-            </motion.div>
-          );
-        })}
       </div>
+      
+      {/* MOON INFO CARDS (Currently Commented Out) */}
+      {/* <div className="mt-4 md:mt-8">
+        <MoonInfoCards moon={activeMoon} />
+      </div> */}
     </section>
   );
 };
