@@ -1,192 +1,156 @@
-/* Moon Theme ========== */
-/* Kaulana Mahina        */
-/* ===================== */
+/* Moon Theme: Kaulana Mahina */
+/* ========================== */
 
 :root {
-  /* brand colours */
-
+  /* Moon Dial Core Palette */
   --moon-bg: #050505;
   --moon-gold: #f59e0b;
   --moon-silver: #a1a1aa;
   --moon-accent: #3f3f46;
+  
+  /* The "Ignite" Colors */
   --color-accent-soft: #d45096;
   --color-accent-magenta: #c1138e;
 
-  --bg: #210635;            /* Dark Purple */
-  --bgAlt: #0D0A20;         /* Darker Purple */
-  --primary: #DC7FE0;       /* Plum Purple */
-  --secondary: #C5C6FF;     /* Light Blue */
-  --hover: #9F5BB0;         /* Soft Magenta Purple */
-  --text: #FCF0F2;          /* Light Pink */
-  --textAlt: #F9DCE1;       /* Light Pink */
-  --cardBg: #130E2A;        /* Dark Blue Purple */
-  --cardBorder: rgba(107, 177, 173, 0.15); /* light Grey */
-  --glass12:rgba(255,255,255,.12);
-  /* Background */
-  --orb1: #7B24F6;
-  --orb2: #E5156D;
-  --orb3: #FF0099;
-  --aurora: #0500FD;
-  --starFill: #FFD770;
-  --starStroke: #CC9506;
+  /* Legacy / Adaptive Colors */
+  --bg: #210635; 
+  --bgAlt: #0D0A20; 
+  --primary: var(--color-accent-soft); 
+  --secondary: #C5C6FF; 
+  --hover:var(--color-accent-bright); 
+  --text: #FCF0F2;
+  --cardBorder: rgba(255, 255, 255, 0.15);
 }
 
 @layer components {
-    /* Headings / Eye-Candy */
-    .font-brand {
-    font-family: 'Montserrat Alternates', sans-serif;
+  .font-brand { font-family: 'Montserrat Alternates', sans-serif; }
+  .font-ui { 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    letter-spacing: 0.05em; 
+    font-weight: 500; 
   }
-    /* Buttons / Nav / Labels */
-    .font-ui {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    letter-spacing: 0.02em;
-    font-weight: 500;
+  .font-reading { font-family: 'Urbanist', sans-serif; line-height: 1.6; }
+
+  /* LIQUID GLASS: The main instrument style */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
-    /* Body Text / Descriptions */
-    .font-reading {
-    font-family: 'Urbanist', sans-serif;
-    line-height: 1.6;
+
+  /* DATE NAV INSTRUMENT SWAG */
+  .date-nav-instrument {
+    position: relative;
+    overflow: hidden;
   }
+
+  .date-nav-instrument:hover {
+    border-color: rgba(212, 80, 150, 0.4) !important;
+    box-shadow: 
+      0 0 30px rgba(212, 80, 150, 0.1),
+      inset 0 0 15px rgba(212, 80, 150, 0.05);
+  }
+
+  /* Sweep reflection effect */
+  .date-nav-instrument::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 80, 150, 0.1), transparent);
+    transition: 0.8s ease-in-out;
+    pointer-events: none;
+  }
+
+  .date-nav-instrument:hover::after {
+    left: 150%;
+  }
+
+  /* Day Name Ignite */
+  .day-name-glow {
+color: #d45096; /* Your glowy pink */
+  opacity: 0.6;
+  transition: all 0.4s ease-in-out;
+  text-shadow: 0 0 0px transparent;
 }
 
-/* Map to Tailwind Classes */
+.date-nav-instrument:hover .day-name-glow {
+  color: #ffffff !important; /* Turn white for maximum legibility */
+  opacity: 1 !important;
+  text-shadow: 0 0 10px #d45096, 0 0 20px #d45096;
+  filter: brightness(1.2);
+}
+
+  .moon-dial-main {
+  filter: drop-shadow(0 0 30px rgba(212, 80, 150, 0.2));
+  }
+
+  
+
+/* The track the slider sits in */
+.toggle-track {
+  background: rgba(255, 255, 255, 0.03) !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* The actual sliding "Thumb" (the motion.div) */
+.toggle-thumb {
+  background: rgba(212, 80, 150, 0.1) !important; /* Soft interior */
+  border: 1px solid var(--color-accent-glow) !important;
+  /* This creates that 'bloom' effect in your screenshot */
+  box-shadow: 0 0 15px rgba(212, 80, 150, 0.4); 
+}
+
+/* Make the active text glow like a status light */
+.toggle-text-active {
+  color: #fff !important;
+  text-shadow: 0 0 8px rgba(212, 80, 150, 0.6);
+  transition: all 0.4s ease;
+}
+/* 3. The Navigation Arrows (Chevrons) */
+.chevron-nav-btn {
+  color: var(--color-accent-glow);
+  transition: all 0.3s ease;
+}
+
+.chevron-nav-btn:hover {
+  color: var(--color-accent-bright);
+  filter: drop-shadow(0 0 8px var(--color-accent-glow));
+}
+}
+
 @layer utilities {
-  /* Typography Styles */
-  .font-brand-italic { font-family: var(--font-brand); font-style: italic; }
-  .font-brand-bold { font-family: var(--font-brand); font-weight: 700; }
-
-  /* Text Colours */  
-  .text-primary { color: var(--primary)}
-  .text-secondary { color: var(--secondary)}
-  .text-bg { color: var(--bg)}
-  .text-main { color: var(--text)}
-  .text-alt { color: var(--textAlt)}
-  .text-alt-80 { color: rgba(242, 211, 249, 0.8);}
-  .text-glass-60 { color: rgba (255, 255, 255, 0.6);}
-  .text-glass-80 { color: rgba (255, 255, 255, 0.8);}
-    
-  /* Backgrounds */
-  .bg-main { background-color: var(--bg); }
-  .bg-soft { background-color: var(--bgAlt); }
-  .bg-primary { background-color: var(--primary); }
-  .bg-secondary { background-color: var(--secondary); }
-  .bg-card { background-color: var(--cardBg); }
-  .bg-glass-12 { background-color: rgba(255,255,255,0.12); }
-  .bg-glass-22 { background-color: rgba(255,255,255,0.22); }
-  .bg-orb1 { background-color: var(--orb1);}
-  .bg-orb2 { background-color: var(--orb2);}
-  .bg-orb3 { background-color: var(--orb3);}
-  .bg-aurora { background-color: var(--aurora);}
-
-  /* Borders */
-  .border-primary { border-color: var(--primary); }
-  .border-secondary { border-color: var(--secondary); }
-  .border-card { border-color: var(--cardBorder); }
-
-/* Navigation */
-
-/* Base Navigation (Transparent state) */
-.nav-base {
-  background: transparent;
-  backdrop-filter: none;
-  border-bottom-color: transparent;
-}
-
- .nav-glass {
-  background-color: rgba(33, 6, 53, 0.7) !important;
-  backdrop-filter: blur(25px) brightness(0.6);
-  -webkit-backdrop-filter: blur(25px) brightness(0.6); /* Safari support */
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-} 
-
-.nav-glass .text-alt {
-  color: rgba(255, 255, 255, 0.9);
-  text-shadow: 0 2px 4px rgba(0,0,0,0.2); 
-}
-
-.nav-hover:hover {
-    background-color: rgba(255, 255, 255, 0.05) !important; 
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-    color: var(--primary); 
-    transform: translateY(-2px);
-    cursor:pointer;
+  /* The "Orb" Shadow Utility for Buttons */
+  .shadow-orb {
+    box-shadow: 0 0 15px rgba(212, 80, 150, 0.3);
   }
   
-/* Active Navigation State */
-  .nav-link-active {
-    color: var(--primary) !important;
-    font-weight: 700;
-    text-decoration: dotted;
-    position: relative;
+  .shadow-orb-hover:hover {
+    box-shadow: 0 0 25px rgba(212, 80, 150, 0.6);
   }
 
- .nav-link-active {
-  color: var(--primary) !important;
-  font-weight: 700;
+  /* Custom Transitions */
+  .transition-instrument {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Map remaining portfolio utilities */
+  .text-primary { color: var(--primary) }
+  .text-secondary { color: var(--secondary) }
+  .bg-main { background-color: var(--moon-bg); }
+  .border-glass { border-color: rgba(255, 255, 255, 0.1); }
 }
 
-/* Subtle pulse for the active icon */
-.nav-icon-pulse {
-  animation: pulse-soft 5s infinite ease-in-out;
-}
-
+/* Animations */
 @keyframes pulse-soft {
-  0%, 100% { opacity: 0.5; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.1); }
+  0%, 100% { opacity: 0.5; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.05); }
 }
 
-  /* All the Hovers to catch the eye */
-  /* Custom Hover Utility */
-
-  /* For Logo */
-  .logo-hover:hover { 
-    color: var(--primary);
-    text-shadow: 0 1px 2px rgba(0,0,0,0.5)
-  }
-
-  .hover-social:hover {
-    color: var(--primary);
-    border-color: var(--primary);
-    font-weight: 700;    
-    text-transform: uppercase;
-  }
- 
-  .hover-community:hover {
-    background-color: rgba(255,255,255,0.22);
-    transform: translateY(-3px);
-  }
-
-  .hover-quote:hover {
-    background-color: rgba(255,255,255,0.20);
-    transform: translateY(-3px);
-  }
-
-  .hover-bg-dsn:hover {
-    background-color: var(--bg) !important;
-    color: #fff !important;
-   }
-
-  /* The "Let's Talk" Button Hover */
-  .hover-primary:hover {
-    background-color: var(--hover);  
-    transform: translateY(-2px);
-  }
-
-  /* Card */
-  .hover-card-dsn:hover {
-    border-color: var(--primary) !important;
-    transform: translateY(-6px);
-    /* Custom shadow using primary color with 30% opacity */
-    box-shadow: 0 20px 40px rgba(0,0,0,0.35), 0 0 0 1px rgba(220, 127, 224, 0.3); 
-  }
-
-  /* For the Experience Stats */
-  .hover-stat-dsn:hover {
-    background-color: rgba(220, 127, 224, 0.08) !important;
-  }
-
-  /* To support opacity, Tailwind needs the color to be mapped like this: */
-  .border-secondary\/40 { border-color: rgba(197, 198, 255, 0.4); }
-  .bg-secondary\/15 { background-color: rgba(197, 198, 255, 0.15); }  
+.nav-icon-pulse {
+  animation: pulse-soft 4s infinite ease-in-out;
 }

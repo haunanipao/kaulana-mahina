@@ -18,7 +18,7 @@ export const Footer = () => {
             isCircle 
             variant="ghost" 
             size="md" 
-            className="shadow-[0_0_15px_rgba(212,80,150,0.3)] hover:shadow-[0_0_25px_rgba(212,80,150,0.6)] transition-shadow"
+            className="shadow-orb shadow-orb-hover"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} 
           />
           
