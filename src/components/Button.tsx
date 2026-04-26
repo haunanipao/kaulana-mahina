@@ -56,7 +56,12 @@ export const Button = ({
   const variantStyles = {
     primary: "bg-primary text-white hover:scale-105 hover-primary shadow-lg shadow-primary/20",
     secondary: "bg-white text-bg hover:bg-dsn-hover hover:scale-105",
-    ghost: "bg-white/5 border border-white/10 text-white/50 hover:text-white hover:bg-white/10",
+    ghost: `
+      bg-white/5 border border-white/10 text-white/50 
+      hover:text-white hover:bg-white/10 
+      hover:border-[#d45096]/50 
+      hover:shadow-[0_0_20px_rgba(212,80,150,0.4)]
+    `,
     toggle: "bg-transparent border-none shadow-none hover:scale-100 flex-1 z-10"
   };
 

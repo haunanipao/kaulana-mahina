@@ -79,7 +79,6 @@ export const MoonHeader = ({
           onClick={() => setSelectedDate(new Date())} 
           icon="moon" 
           variant="ghost" 
-          className="hover:text-[#ff71ce] hover:border-[#ff71ce]/50 transition-colors"
           size="sm"
         />
       </div>
