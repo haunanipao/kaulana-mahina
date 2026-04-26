@@ -71,7 +71,7 @@
 
   /* Day Name Ignite */
   .day-name-glow {
-color: #d45096; /* Your glowy pink */
+  color: #d45096; /* Your glowy pink */
   opacity: 0.6;
   transition: all 0.4s ease-in-out;
   text-shadow: 0 0 0px transparent;

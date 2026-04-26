@@ -34,86 +34,84 @@ export const MoonHeader = ({
   return (
     <div className="relative z-30 flex flex-col items-center gap-6 w-full max-w-lg mb-10 md:mb-16 px-4">
 
-      {/* 1. Date Navigation */}
-      <div className="date-nav-instrument group flex items-center justify-between w-full liquid-glass rounded-full shadow-2xl p-2 border border-white/30 relative">
-        <button
-          onClick={() => setSelectedDate(subDays(selectedDate, 1))}
-          className="p-3 hover:bg-white/10 rounded-full transition-colors text-[var(--color-accent-soft)] active:scale-90"
-        >
-          <ChevronLeft size={24} />
-        </button>
+      {/* ROW 1: Date Navigation + Today's Moon */}
+      <div className="flex items-center gap-3 w-full">
+        <div className="date-nav-instrument group flex-1 flex items-center justify-between liquid-glass rounded-full shadow-2xl p-2 border border-white/30 relative">
+          <button
+            onClick={() => setSelectedDate(subDays(selectedDate, 1))}
+            className="p-3 hover:bg-white/10 rounded-full transition-colors text-[var(--color-accent-soft)] active:scale-90"
+          >
+            <ChevronLeft size={24} />
+          </button>
 
-        <div 
-          className="flex flex-col items-center cursor-pointer group relative"
-          onClick={() => dateInputRef.current?.showPicker?.()}
-        >
-          <span className="day-name-glow text-[10px] tracking-[0.3em] uppercase font-bold mb-1">
-            {format(selectedDate, "EEEE")}
-        </span>
-          <div className="text-lg md:text-xl font-light text-white flex items-center gap-3">
-            {format(selectedDate, "d MMMM yyyy")}
-            <CalendarIcon size={18} className="text-[var(--color-accent-soft)] opacity-60 group-hover:opacity-100 transition-opacity" />
+          <div 
+            className="flex flex-col items-center cursor-pointer group relative"
+            onClick={() => dateInputRef.current?.showPicker?.()}
+          >
+            <span className="day-name-glow text-[10px] tracking-[0.3em] uppercase font-bold mb-1">
+              {format(selectedDate, "EEEE")}
+            </span>
+            <div className="text-lg md:text-xl font-light text-white flex items-center gap-3">
+              {format(selectedDate, "d MMMM yyyy")}
+              <CalendarIcon size={18} className="text-[var(--color-accent-soft)] opacity-60 group-hover:opacity-100 transition-opacity" />
+            </div>
+            <input
+              ref={dateInputRef}
+              type="date"
+              className="absolute inset-0 opacity-0 cursor-pointer"
+              value={format(selectedDate, "yyyy-MM-dd")}
+              onChange={handleDateChange}
+            />
           </div>
-          
-          <input
-            ref={dateInputRef}
-            type="date"
-            className="absolute inset-0 opacity-0 cursor-pointer"
-            value={format(selectedDate, "yyyy-MM-dd")}
-            onChange={handleDateChange}
-          />
+
+          <button
+            onClick={() => setSelectedDate(addDays(selectedDate, 1))}
+            className="p-3 hover:bg-white/10 rounded-full transition-colors text-[var(--color-accent-soft)] active:scale-90"
+          >
+            <ChevronRight size={24} />
+          </button>
         </div>
 
-        <button
-          onClick={() => setSelectedDate(addDays(selectedDate, 1))}
-          className="p-3 hover:bg-white/10 rounded-full transition-colors text-[var(--color-accent-soft)] active:scale-90"
-        >
-          <ChevronRight size={24} />
-        </button>
-      </div>
-
-      {/* 2. Today Button */}
-      <div className="flex flex-wrap items-center justify-center gap-4">
+        {/* Today Button - Nested inside the same Row 1 flex container */}
         <Button 
           label="Today's Moon" 
           onClick={() => setSelectedDate(new Date())} 
           icon="moon" 
           variant="ghost" 
-          size="sm"
+          size="md"
+          className="whitespace-nowrap shadow-orb-hover cursor-pointer"
         />
       </div>
 
-      {/* 3. Hemisphere Toggle */}
-<div className="toggle-track relative flex items-center p-1 rounded-full w-full h-12">
-  <motion.div
-    className="toggle-thumb absolute top-1 bottom-1 left-1 rounded-full"
-    animate={{ 
-      x: isSouthernHemisphere ? "100%" : "0%", 
-      width: "calc(50% - 4px)" 
-    }}
-    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-  />
-  
-  <Button
-    variant="toggle"
-    label="North"
-    icon="moon"
-    size="sm"
-    // Apply the active text glow class conditionally
-    className={!isSouthernHemisphere ? "toggle-text-active" : "text-white/30"}
-    onClick={() => setIsSouthernHemisphere(false)}
-  />
-  
-  <Button
-    variant="toggle"
-    label="South"
-    icon="moon"
-    iconClassName="rotate-270" // Your 270 degree swag
-    size="sm"
-    className={isSouthernHemisphere ? "toggle-text-active" : "text-white/30"}
-    onClick={() => setIsSouthernHemisphere(true)}
-  />
-</div>
+      {/* ROW 2: Hemisphere Toggle */}
+      <div className="relative flex items-center bg-white/5 p-1 rounded-full border border-white/10 w-full h-12 cursor-pointer">
+      <motion.div
+        className="absolute top-1 bottom-1 left-1 bg-[var(--color-accent-soft)]/20 rounded-full border border-[var(--color-accent-soft)]/40 shadow-[0_0_15px_rgba(212,80,150,0.4)] "
+        animate={{ x: isSouthernHemisphere ? "100%" : "0%", width: "calc(50% - 4px)" }}
+        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+      />
+      
+      <Button
+        variant="toggle"
+        label="North"
+        icon="moon"
+        size="sm"
+        /* BRIGHT WHITE AND GLOWY WHEN ACTIVE */
+        className={!isSouthernHemisphere ? "text-white drop-shadow-[0_0_8px_rgba(212,80,150,0.8)]" : "text-white/30"}
+        onClick={() => setIsSouthernHemisphere(false)}
+      />
+      
+      <Button
+        variant="toggle"
+        label="South"
+        icon="moon"
+        iconClassName="rotate-270"
+        size="sm"
+        /* BRIGHT WHITE AND GLOWY WHEN ACTIVE */
+        className={isSouthernHemisphere ? "text-white drop-shadow-[0_0_8px_rgba(212,80,150,0.8)]" : "text-white/30"}
+        onClick={() => setIsSouthernHemisphere(true)}
+      />
+      </div>
     </div>
   );
 };
