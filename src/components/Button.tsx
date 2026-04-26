@@ -1,28 +1,48 @@
-import { Calendar, ArrowUpRight } from "lucide-react";
+/* Button component with enhanced features:
+- Integrated icon support with dynamic sizing based on button size
+- Improved accessibility by allowing both anchor and button elements
+- Refined styling for better visual consistency and hover effects
+*/
+
+import { Calendar, ArrowUpRight, Moon } from "lucide-react";
 
 interface ButtonProps {
-  label: string;
-  href: string;
-  variant?: 'primary' | 'secondary';
-  icon?: 'calendar' | 'arrow';
-  size?: 'sm' | 'md' | 'lg'; // Added size prop
-  className?: string;
+  label: string; // The text to display on the button
+  href?: string; // Link URL (if provided, renders an anchor tag instead of a button)
+  onClick?: () => void; // Added for button functionality
+  variant?: 'primary' | 'secondary' | 'ghost'; // Added 'ghost' for your Moon style
+  icon?: 'calendar' | 'arrow' | 'moon'; // Support for multiple icons with a mapping to actual components
+  iconClassName?: string;
+  size?: 'sm' | 'md' | 'lg'; // Added size prop for better control over button dimensions
+  className?: string; // Allow custom classes for additional styling
+  type?: "button" | "submit"; // Good practice for form buttons
+  isCircle?: boolean; // For circle buttons
 }
 
-export const PortfolioButton = ({ 
-  label, 
-  href, 
-  variant = 'primary', 
-  icon, 
-  size = 'md', 
-  className = "" 
+const icons = {
+  calendar: Calendar,
+  arrow: ArrowUpRight,
+  moon: Moon,
+};
+
+export const Button = ({
+  label,
+  href,
+  onClick,
+  variant = 'primary',
+  icon,
+  iconClassName = "",
+  size = 'md',
+  className = "",
+  type = "button",
+  isCircle = false, 
 }: ButtonProps) => {
   
   // Define scale based on size
   const sizeStyles = {
-    sm: "px-4 py-2 text-[10px] sm:text-xs",          // Nav style
-    md: "px-6 py-3 text-xs sm:text-sm md:text-base", // Default / Tablet
-    lg: "px-6 py-3.5 text-base sm:px-10 sm:py-5 sm:text-lg" // Hero / Contact
+    sm: isCircle ? "w-10 h-10" : "px-3 py-1.5 text-sm",
+    md: isCircle ? "w-12 h-12" : "px-5 py-2.5 text-sm sm:text-base",
+    lg: isCircle ? "w-16 h-16" : "px-8 py-4 text-base sm:text-lg"
   };
 
   const iconSizes = {
@@ -31,22 +51,51 @@ export const PortfolioButton = ({
     lg: 24
   };
 
-  const baseStyles = "inline-flex items-center justify-center gap-2 md:gap-3 rounded-full font-semibold tracking-wide transition-all duration-200 uppercase whitespace-nowrap";
+  const baseStyles = "inline-flex items-center justify-center gap-2 rounded-full tracking-widest transition-all duration-200 uppercase whitespace-nowrap active:scale-95";
+
   const variantStyles = {
     primary: "bg-primary text-white hover:scale-105 hover-primary shadow-lg shadow-primary/20",
-    secondary: "bg-white text-bg hover:bg-dsn-hover hover:scale-105"
+    secondary: "bg-white text-bg hover:bg-dsn-hover hover:scale-105",
+    ghost: "bg-white/5 border border-white/10 text-white/50 hover:text-white hover:bg-white/10",
+    toggle: "bg-transparent border-none shadow-none hover:scale-100 flex-1 z-10"
   };
 
+  const paddingClass = isCircle ? "p-0" : ""; // Remove padding for circles
+
+  const IconComponent = icon ? icons[icon] : null;
+  const combinedClasses = `
+    ${baseStyles} 
+    ${variantStyles[variant]} 
+    ${sizeStyles[size]} 
+    ${isCircle ? 'p-0 justify-center' : ''} 
+    ${className}
+  `.trim();
+
+  const content = (
+    <>
+      {IconComponent && (
+        <IconComponent 
+          size={iconSizes[size]} 
+          className={`shrink-0 ${iconClassName}`} 
+        />
+      )}
+      {/* Only show label if it's NOT a circle */}
+      {!isCircle && label}
+    </>
+  );
+
+  // Link or Button?
+  if (href) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={combinedClasses}>
+        {content}
+      </a>
+    );
+  }
+
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
-    >
-      {icon === 'calendar' && <Calendar size={iconSizes[size]} className="shrink-0" />}
-      {label}
-      {icon === 'arrow' && <ArrowUpRight size={iconSizes[size]} className="shrink-0" />}
-    </a>
+    <button type={type} onClick={onClick} className={combinedClasses}>
+      {content}
+    </button>
   );
 };

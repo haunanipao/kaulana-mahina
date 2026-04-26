@@ -1,6 +1,6 @@
 // MoonLei.tsx - Just a lei of moons around the neck of Hina, the Moon goddess. 
 // This is where the magic happens - the circular layout of 30 moon phases, the click interactions, the hover tooltips. 
-// It's a bit of trigonometry to place each moon along a responsive radius and a lot of love.
+// It's a bit of trigonometry to place each moon along a responsive radius.
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";

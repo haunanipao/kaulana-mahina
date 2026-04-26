@@ -1,26 +1,27 @@
-// ============================================
-// Logo.tsx
-// SVG Haunani Pao 
-// ============================================
+import React from "react";
+import { motion } from "framer-motion";
 
-export const Logo = () => (
-  <div
-    className="flex items-center gap-3 cursor-pointer group"
-    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-  >
-    <div className="relative w-11 h-11 flex items-center justify-center">
-      <div
-        className="absolute inset-0 rounded-xl opacity-30 group-hover:opacity-60 transition-opacity duration-500 bg-primary"/>
-      <svg className="relative z-10" width="44" height="44" viewBox="0 0 40 40" fill="none">
-        <rect width="40" height="40" rx="10" fill="#0D0A20" />
-        <path d="M11 12V28" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" />
-        <path d="M11 20H20" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" />
-        <path d="M20 12V28" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" />
-        <path d="M20 12H25C27.2 12 29 13.8 29 16C29 18.2 27.2 20 25 20H20" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx="28" cy="28" r="2" fill="var(--secondary)" className="animate-pulse" />
-      </svg>
+export const Logo = () => {
+  return (
+    <div className="flex flex-col">
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative"
+      >
+        {/* We use standard text with a CSS gradient for reliability */}
+        <h1 
+          className="text-2xl md:text-3xl font-black tracking-[0.3em] uppercase"
+          style={{
+            background: "linear-gradient(to right, #9d50bb, #6e48aa, #d45096)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            filter: "drop-shadow(0 0 15px rgba(157, 80, 187, 0.4))"
+          }}
+        >
+          KAULANA MAHINA
+        </h1>
+      </motion.div>
     </div>
-    <span className="font-bold text-xl tracking-tight transition-colors duration-200 font-brand text-main">Haunani <span className="text-primary">Pao</span>
-    </span>
-  </div>
-);
+  );
+};

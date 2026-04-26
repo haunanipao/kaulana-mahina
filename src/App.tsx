@@ -10,14 +10,12 @@ import { Footer } from './sections/Footer';
 export default function App() {
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6">
+    <div className="min-h-screen overflow-x-hidden">
       <Background />
       <Navigation />
       <main>
         {/* <Hero /> */}
-        <div className="border-t border-white/5">
         <MoonDial />
-        </div>
       </main>
       <Footer />
     </div>

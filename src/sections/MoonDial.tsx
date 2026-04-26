@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-// Ensure this import matches your other files (motion/react vs framer-motion)
 import { motion, AnimatePresence } from "motion/react"; 
 import { MOON_DATA } from "../data/moons";
 import { calculateLunarIndex } from "../utils/lunarMath";
@@ -54,8 +53,7 @@ const dynamicRadius = windowWidth < 768
       <div 
       className="relative flex items-center justify-center mt-[-20px] md:mt-[-40px]" 
       style={{ width: dynamicRadius * 2.2, height: dynamicRadius * 2.2 }}
-    >
-      
+    >      
         <MoonLei 
           activeMoonId={activeMoonId}
           isSouthernHemisphere={isSouthernHemisphere}
@@ -67,8 +65,7 @@ const dynamicRadius = windowWidth < 768
           isSouthernHemisphere={isSouthernHemisphere}
         />
         {/* BACKGROUND GLOW */}
-        {/* BACKGROUND GLOW - CSS focused, no hard container lines */}
-<div className="absolute inset-[-50%] rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none z-0" />
+        <div className="absolute inset-[-50%] rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none z-0" />
       </div>
     </section>
   );
