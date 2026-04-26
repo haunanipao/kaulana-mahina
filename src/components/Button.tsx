@@ -4,7 +4,7 @@
 - Refined styling for better visual consistency and hover effects
 */
 
-import { Calendar, ArrowUpRight, Moon } from "lucide-react";
+import { Calendar, ArrowUpRight, Moon, Target } from "lucide-react";
 
 interface ButtonProps {
   label: string; // The text to display on the button
@@ -23,6 +23,7 @@ const icons = {
   calendar: Calendar,
   arrow: ArrowUpRight,
   moon: Moon,
+  target: Target,
 };
 
 export const Button = ({

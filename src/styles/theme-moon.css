@@ -2,51 +2,60 @@
 /* ========================== */
 
 :root {
-  /* Moon Dial Core Palette */
   --moon-bg: #050505;
   --moon-gold: #f59e0b;
   --moon-silver: #a1a1aa;
   --moon-accent: #3f3f46;
   
-  /* The "Ignite" Colors */
+  /* Unified Glow Colors */
   --color-accent-soft: #d45096;
   --color-accent-magenta: #c1138e;
+  --color-accent-bright: #ffffff; /* Use white for the 'hot' center of glows */
 
-  /* Legacy / Adaptive Colors */
-  --bg: #210635; 
-  --bgAlt: #0D0A20; 
+  /* Mapping for older components */
   --primary: var(--color-accent-soft); 
-  --secondary: #C5C6FF; 
-  --hover:var(--color-accent-bright); 
   --text: #FCF0F2;
-  --cardBorder: rgba(255, 255, 255, 0.15);
 }
 
 @layer components {
-  .font-brand { font-family: 'Montserrat Alternates', sans-serif; }
-  .font-ui { 
-    font-family: 'Plus Jakarta Sans', sans-serif; 
-    letter-spacing: 0.05em; 
-    font-weight: 500; 
-  }
-  .font-reading { font-family: 'Urbanist', sans-serif; line-height: 1.6; }
 
-  /* LIQUID GLASS: The main instrument style */
+  .glass-glint, .date-nav-instrument {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-glint::after, .date-nav-instrument::after {
+    content: "";
+    position: absolute;
+    top: 0; 
+    left: -150%; 
+    width: 60%; 
+    height: 100%;
+    background: linear-gradient(
+      90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.12), /* Sharper reflection */
+      transparent
+    );
+    transition: 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .glass-glint:hover::after, .date-nav-instrument:hover::after {
+    left: 150%;
+  }
+
+  /* LIQUID GLASS BASE */
   .liquid-glass {
     background: rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.4s ease;
   }
 
-  /* DATE NAV INSTRUMENT SWAG */
-  .date-nav-instrument {
-    position: relative;
-    overflow: hidden;
-  }
-
+  /* DATE BAR SPECIFIC HOVER */
   .date-nav-instrument:hover {
     border-color: rgba(212, 80, 150, 0.4) !important;
     box-shadow: 
@@ -54,103 +63,41 @@
       inset 0 0 15px rgba(212, 80, 150, 0.05);
   }
 
-  /* Sweep reflection effect */
-  .date-nav-instrument::after {
-    content: "";
-    position: absolute;
-    top: 0; left: -100%;
-    width: 50%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(212, 80, 150, 0.1), transparent);
-    transition: 0.8s ease-in-out;
-    pointer-events: none;
-  }
-
-  .date-nav-instrument:hover::after {
-    left: 150%;
-  }
-
-  /* Day Name Ignite */
+  /*  DAY NAME */
   .day-name-glow {
-  color: #d45096; /* Your glowy pink */
-  opacity: 0.6;
-  transition: all 0.4s ease-in-out;
-  text-shadow: 0 0 0px transparent;
-}
-
-.date-nav-instrument:hover .day-name-glow {
-  color: #ffffff !important; /* Turn white for maximum legibility */
-  opacity: 1 !important;
-  text-shadow: 0 0 10px #d45096, 0 0 20px #d45096;
-  filter: brightness(1.2);
-}
-
-  .moon-dial-main {
-  filter: drop-shadow(0 0 30px rgba(212, 80, 150, 0.2));
+    color: var(--color-accent-soft);
+    opacity: 0.6;
+    transition: all 0.4s ease-in-out;
   }
 
-  
+  .date-nav-instrument:hover .day-name-glow {
+    color: var(--color-accent-bright) !important;
+    opacity: 1 !important;
+    text-shadow: 0 0 10px var(--color-accent-soft), 0 0 20px var(--color-accent-soft);
+  }
 
-/* The track the slider sits in */
-.toggle-track {
-  background: rgba(255, 255, 255, 0.03) !important;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
+  /* TOGGLE INSTRUMENT */
+  .toggle-track {
+    background: rgba(255, 255, 255, 0.03) !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
 
-/* The actual sliding "Thumb" (the motion.div) */
-.toggle-thumb {
-  background: rgba(212, 80, 150, 0.1) !important; /* Soft interior */
-  border: 1px solid var(--color-accent-glow) !important;
-  /* This creates that 'bloom' effect in your screenshot */
-  box-shadow: 0 0 15px rgba(212, 80, 150, 0.4); 
-}
+  .toggle-thumb {
+    background: rgba(212, 80, 150, 0.15) !important;
+    border: 1px solid rgba(212, 80, 150, 0.4) !important;
+    box-shadow: 0 0 15px rgba(212, 80, 150, 0.4); 
+  }
 
-/* Make the active text glow like a status light */
-.toggle-text-active {
-  color: #fff !important;
-  text-shadow: 0 0 8px rgba(212, 80, 150, 0.6);
-  transition: all 0.4s ease;
-}
-/* 3. The Navigation Arrows (Chevrons) */
-.chevron-nav-btn {
-  color: var(--color-accent-glow);
-  transition: all 0.3s ease;
-}
-
-.chevron-nav-btn:hover {
-  color: var(--color-accent-bright);
-  filter: drop-shadow(0 0 8px var(--color-accent-glow));
-}
+  .toggle-text-active {
+    color: #fff !important;
+    text-shadow: 0 0 8px rgba(212, 80, 150, 0.6);
+  }
 }
 
 @layer utilities {
-  /* The "Orb" Shadow Utility for Buttons */
-  .shadow-orb {
-    box-shadow: 0 0 15px rgba(212, 80, 150, 0.3);
-  }
-  
   .shadow-orb-hover:hover {
     box-shadow: 0 0 25px rgba(212, 80, 150, 0.6);
   }
-
-  /* Custom Transitions */
-  .transition-instrument {
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  /* Map remaining portfolio utilities */
-  .text-primary { color: var(--primary) }
-  .text-secondary { color: var(--secondary) }
   .bg-main { background-color: var(--moon-bg); }
-  .border-glass { border-color: rgba(255, 255, 255, 0.1); }
-}
-
-/* Animations */
-@keyframes pulse-soft {
-  0%, 100% { opacity: 0.5; transform: scale(0.95); }
-  50% { opacity: 1; transform: scale(1.05); }
-}
-
-.nav-icon-pulse {
-  animation: pulse-soft 4s infinite ease-in-out;
 }

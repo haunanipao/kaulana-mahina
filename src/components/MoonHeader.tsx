@@ -32,11 +32,11 @@ export const MoonHeader = ({
   };
 
   return (
-    <div className="relative z-30 flex flex-col items-center gap-6 w-full max-w-lg mb-10 md:mb-16 px-4">
+    <div className="relative z-30 flex flex-col items-center gap-6 w-full max-w-lg mb-10 px-4 pt-16 md:pt-4 transition-all">
 
       {/* ROW 1: Date Navigation + Today's Moon */}
-      <div className="flex items-center gap-3 w-full">
-        <div className="date-nav-instrument group flex-1 flex items-center justify-between liquid-glass rounded-full shadow-2xl p-2 border border-white/30 relative">
+      <div className="flex flex-col sm:flex-row items-center gap-4 w-full">
+        <div className="date-nav-instrument group flex-1 w-full flex items-center justify-between liquid-glass rounded-full shadow-2xl p-2 border border-white/30 relative hover:shadow-[0_0_20px_rgba(212,80,150,0.4)]">
           <button
             onClick={() => setSelectedDate(subDays(selectedDate, 1))}
             className="p-3 hover:bg-white/10 rounded-full transition-colors text-[var(--color-accent-soft)] active:scale-90"
@@ -51,10 +51,12 @@ export const MoonHeader = ({
             <span className="day-name-glow text-[10px] tracking-[0.3em] uppercase font-bold mb-1">
               {format(selectedDate, "EEEE")}
             </span>
+
             <div className="text-lg md:text-xl font-light text-white flex items-center gap-3">
               {format(selectedDate, "d MMMM yyyy")}
               <CalendarIcon size={18} className="text-[var(--color-accent-soft)] opacity-60 group-hover:opacity-100 transition-opacity" />
             </div>
+
             <input
               ref={dateInputRef}
               type="date"
@@ -72,21 +74,22 @@ export const MoonHeader = ({
           </button>
         </div>
 
-        {/* Today Button - Nested inside the same Row 1 flex container */}
+        {/* Today Button */}
         <Button 
           label="Today's Moon" 
           onClick={() => setSelectedDate(new Date())} 
-          icon="moon" 
+          icon="target" 
           variant="ghost" 
           size="md"
-          className="whitespace-nowrap shadow-orb-hover cursor-pointer"
+          className="w-full sm:w-auto whitespace-nowrap shadow-orb-hover cursor-pointer"
         />
       </div>
 
       {/* ROW 2: Hemisphere Toggle */}
-      <div className="relative flex items-center bg-white/5 p-1 rounded-full border border-white/10 w-full h-12 cursor-pointer">
+      <div className="relative flex items-center bg-white/5 p-1 rounded-full border border-white/10 w-full h-12 glass-glint cursor-pointer">
       <motion.div
-        className="absolute top-1 bottom-1 left-1 bg-[var(--color-accent-soft)]/20 rounded-full border border-[var(--color-accent-soft)]/40 shadow-[0_0_15px_rgba(212,80,150,0.4)] "
+        /* Added pointer-events-none so it doesn't block the cursor */
+        className="absolute top-1 bottom-1 left-1 bg-[var(--color-accent-soft)]/20 rounded-full border border-[var(--color-accent-soft)]/40 shadow-[0_0_15px_rgba(212,80,150,0.4)] pointer-events-none"
         animate={{ x: isSouthernHemisphere ? "100%" : "0%", width: "calc(50% - 4px)" }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
       />
@@ -96,7 +99,6 @@ export const MoonHeader = ({
         label="North"
         icon="moon"
         size="sm"
-        /* BRIGHT WHITE AND GLOWY WHEN ACTIVE */
         className={!isSouthernHemisphere ? "text-white drop-shadow-[0_0_8px_rgba(212,80,150,0.8)]" : "text-white/30"}
         onClick={() => setIsSouthernHemisphere(false)}
       />
@@ -107,7 +109,6 @@ export const MoonHeader = ({
         icon="moon"
         iconClassName="rotate-270"
         size="sm"
-        /* BRIGHT WHITE AND GLOWY WHEN ACTIVE */
         className={isSouthernHemisphere ? "text-white drop-shadow-[0_0_8px_rgba(212,80,150,0.8)]" : "text-white/30"}
         onClick={() => setIsSouthernHemisphere(true)}
       />
