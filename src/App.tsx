@@ -15,7 +15,6 @@ export default function App() {
       <Navigation />
       <main>
         <MoonDial />
-
       </main>
       <Footer />
     </div>

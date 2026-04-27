@@ -5,6 +5,8 @@ dist
 src/components/ui
 src/components/Button.tsx
 src/components/Logo.tsx
+src/components/MoonAura.tsx
+src/components/MoonCycle.tsx
 src/data/portfolioData.tsx
 src/sections/Contact.tsx
 src/sections/MyArt.tsx
@@ -14,4 +16,5 @@ styles/theme-dsn.css
 sections/MoonDial-2.tsx
 data/contentData.tsx
 data/moonsInfo.ts
+
 
