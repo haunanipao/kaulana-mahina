@@ -5,6 +5,7 @@ import { calculateLunarIndex } from "../utils/lunarMath";
 import { MoonHeader } from "../components/MoonHeader";
 import { MoonLei } from "../components/MoonLei";
 import { MoonHeart } from "../components/MoonHeart";
+import { MoonInfoCards } from './components/MoonInfoCards'
 
 export const MoonDial = () => {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());

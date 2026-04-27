@@ -3,8 +3,8 @@
 
 import { Navigation } from './components/Navigation';
 import { Background } from './components/Background';
-import { Hero } from './sections/Hero';
 import { MoonDial } from './sections/MoonDial'; 
+
 import { Footer } from './sections/Footer';
 
 export default function App() {
@@ -14,8 +14,8 @@ export default function App() {
       <Background />
       <Navigation />
       <main>
-        {/* <Hero /> */}
         <MoonDial />
+
       </main>
       <Footer />
     </div>
