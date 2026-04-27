@@ -16,12 +16,12 @@ export const Logo = () => {
         animate={{ opacity: 1, y: 0 }}
         className="relative"
       > 
-        <h1 className="relative text-2xl md:text-3xl tracking-[0.35em] font-brand font-semibold text-white"> Kaulana Mahina </h1>
+        <h1 className="relative text-2xl md:text-3xl tracking-[0.35em] font-brand font-semibold text-white "> Kaulana Mahina </h1>
         <motion.p 
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.6 }} 
           transition={{ delay: 0.5 }}
-          className="text-base tracking-[0.5em] text-white uppercase font-bold mt-1 pl-1"
+          className="text-base tracking-[0.55em] text-white uppercase font-bold mt-1 pl-1"
         >
           The Position of the Moon
         </motion.p>
