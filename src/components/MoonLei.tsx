@@ -6,18 +6,14 @@ import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { MOON_DATA } from "../data/moons";
 
-// The glow component to ensure clean mounting/unmounting of glow based on user selection of another moon.
 const MoonGlow = ({ id }: { id: number }) => (
   <motion.div
     key={`glow-${id}`}
     initial={{ opacity: 0, scale: 0.8 }}
-    animate={{ 
-      opacity: [0.5, 0.6, 0.5], 
-      scale: [1, 1.2, 1] 
-    }}
+    animate={{ opacity: [0.3, 0.6, 0.3], scale: [1, 1.2, 1] }}
     exit={{ opacity: 0, scale: 0.5, transition: { duration: 0.3 } }}
     transition={{ 
-      opacity: { duration: 5, repeat: Infinity, ease: "easeInOut" },
+      opacity: { duration: 3, repeat: Infinity, ease: "easeInOut" },
       scale: { duration: 4, repeat: Infinity, ease: "easeInOut" },
       default: { duration: 0.5 } 
     }}
@@ -52,17 +48,16 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
         return (
           <div
             key={moon.id}
-            className="absolute origin-center flex items-center justify-center pointer-events-auto z-60 mt-12"
+            className="absolute origin-center flex items-center justify-center pointer-events-auto"
             style={{
               left: `calc(50% + ${moon.x}px)`,
               top: `calc(50% + ${moon.y}px)`,
               width: `${slotSize}px`,
               height: `${slotSize}px`,
               transform: "translate(-50%, -50%)",
-              zIndex: isActive ? 50 : isHovered ? 40 : 10,
+              zIndex: isHovered ? 100 : isActive ? 50 : 10,
             }}
           >
-            {/* THE GLOW - Wrapped in AnimatePresence per-moon */}
             <AnimatePresence>
               {isActive && <MoonGlow id={moon.id} />}
             </AnimatePresence>
@@ -74,10 +69,9 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
               className={`relative group rounded-full transition-all duration-700 ease-in-out focus:outline-none flex items-center justify-center
                 ${isActive 
                   ? "scale-110 md:scale-125 shadow-orb" 
-                  : `opacity-50 grayscale-[40%] hover:grayscale-0 hover:opacity-100 ${isHovered ? "scale-110 shadow-orb-hover" : ""}`
+                  : `opacity-30 grayscale-[40%] hover:grayscale-0 hover:opacity-100 ${isHovered ? "scale-110 shadow-orb-hover" : ""}`
                 }`}
             >
-              {/* THE CORONA (Static Ring) */}
               {isActive && (
                 <div className="absolute inset-[-4px] rounded-full border-2 border-[var(--color-accent-soft)]/30 mix-blend-plus-lighter" />
               )}
@@ -90,15 +84,17 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
                   ${isActive ? "brightness-125" : "brightness-75 hover:brightness-100"}`}
               />
 
+              {/* TOOLTIP WITH FORCED HIGH Z-INDEX */}
               <AnimatePresence>
                 {isHovered && !isActive && (
                   <motion.div
                     initial={{ opacity: 0, y: tooltipInward ? -5 : 5 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className={`absolute whitespace-nowrap bg-[#0a0514]/95 px-3 py-1 text-[10px] md:text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-accent-soft)] border-b border-[var(--color-accent-soft)]/40 pointer-events-none z-50
-                      ${tooltipInward ? "-top-10" : "-bottom-10"}
+                    className={`absolute whitespace-nowrap bg-[#0a0514] px-3 py-1 text-[10px] md:text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-accent-soft)] border border-[var(--color-accent-soft)]/40 pointer-events-none shadow-2xl rounded-sm
+                      ${tooltipInward ? "-top-12" : "-bottom-12"}
                     `}
+                    style={{ zIndex: 110 }} 
                   >
                     {moon.name}
                   </motion.div>
