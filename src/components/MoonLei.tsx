@@ -1,7 +1,6 @@
 // MoonLei.tsx - Just a lei of moons around the neck of Hina, the Moon goddess. 
 // This is where the magic happens - the circular layout of 30 moon phases, the click interactions, the hover tooltips. 
 // It's a bit of trigonometry to place each moon along a responsive radius.
-
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { MOON_DATA } from "../data/moons";
@@ -13,37 +12,15 @@ interface MoonLeiProps {
   radius: number;
 }
 
-// 1. Sub-component for the Pulsing Glow 
-const MoonGlow = ({ id }: { id: number }) => (
-  <motion.div
-    key={`glow-${id}`}
-    initial={{ opacity: 0, scale: 0.8 }}
-    animate={{ 
-      opacity: [0.3, 0.6, 0.3], 
-      scale: [1, 1.2, 1] 
-    }}
-    exit={{ opacity: 0, scale: 0.5 }}
-    transition={{ 
-      opacity: { duration: 3, repeat: Infinity, ease: "easeInOut" },
-      scale: { duration: 4, repeat: Infinity, ease: "easeInOut" },
-      default: { duration: 0.5 } 
-    }}
-    className="absolute inset-0 rounded-full bg-[var(--color-accent-soft)] blur-2xl mix-blend-screen"
-  />
-);
-
 export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radius }: MoonLeiProps) => {
   const [hoveredMoonId, setHoveredMoonId] = useState<number | null>(null);
 
-  // Responsive sizing constants
   const isSmallScale = radius < 160;
   const slotSize = isSmallScale ? 48 : 64;
   const moonImgSize = isSmallScale ? "w-9 h-9" : "md:w-14 md:h-14 w-10 h-10";
 
-  // Position calculations
   const moonsWithPositions = useMemo(() => {
     return MOON_DATA.map((moon) => {
-      // Logic for coordinates
       const angleDeg = 90 + moon.id * 12;
       const angleRad = (angleDeg * Math.PI) / 180;
       const x = radius * Math.cos(angleRad);
@@ -54,10 +31,12 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
 
   return (
     <div className="absolute inset-0 pointer-events-none">
-      {/* 2. Global Fade Transition for Hemisphere Toggle */}
+      {/* LEAVING THE FADE HERE FOR THE N/S SWITCH
+         But we are making the internal logic bone-simple.
+      */}
       <AnimatePresence mode="wait">
         <motion.div
-          key={isSouthernHemisphere ? "south-mode" : "north-mode"}
+          key={isSouthernHemisphere ? "south" : "north"}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -82,10 +61,24 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
                   zIndex: isHovered ? 100 : isActive ? 50 : 10,
                 }}
               >
-                {/* Active Moon Pulse */}
-                <AnimatePresence>
-                  {isActive && <MoonGlow id={moon.id} />}
-                </AnimatePresence>
+                {/* THE ORIGINAL GLOW FIX: 
+                    No AnimatePresence here. Just a raw motion.div.
+                    When isActive becomes false, React destroys this immediately.
+                */}
+                {isActive && (
+                  <motion.div
+                    animate={{ 
+                      opacity: [0.2, 0.5, 0.2], 
+                      scale: [1, 1.2, 1] 
+                    }}
+                    transition={{ 
+                      duration: 4, 
+                      repeat: Infinity, 
+                      ease: "easeInOut" 
+                    }}
+                    className="absolute inset-0 rounded-full bg-[var(--color-accent-soft)] blur-2xl mix-blend-screen"
+                  />
+                )}
 
                 <button
                   onMouseEnter={() => setHoveredMoonId(moon.id)}
@@ -97,21 +90,19 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
                       : `opacity-30 grayscale-[40%] hover:grayscale-0 hover:opacity-100 ${isHovered ? "scale-110 shadow-orb-hover" : ""}`
                     }`}
                 >
-                  {/* The Corona Ring */}
                   {isActive && (
                     <div className="absolute inset-[-4px] rounded-full border-2 border-[var(--color-accent-soft)]/30 mix-blend-plus-lighter" />
                   )}
 
                   <img
                     src={moon.image}
-                    alt="{moon.name}"
-                    // Note: No transition classes here to ensure the flip is instant during the parent's fade
+                    alt=""
                     className={`${moonImgSize} rounded-full object-cover relative z-10
                       ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}
                       ${isActive ? "brightness-125" : "brightness-75 hover:brightness-100"}`}
                   />
 
-                  {/* Moon Name on Hover */}
+                  {/* Tooltips - Only use AnimatePresence for the text labels */}
                   <AnimatePresence>
                     {isHovered && !isActive && (
                       <motion.div
