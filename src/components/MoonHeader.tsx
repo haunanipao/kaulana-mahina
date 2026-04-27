@@ -86,7 +86,7 @@ export const MoonHeader = ({
       </div>
 
       {/* ROW 2: Hemisphere Toggle */}
-      <div className="relative flex items-center bg-white/5 p-1 rounded-full border border-white/10 w-full h-12 glass-glint cursor-pointer">
+      <div className="relative flex items-center bg-white/5 p-1 rounded-full border border-white/10 w-full h-12 cursor-pointer">
       <motion.div
         /* Added pointer-events-none so it doesn't block the cursor */
         className="absolute top-1 bottom-1 left-1 bg-[var(--color-accent-soft)]/20 rounded-full border border-[var(--color-accent-soft)]/40 shadow-[0_0_15px_rgba(212,80,150,0.4)] pointer-events-none"
