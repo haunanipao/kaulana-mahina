@@ -34,7 +34,7 @@ export const MoonHeart = ({ activeMoon, isSouthernHemisphere }: MoonHeartProps) 
           
           <div className="flex flex-col gap-2 mt-2 md:mt-4">
             <span className="text-[var(--color-accent-soft)] text-[12px] md:text-[14px] uppercase tracking-[0.4em] font-bold">
-              Night {activeMoon.id} of 30 <br /> {activeMoon.anahulu}
+              Moon Phase {activeMoon.id} of 30 <br /> {activeMoon.anahulu}
             </span>
             <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight font-['Montserrat_Alternates',sans-serif]">
               {activeMoon.name}
