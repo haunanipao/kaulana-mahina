@@ -15,9 +15,20 @@
   /* Mapping for older components */
   --primary: var(--color-accent-soft); 
   --text: #FCF0F2;
+  
+  --font-brand: 'Cinzel Decorative', serif;
+  --font-body: 'Montserrat Alternates', sans-serif;
 }
 
+
 @layer components {
+
+  .font-brand {
+    font-family: var(--font-brand);
+  }
+  .font-ui {
+    font-family: var(--font-body);
+  }
 
   .glass-glint, .date-nav-instrument {
     position: relative;
