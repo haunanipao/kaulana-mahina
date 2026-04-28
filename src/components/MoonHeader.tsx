@@ -32,11 +32,10 @@ export const MoonHeader = ({
   };
 
   return (
-    <div className="relative z-30 flex flex-col items-center gap-6 w-full max-w-lg mb-10 px-4 pt-16 md:pt-4 transition-all">
+    <div className="relative z-30 flex flex-col items-center gap-5 w-full max-w-3xl mb-10 px-4 pt-16 md:pt-4 transition-all">
 
-      {/* ROW 1: Date Navigation + Today's Moon */}
-      <div className="flex flex-col sm:flex-row items-center gap-4 w-full">
-        <div className="date-nav-instrument group flex-1 w-full flex items-center justify-between liquid-glass rounded-full shadow-2xl p-2 border border-white/30 relative hover:shadow-[0_0_20px_rgba(212,80,150,0.4)]">
+      <div className="flex flex-col sm:flex-row items-stretch gap-4 w-full">
+        <div className="date-nav-instrument group flex-[2] w-full flex items-center justify-between rounded-2xl relative px-2 py-1 transition-all duration-500 bg-white/5 backdrop-blur-md border border-white/20 hover:border-white/40 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(212,80,150,0.8)]">
           <button
             onClick={() => setSelectedDate(subDays(selectedDate, 1))}
             className="p-3 hover:bg-white/10 rounded-full transition-colors text-[var(--color-accent-soft)] active:scale-90"
@@ -75,14 +74,16 @@ export const MoonHeader = ({
         </div>
 
         {/* Today Button */}
-        <Button 
-          label="Today's Moon" 
-          onClick={() => setSelectedDate(new Date())} 
-          icon="target" 
-          variant="ghost" 
-          size="md"
-          className="w-full sm:w-auto whitespace-nowrap shadow-orb-hover cursor-pointer"
-        />
+        <div className="flex-1 flex">
+          <Button 
+            label="Tonight's Moon" 
+            onClick={() => setSelectedDate(new Date())} 
+            icon="target" 
+            variant="ghost" 
+            size="md"
+            className="w-full h-full min-h-[64px] !rounded-2xl whitespace-nowrap shadow-orb-hover cursor-pointer border border-white/20"
+          />
+        </div>
       </div>
 
       {/* ROW 2: Hemisphere Toggle */}

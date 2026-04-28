@@ -3,14 +3,15 @@
 
 :root {
   --moon-bg: #050505;
-  --moon-gold: #f59e0b;
+  --moon-gold: #f5da0b;
   --moon-silver: #a1a1aa;
   --moon-accent: #3f3f46;
   
   /* Unified Glow Colors */
   --color-accent-soft: #d45096;
   --color-accent-magenta: #c1138e;
-  --color-accent-bright: #ffffff; /* Use white for the 'hot' center of glows */
+  --color-accent-bright: #ffffff; 
+
 
   /* Mapping for older components */
   --primary: var(--color-accent-soft); 
@@ -18,6 +19,8 @@
   
   --font-brand: 'Cinzel Decorative', serif;
   --font-body: 'Montserrat Alternates', sans-serif;
+  --font-heading: 'Spirax', system-ui;
+ 
 }
 
 
@@ -29,11 +32,17 @@
   .font-ui {
     font-family: var(--font-body);
   }
+   .font-nav {
+    font-family: var(--font-heading);
+  }
+
 
   .glass-glint, .date-nav-instrument {
     position: relative;
     overflow: hidden;
   }
+
+  
 
   .glass-glint::after, .date-nav-instrument::after {
     content: "";

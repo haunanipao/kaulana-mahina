@@ -41,7 +41,7 @@ const dynamicRadius = windowWidth < 768
   }, [selectedDate]);
 
   return (
-    <section className="relative w-full flex flex-col items-center pt-20 md:pt-28 pb-12 min-h-screen">
+    <section className="relative w-full flex flex-col items-center pt-20 md:pt-28 pb-12 min-h-screen gap-4">
       <div className="z-30 scale-90 md:scale-100">
         <MoonHeader 
           selectedDate={selectedDate}

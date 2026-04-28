@@ -30,10 +30,8 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
   }, [radius]);
 
   return (
-    <div className="absolute inset-0 pointer-events-none">
-      {/* LEAVING THE FADE HERE FOR THE N/S SWITCH
-         But we are making the internal logic bone-simple.
-      */}
+    <div className="absolute inset-0 pointer-events-none mt-2">
+      
       <AnimatePresence mode="wait">
         <motion.div
           key={isSouthernHemisphere ? "south" : "north"}
@@ -61,10 +59,7 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
                   zIndex: isHovered ? 100 : isActive ? 50 : 10,
                 }}
               >
-                {/* THE ORIGINAL GLOW FIX: 
-                    No AnimatePresence here. Just a raw motion.div.
-                    When isActive becomes false, React destroys this immediately.
-                */}
+               
                 {isActive && (
                   <motion.div
                     animate={{ 
