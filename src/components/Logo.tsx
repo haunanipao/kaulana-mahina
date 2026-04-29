@@ -1,5 +1,5 @@
 // ============================================
-// Logo.tsx
+// Logo.tsx Kaulana Mahina
 // src/components/Logo.tsx
 // ============================================
 
@@ -14,15 +14,15 @@ export const Logo = () => {
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
         className="relative"
       > 
-        <h1 className="relative text-2xl md:text-3xl tracking-[0.35em] font-brand font-semibold text-white "> Kaulana Mahina </h1>
+        <h1 className="relative text-2xl md:text-3xl tracking-[0.35em]  font-semibold text-white font-brand "> Kaulana Mahina </h1>
         <motion.p 
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.6 }} 
+          animate={{ opacity: 0.7 }} 
           transition={{ delay: 0.5 }}
-          className="text-base tracking-[0.55em] text-white uppercase font-bold mt-1 pl-1"
-        >
+          className="text-base tracking-[0.48em] text-white uppercase font-bold mt-2 pl-0 font-brand ">
           The Position of the Moon
         </motion.p>
       </motion.div>

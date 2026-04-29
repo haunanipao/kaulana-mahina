@@ -20,17 +20,17 @@ export const MoonDial = () => {
 );
 
    // RESPONSIVE RADIUS
-useEffect(() => {
-  const handleResize = () => {
-    setWindowWidth(window.innerWidth);
-    setWindowHeight(window.innerHeight);
-  };
-  window.addEventListener("resize", handleResize);
-  return () => window.removeEventListener("resize", handleResize);
-}, []);
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowWidth(window.innerWidth);
+      setWindowHeight(window.innerHeight);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   // CALCULATED RADIUS
-const dynamicRadius = windowWidth < 768 
+  const dynamicRadius = windowWidth < 768 
   ? Math.min(windowWidth / 2 - 60, windowHeight / 3.5) // Mobile constraint
   : Math.min(360, windowHeight / 2.8);
   const activeMoon = MOON_DATA.find((m) => m.id === activeMoonId) || MOON_DATA[0];

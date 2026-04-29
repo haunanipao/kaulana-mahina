@@ -1,9 +1,12 @@
+/* ============================================================================= */
 // MoonHeader.tsx
 // This component is responsible for rendering the header section of the Moon Dial, which includes:
 // - Date navigation (previous/next day)
 // - A date picker for direct selection
 // - A toggle for switching between Northern and Southern Hemisphere views
 // - A "Today" button to quickly jump to the current date
+/* ============================================================================= */
+
 import React, { useRef } from "react";
 import { format, addDays, subDays, isValid } from "date-fns";
 import { motion } from "motion/react";

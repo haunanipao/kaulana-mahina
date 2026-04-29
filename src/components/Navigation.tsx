@@ -13,7 +13,6 @@ export const Navigation = () => {
       
       <Logo />
 
-
       {/* Nav Links - Bright White with Hover Glow */}
       {/* <div className="hidden md:flex gap-8 text-[11px] font-bold uppercase tracking-widest text-white">
         <a href="#case-study" className="hover:text-[var(--color-accent-soft)] transition-all hover:drop-shadow-[0_0_8px_rgba(212,80,150,0.8)]">About</a>
