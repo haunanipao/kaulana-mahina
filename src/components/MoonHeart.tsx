@@ -1,6 +1,6 @@
 // MoonHeart.tsx
 // This component displays the heart of the moon dial, showing the active moon's image and details.
-// MoonHeart.tsx
+
 import React from "react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -16,7 +16,7 @@ interface MoonHeartProps {
 
 export const MoonHeart = ({ activeMoon, isSouthernHemisphere }: MoonHeartProps) => {
   return (
-    <div className="absolute z-10 flex flex-col items-center justify-center text-center p-8 bg-black/30 backdrop-blur-2xl rounded-full border border-white/10 w-[280px] h-[280px] md:w-[420px] md:h-[420px] shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
+    <div className="absolute z-5 flex flex-col items-center justify-center text-center p-8 bg-black/30 backdrop-blur-2xl rounded-full border border-white/10 w-[280px] h-[280px] md:w-[420px] md:h-[420px] shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
       <AnimatePresence mode="wait">
         {/* CRITICAL CHANGE: Added hemisphere to the key. 
           This tells Framer Motion: "If the hemisphere changes, 
@@ -34,7 +34,6 @@ export const MoonHeart = ({ activeMoon, isSouthernHemisphere }: MoonHeartProps) 
           <img
             src={activeMoon.image}
             alt={activeMoon.name}
-            // REMOVED 'duration-700' transition so it doesn't spin visibly
             className={`w-28 h-28 md:w-56 md:h-56 object-cover 
               ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`} 
           />
