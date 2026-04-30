@@ -18,11 +18,6 @@ export const MoonHeart = ({ activeMoon, isSouthernHemisphere }: MoonHeartProps) 
   return (
     <div className="absolute z-5 flex flex-col items-center justify-center text-center p-8 bg-black/30 backdrop-blur-2xl rounded-full border border-white/10 w-[280px] h-[280px] md:w-[420px] md:h-[420px] shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
       <AnimatePresence mode="wait">
-        {/* CRITICAL CHANGE: Added hemisphere to the key. 
-          This tells Framer Motion: "If the hemisphere changes, 
-          unmount the old view and fade-in the new view" 
-          instead of trying to rotate the existing image.
-        */}
         <motion.div
           key={`${activeMoon.id}-${isSouthernHemisphere}`}
           initial={{ opacity: 0, scale: 0.95, filter: "blur(15px)" }}
@@ -34,7 +29,7 @@ export const MoonHeart = ({ activeMoon, isSouthernHemisphere }: MoonHeartProps) 
           <img
             src={activeMoon.image}
             alt={activeMoon.name}
-            className={`w-28 h-28 md:w-56 md:h-56 object-cover 
+            className={`w-28 h-28 md:w-60 md:h-60 object-cover 
               ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`} 
           />
           

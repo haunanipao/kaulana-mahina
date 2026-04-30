@@ -38,25 +38,34 @@ export const MoonHeader = ({
     <div className="relative z-30 flex flex-col items-center gap-5 w-full max-w-3xl mb-10 px-4 pt-16 md:pt-4 transition-all">
 
       <div className="flex flex-col sm:flex-row items-stretch gap-4 w-full">
-        <div className="date-nav-instrument group flex-[2] w-full flex items-center justify-between rounded-2xl relative px-2 py-1 transition-all duration-500 bg-white/5 backdrop-blur-md border border-white/20 hover:border-white/40 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(212,80,150,0.8)]">
+        {/* DATE NAVIGATION */}
+        <div className="flex-[2] w-full flex items-center justify-between rounded-2xl relative px-2 py-1 gap-2 transition-all ui-glass-base text-highlight">
           <button
             onClick={() => setSelectedDate(subDays(selectedDate, 1))}
-            className="p-3 hover:bg-white/10 rounded-full transition-colors text-[var(--color-accent-soft)] active:scale-90"
-          >
+            className="p-3 hover:bg-white/10 rounded-full transition-colors text-[var(--color-accent-soft)] active:scale-90">
             <ChevronLeft size={24} />
           </button>
-
+        
+          {/* <Button 
+            onClick={() => setSelectedDate(subDays(selectedDate, 1))}
+            icon="chevronleft"
+            isCircle 
+            variant="ghost" 
+            size="sm"
+            className="p-3 transition-colors hover:bg-white/10  active:scale-90"
+          /> */}
+        
           <div 
             className="flex flex-col items-center cursor-pointer group relative"
-            onClick={() => dateInputRef.current?.showPicker?.()}
-          >
+            onClick={() => dateInputRef.current?.showPicker?.()}>
+
             <span className="day-name-glow text-[10px] tracking-[0.3em] uppercase font-bold mb-1">
               {format(selectedDate, "EEEE")}
             </span>
 
             <div className="text-lg md:text-xl font-light text-white flex items-center gap-3">
               {format(selectedDate, "d MMMM yyyy")}
-              <CalendarIcon size={18} className="text-[var(--color-accent-soft)] opacity-60 group-hover:opacity-100 transition-opacity" />
+              <CalendarIcon size={22} className="text-[var(--color-accent-soft)] opacity-60 group-hover:opacity-100 transition-opacity" />
             </div>
 
             <input
@@ -67,11 +76,17 @@ export const MoonHeader = ({
               onChange={handleDateChange}
             />
           </div>
-
+          {/* <Button 
+            onClick={() => setSelectedDate(addDays(selectedDate, 1))}
+            icon="chevronright"
+            isCircle 
+            variant="ghost" 
+            size="sm"
+            className="p-3 hover:bg-white/10 rounded-full transition-colors text-[var(--color-accent-soft)] active:scale-90"
+          /> */}
           <button
             onClick={() => setSelectedDate(addDays(selectedDate, 1))}
-            className="p-3 hover:bg-white/10 rounded-full transition-colors text-[var(--color-accent-soft)] active:scale-90"
-          >
+            className="p-3 hover:bg-white/10 rounded-full transition-colors text-[var(--color-accent-soft)] active:scale-90">
             <ChevronRight size={24} />
           </button>
         </div>
@@ -84,7 +99,7 @@ export const MoonHeader = ({
             icon="target" 
             variant="ghost" 
             size="md"
-            className="w-full h-full min-h-[64px] !rounded-2xl whitespace-nowrap shadow-orb-hover cursor-pointer border border-white/20"
+            className="w-full h-full min-h-[64px] !rounded-2xl whitespace-nowrap shadow-orb-hover cursor-pointer border border-white/20 ui-glass-base text-highlight"
           />
         </div>
       </div>
@@ -103,7 +118,7 @@ export const MoonHeader = ({
         label="North"
         icon="moon"
         size="sm"
-        className={!isSouthernHemisphere ? "text-white drop-shadow-[0_0_8px_rgba(212,80,150,0.8)]" : "text-white/30"}
+        className={!isSouthernHemisphere ? "text-white drop-shadow-[0_0_8px_rgba(212,80,150,0.8)]" : "text-white/30 text-highlight"}
         onClick={() => setIsSouthernHemisphere(false)}
       />
       

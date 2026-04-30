@@ -13,13 +13,13 @@ export const Footer = () => {
     <footer className="w-full text-white border-t border-white/10 py-16 px-8 relative z-10 backdrop-blur-xl bg-[#0a0514]/50">
       <div className="max-w-7xl mx-auto flex flex-col items-center justify-center gap-6">
         
-        <Button             
+        <Button    
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}         
             icon="moon"
             isCircle 
             variant="ghost" 
             size="md" 
             className="shadow-orb shadow-orb-hover"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} 
           />
           
        

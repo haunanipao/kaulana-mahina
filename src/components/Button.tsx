@@ -3,25 +3,27 @@
 - Improved accessibility by allowing both anchor and button elements
 - Refined styling for better visual consistency and hover effects
 */
-
-import { Calendar, ArrowUpRight, Moon, Target } from "lucide-react";
+import React from "react";
+import { Calendar, ArrowUpRight, Moon, Target, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface ButtonProps {
   label: string; // The text to display on the button
-  href?: string; // Link URL (if provided, renders an anchor tag instead of a button)
+  href?: string; // Link URL (if provided, renders an anchor tag instead of onClick button)
   onClick?: () => void; // Added for button functionality
-  variant?: 'primary' | 'secondary' | 'ghost'; // Added 'ghost' for your Moon style
-  icon?: 'calendar' | 'arrow' | 'moon'; // Support for multiple icons with a mapping to actual components
+  variant?: 'primary' | 'secondary' | 'ghost'; 
+  icon?: 'calendar' | 'arrow' | 'moon' | 'chevronleft' | 'chevronright' | 'target'; 
   iconClassName?: string;
-  size?: 'sm' | 'md' | 'lg'; // Added size prop for better control over button dimensions
+  size?: 'sm' | 'md' | 'lg'; // Added size prop for button dimensions
   className?: string; // Allow custom classes for additional styling
   type?: "button" | "submit"; // Good practice for form buttons
   isCircle?: boolean; // For circle buttons
 }
 
 const icons = {
-  calendar: Calendar,
   arrow: ArrowUpRight,
+  calendar: Calendar,
+  chevronleft: ChevronLeft,
+  chevronright: ChevronRight,
   moon: Moon,
   target: Target,
 };

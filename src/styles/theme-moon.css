@@ -16,35 +16,29 @@
   /* Mapping for older components */
   --primary: var(--color-accent-soft); 
   --text: #FCF0F2;
-  
-  --font-brand: 'Cinzel Decorative', serif;
-  --font-body: 'Montserrat Alternates', sans-serif;
-  --font-heading: 'Spirax', system-ui;
  
+  
 }
 
 
 @layer components {
 
   .font-brand {
-    font-family: var(--font-brand);
+    font-family:'Cinzel Decorative', serif;
   }
-  .font-ui {
-    font-family: var(--font-body);
-  }
-   .font-nav {
-    font-family: var(--font-heading);
+  .font-body {
+    font-family: 'Montserrat Alternates', sans-serif;
   }
 
-
-  .glass-glint, .date-nav-instrument {
+  .text-primary {
+    color: var(--color-accent-soft);
+  }
+  .text-highlight {
     position: relative;
     overflow: hidden;
   }
-
-  
-
-  .glass-glint::after, .date-nav-instrument::after {
+ 
+  .text-highlight::after {
     content: "";
     position: absolute;
     top: 0; 
@@ -57,14 +51,14 @@
       rgba(255, 255, 255, 0.12), /* Sharper reflection */
       transparent
     );
-    transition: 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    
     pointer-events: none;
   }
 
-  .glass-glint:hover::after, .date-nav-instrument:hover::after {
+  .text-highlight:hover::after {
     left: 150%;
   }
-
+ 
   /* LIQUID GLASS BASE */
   .liquid-glass {
     background: rgba(255, 255, 255, 0.03);
@@ -75,13 +69,25 @@
     transition: all 0.4s ease;
   }
 
-  /* DATE BAR SPECIFIC HOVER */
-  .date-nav-instrument:hover {
-    border-color: rgba(212, 80, 150, 0.4) !important;
-    box-shadow: 
-      0 0 30px rgba(212, 80, 150, 0.1),
-      inset 0 0 15px rgba(212, 80, 150, 0.05);
+  @layer components {
+
+  .ui-glass-base {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
+
+  /* THE HOVER: Synced border and high-intensity glow */
+  .ui-glass-base:hover {
+    background: rgba(255, 255, 255, 0.08);
+    /* Exact 0.8 opacity magenta border */
+    border-color: rgba(212, 80, 150, 0.8) !important;
+    /* Exact 0.8 opacity magenta glow */
+    box-shadow: 0 0 20px rgba(212, 80, 150, 0.8) !important;
+  }
+}
 
   /*  DAY NAME */
   .day-name-glow {
@@ -90,7 +96,7 @@
     transition: all 0.4s ease-in-out;
   }
 
-  .date-nav-instrument:hover .day-name-glow {
+  .text-highlight:hover .day-name-glow:hover {
     color: var(--color-accent-bright) !important;
     opacity: 1 !important;
     text-shadow: 0 0 10px var(--color-accent-soft), 0 0 20px var(--color-accent-soft);
