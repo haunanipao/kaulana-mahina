@@ -54,10 +54,10 @@ export const Button = ({
     lg: 24
   };
 
-  const baseStyles = "inline-flex items-center justify-center gap-2 rounded-full tracking-widest transition-all duration-200 uppercase whitespace-nowrap active:scale-95";
+  const baseStyles = "inline-flex items-center justify-center rounded-full tracking-widest uppercase whitespace-nowrap gap-2 transition-all duration-200 active:scale-95";
 
   const variantStyles = {
-    primary: "bg-primary text-white hover:scale-105 hover-primary shadow-lg shadow-primary/20",
+    primary: "bg-primary text-white shadow-lg shadow-primary/20 hover:scale-105 hover-primary",
     secondary: "bg-white text-bg hover:bg-dsn-hover hover:scale-105",
     ghost: `
       bg-white/5 border border-white/10 text-white/50 
@@ -65,7 +65,7 @@ export const Button = ({
       hover:border-[#d45096]/50 
       hover:shadow-[0_0_20px_rgba(212,80,150,0.4)]
     `,
-    toggle: "bg-transparent border-none shadow-none hover:scale-100 flex-1 z-10"
+    toggle: "flex-1 z-10 bg-transparent border-none shadow-none hover:scale-100"
   };
 
   const paddingClass = isCircle ? "p-0" : ""; // Remove padding for circles
