@@ -21,7 +21,6 @@ export interface Moon {
 export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
   const id = i + 1; // Array starts at 0, but the moon number start at 1, eg in public/moons/1.png etc
 
-  // Manually extracted descriptions and modernContexts from moonsInfo.ts
   const moonInfo = {
     1: { description: "First night of the new moon. A faint sliver of light appears.", modernContext: "A time for new beginnings. Set intentions for the coming cycle." },
     2: { description: "Crescent moon. Shadows are cast.", modernContext: "Good for gathering strength. The energy starts to build." },

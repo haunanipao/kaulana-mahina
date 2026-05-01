@@ -17,7 +17,7 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
 
   const isSmallScale = radius < 200;
   const slotSize = isSmallScale ? 50 : 70;
-  const moonImgSize = isSmallScale ? "w-10 h-10" : "sm:w-[50px] sm:h-[50px] md:w-[60px] md:h-[60px]";
+  const moonImgSize = isSmallScale ? "w-8 h-8" : "sm:w-[50px] sm:h-[50px] md:w-[60px] md:h-[60px]";
 
   const moonsWithPositions = useMemo(() => {
     return MOON_DATA.map((moon) => {
