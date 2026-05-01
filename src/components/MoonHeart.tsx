@@ -16,7 +16,7 @@ interface MoonHeartProps {
 
 export const MoonHeart = ({ activeMoon, isSouthernHemisphere }: MoonHeartProps) => {
   return (
-    <div className="absolute z-5 flex flex-col items-center justify-center text-center p-8 bg-black/30 backdrop-blur-2xl rounded-full border border-white/10 w-[280px] h-[280px] md:w-[420px] md:h-[420px] shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
+    <div className="absolute z-5 flex flex-col items-center justify-center text-center w-[250px] h-[250px] sm:w-[350px] sm:h-[350px] md:w-[450px] md:h-[450px] p-10 rounded-full border border-white/10 bg-black/30 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
       <AnimatePresence mode="wait">
         <motion.div
           key={`${activeMoon.id}-${isSouthernHemisphere}`}
@@ -29,15 +29,15 @@ export const MoonHeart = ({ activeMoon, isSouthernHemisphere }: MoonHeartProps) 
           <img
             src={activeMoon.image}
             alt={activeMoon.name}
-            className={`w-28 h-28 md:w-60 md:h-60 object-cover 
+            className={`w-25 h-25 sm:w-40 sm:h-40 md:w-60 md:h-60 object-cover 
               ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`} 
           />
           
-          <div className="flex flex-col gap-2 mt-2 md:mt-4">
-            <span className="text-[var(--color-accent-soft)] text-[12px] md:text-[14px] uppercase tracking-[0.4em] font-bold">
+          <div className="flex flex-col mt-5 gap-2">
+            <span className="text-[var(--color-accent-soft)] text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-[0.4em]">
               Moon {activeMoon.id} of 30 <br /> {activeMoon.anahulu}
             </span>
-            <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight font-['Montserrat_Alternates',sans-serif]">
+            <h2 className="text-xl sm:text-3xl md:text-5xl font-bold text-white tracking-tight font-body">
               {activeMoon.name}
             </h2>
           </div>

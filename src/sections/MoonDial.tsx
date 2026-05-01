@@ -5,7 +5,7 @@ import { calculateLunarIndex } from "../utils/lunarMath";
 import { MoonHeader } from "../components/MoonHeader";
 import { MoonLei } from "../components/MoonLei";
 import { MoonHeart } from "../components/MoonHeart";
-import { MoonInfoCards } from './components/MoonInfoCards'
+import { MoonInfoCards } from '../components/MoonInfoCards'
 
 export const MoonDial = () => {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
@@ -41,7 +41,7 @@ export const MoonDial = () => {
   }, [selectedDate]);
 
   return (
-    <section className="relative w-full flex flex-col items-center pt-20 md:pt-28 pb-12 min-h-screen gap-4">
+    <section className="relative flex flex-col items-center w-full min-h-screen pt-20 md:pt-30 pb-10 gap-5">
       <div className="z-30 scale-90 md:scale-100">
         <MoonHeader 
           selectedDate={selectedDate}
@@ -52,7 +52,7 @@ export const MoonDial = () => {
       </div>
       {/* Container for the Moon Dial */}
       <div 
-      className="relative flex items-center justify-center mt-[-20px] md:mt-[-40px]" 
+      className="relative flex items-center justify-center mt-[-20px] md:mt-[-50px]" 
       style={{ width: dynamicRadius * 2.2, height: dynamicRadius * 2.2 }}
     >      
         <MoonLei 
@@ -66,7 +66,12 @@ export const MoonDial = () => {
           isSouthernHemisphere={isSouthernHemisphere}
         />
         {/* BACKGROUND GLOW */}
-        <div className="absolute inset-[-50%] rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none z-0" />
+        <div className="absolute inset-[-50%] z-0 rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none" />
+      </div>
+
+      {/* Moon Info Cards */}
+      <div className="flex justify-center w-full mt-10 md:mt-20">
+        <MoonInfoCards moon={activeMoon} />
       </div>
     </section>
   );

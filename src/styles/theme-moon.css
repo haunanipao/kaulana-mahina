@@ -58,23 +58,12 @@
   .text-highlight:hover::after {
     left: 150%;
   }
- 
-  /* LIQUID GLASS BASE */
-  .liquid-glass {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
-    transition: all 0.4s ease;
-  }
 
-  @layer components {
 
   .ui-glass-base {
     background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -82,14 +71,9 @@
   /* THE HOVER: Synced border and high-intensity glow */
   .ui-glass-base:hover {
     background: rgba(255, 255, 255, 0.08);
-    /* Exact 0.8 opacity magenta border */
     border-color: rgba(212, 80, 150, 0.8) !important;
-    /* Exact 0.8 opacity magenta glow */
-    box-shadow: 0 0 20px rgba(212, 80, 150, 0.8) !important;
+    box-shadow: 0 0 25px rgba(212, 80, 150, 0.8) !important;
   }
-}
-
-  /*  DAY NAME */
   .day-name-glow {
     color: var(--color-accent-soft);
     opacity: 0.6;
@@ -99,7 +83,7 @@
   .text-highlight:hover .day-name-glow:hover {
     color: var(--color-accent-bright) !important;
     opacity: 1 !important;
-    text-shadow: 0 0 10px var(--color-accent-soft), 0 0 20px var(--color-accent-soft);
+    text-shadow: 0 0 10px var(--color-accent-soft), 0 0 25px var(--color-accent-soft);
   }
 
   /* TOGGLE INSTRUMENT */
@@ -127,5 +111,4 @@
   }
   .bg-main { background-color: var(--moon-bg); }
 }
- 
   

@@ -15,9 +15,9 @@ interface MoonLeiProps {
 export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radius }: MoonLeiProps) => {
   const [hoveredMoonId, setHoveredMoonId] = useState<number | null>(null);
 
-  const isSmallScale = radius < 160;
-  const slotSize = isSmallScale ? 48 : 64;
-  const moonImgSize = isSmallScale ? "w-9 h-9" : "md:w-14 md:h-14 w-10 h-10";
+  const isSmallScale = radius < 200;
+  const slotSize = isSmallScale ? 50 : 70;
+  const moonImgSize = isSmallScale ? "w-10 h-10" : "sm:w-[50px] sm:h-[50px] md:w-[60px] md:h-[60px]";
 
   const moonsWithPositions = useMemo(() => {
     return MOON_DATA.map((moon) => {
@@ -30,7 +30,7 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
   }, [radius]);
 
   return (
-    <div className="absolute inset-0 pointer-events-none mt-2">
+    <div className="absolute inset-0 mt-5 pointer-events-none">
       
       <AnimatePresence mode="wait">
         <motion.div
@@ -79,20 +79,20 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
                   onMouseEnter={() => setHoveredMoonId(moon.id)}
                   onMouseLeave={() => setHoveredMoonId(null)}
                   onClick={() => onMoonClick(moon.id)}
-                  className={`relative group rounded-full transition-all duration-500 ease-in-out focus:outline-none flex items-center justify-center
+                  className={`relative flex items-center justify-center rounded-full group focus:outline-none transition-all duration-500 ease-in-out
                     ${isActive 
                       ? "scale-110 md:scale-125 shadow-orb" 
                       : `opacity-30 grayscale-[40%] hover:grayscale-0 hover:opacity-100 ${isHovered ? "scale-110 shadow-orb-hover" : ""}`
                     }`}
                 >
                   {isActive && (
-                    <div className="absolute inset-[-4px] rounded-full border-2 border-[var(--color-accent-soft)]/30 mix-blend-plus-lighter" />
+                    <div className="absolute inset-[-5px] rounded-full border-2 border-[var(--color-accent-soft)]/30 mix-blend-plus-lighter" />
                   )}
 
                   <img
                     src={moon.image}
                     alt=""
-                    className={`${moonImgSize} rounded-full object-cover relative z-10
+                    className={`${moonImgSize} relative z-10 rounded-full object-cover
                       ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}
                       ${isActive ? "brightness-125" : "brightness-75 hover:brightness-100"}`}
                   />
@@ -105,7 +105,7 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
                         style={{ zIndex: 110 }}
-                        className={`absolute whitespace-nowrap bg-[#0a0514] px-3 py-1 text-[10px] md:text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-accent-soft)] border border-[var(--color-accent-soft)]/40 pointer-events-none shadow-2xl rounded-sm
+                        className={`absolute whitespace-nowrap px-3 py-1 text-[10px] md:text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-accent-soft)] bg-[#0a0514] border border-[var(--color-accent-soft)]/40 shadow-2xl rounded-sm pointer-events-none
                           ${tooltipInward ? "-top-12" : "-bottom-12"}
                         `}
                       >
