@@ -39,7 +39,7 @@ export const MoonHeader = ({
 
       <div className="flex flex-col md:flex-row items-stretch w-full gap-5">
         {/* DATE NAVIGATION */}
-        <div className="relative flex-[2] flex items-center justify-between w-full rounded-2xl px-5 py-2 gap-5 transition-all ui-glass-base text-highlight">
+        <div className="relative flex-[2] flex items-center justify-between w-full rounded-2xl px-2 py-2 gap-2 transition-all ui-glass-base text-highlight">
           <button
             onClick={() => setSelectedDate(subDays(selectedDate, 1))}
             className="p-3 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90">
@@ -56,7 +56,8 @@ export const MoonHeader = ({
 
             <div className="flex items-center text-lg md:text-2xl font-light text-white gap-3">
               {format(selectedDate, "d MMMM yyyy")}
-              <CalendarIcon size={22} className="text-[var(--color-accent-soft)] opacity-60 transition-opacity group-hover:opacity-100" />
+              {/* <CalendarIcon size={22} className="text-[var(--color-accent-soft)] opacity-60 transition-opacity group-hover:opacity-100" 
+              /> */}
             </div>
 
             <input
