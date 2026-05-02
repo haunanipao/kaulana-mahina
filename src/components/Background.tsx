@@ -13,9 +13,6 @@ export const Background = () => {
     background: 'radial-gradient(circle, var(--color-accent-soft) 0%, transparent 70%)',  }}/>
 
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px]">
-
-        <div className="absolute inset-0 rounded-full border-[2px] border-white/0 scale-[0.5]" />
-        <div className="absolute inset-0 rounded-full border-[1px] border-white/0 scale-[0.8]" />       
         <div className="absolute inset-0 rounded-full border-[4px] border-[var(--color-accent-soft)] opacity-20 blur-sm scale-[1.4]" />
       </div>
       

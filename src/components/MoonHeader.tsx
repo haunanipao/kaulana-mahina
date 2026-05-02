@@ -10,7 +10,7 @@
 import React, { useRef } from "react";
 import { format, addDays, subDays, isValid } from "date-fns";
 import { motion } from "motion/react";
-import { ChevronLeft, ChevronRight, Calendar as CalendarIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from './Button';
 
 interface MoonHeaderProps {
@@ -56,8 +56,6 @@ export const MoonHeader = ({
 
             <div className="flex items-center text-lg md:text-2xl font-light text-white gap-3">
               {format(selectedDate, "d MMMM yyyy")}
-              {/* <CalendarIcon size={22} className="text-[var(--color-accent-soft)] opacity-60 transition-opacity group-hover:opacity-100" 
-              /> */}
             </div>
 
             <input
