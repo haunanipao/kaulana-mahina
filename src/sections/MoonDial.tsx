@@ -5,7 +5,8 @@ import { calculateLunarIndex } from "../utils/lunarMath";
 import { MoonHeader } from "../components/MoonHeader";
 import { MoonLei } from "../components/MoonLei";
 import { MoonHeart } from "../components/MoonHeart";
-import { MoonInfoCards } from '../components/MoonInfoCards'
+import { MoonInfoCards } from '../components/MoonInfoCards';
+// import { MoonJournal } from './MoonJournal';
 
 export const MoonDial = () => {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
@@ -72,6 +73,7 @@ export const MoonDial = () => {
       {/* Moon Info Cards */}
       <div className="flex justify-center w-full mt-10 md:mt-20">
         <MoonInfoCards moon={activeMoon} />
+        {/* <MoonJournal moon={activeMoon} /> */}
       </div>
     </section>
   );

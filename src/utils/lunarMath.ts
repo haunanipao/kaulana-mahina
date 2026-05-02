@@ -1,8 +1,6 @@
-import { calculateLunarIndex } from "../utils/lunarMath";
-
 const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
 // Calibrating the engine: April 18, 2026 was a Hilo (Index 1).
-const REFERENCE_DATE = new Date(2026, 3, 18, 12, 0, 0).getTime();
+const REFERENCE_DATE = new Date(2026, 3, 18, 0, 0, 0).getTime();
 
 /**
  * Calculates the current lunar index (1-30) based on the date.

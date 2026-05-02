@@ -12,12 +12,10 @@
   --color-accent-magenta: #c1138e;
   --color-accent-bright: #ffffff; 
 
-
   /* Mapping for older components */
   --primary: var(--color-accent-soft); 
   --text: #FCF0F2;
- 
-  
+
 }
 
 

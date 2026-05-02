@@ -1,11 +1,11 @@
-/* ============================================================================= */
+/* ========================================================================= */
 // MoonHeader.tsx
-// This component is responsible for rendering the header section of the Moon Dial, which includes:
+// This component renders the header section of the Moon Dial, which includes:
 // - Date navigation (previous/next day)
 // - A date picker for direct selection
 // - A toggle for switching between Northern and Southern Hemisphere views
 // - A "Today" button to quickly jump to the current date
-/* ============================================================================= */
+/* ========================================================================= */
 
 import React, { useRef } from "react";
 import { format, addDays, subDays, isValid } from "date-fns";
@@ -35,7 +35,7 @@ export const MoonHeader = ({
   };
 
   return (
-    <div className="relative z-30 flex flex-col items-center w-full max-w-3xl mb-10 px-5 pt-20 md:pt-10 gap-10 transition-all">
+    <div className="relative z-30 flex flex-col items-center w-full max-w-3xl mb-10 px-5 pt-20 md:pt-10 gap-5 transition-all">
 
       <div className="flex flex-col md:flex-row items-stretch w-full gap-5">
         {/* DATE NAVIGATION */}
