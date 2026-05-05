@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 interface Moon {
   id: number;
   name: string;
-  description: string;
+  traditional: string;
   modernContext: string;
 }
 
@@ -27,10 +27,10 @@ export const MoonInfoCards = ({ moon }: MoonInfoCardsProps) => {
           >
           <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[var(--color-accent-soft)]/50 to-transparent opacity-50" />
           <h3 className="relative z-10 flex items-center gap-3 text-xl md:text-2xl font-body text-white font-semibold mb-5">
-            Traditional Meaning
+            Traditional Time Keeping
           </h3>
           <p className="relative z-10 text-white/80 text-base md:text-lg font-light leading-relaxed">
-            {moon.description}
+            {moon.traditional}
           </p>
         </motion.div>
       </AnimatePresence>
@@ -47,7 +47,7 @@ export const MoonInfoCards = ({ moon }: MoonInfoCardsProps) => {
         >
           <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[var(--color-accent-soft)]/50 to-transparent opacity-50" />
           <h3 className="relative z-10 flex items-center gap-3 text-xl md:text-2xl font-body text-white font-semibold mb-5">
-            Modern Context
+            This Moon in History
           </h3>
           <p className="relative z-10 text-white/90 text-base md:text-lg leading-relaxed">
             {moon.modernContext}
