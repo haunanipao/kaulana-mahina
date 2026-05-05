@@ -31,8 +31,8 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
       traditional: "Kū Kahi: Third night of The Kapu Kū. Day for punishing wrongdoers. First day the moon rises while the sun is ascending.", 
       modernContext: "1819, Dec 20: The Battle of Kuamoʻo — briefly mentioned in history—was a defining conflict between traditionalists, led by Kekuaokalani and Chiefess Manono, and forces loyal to Liholiho (Kamehameha II), commanded by his advisor Kalanimōkū, over the abandonment of the kapu system and traditional Hawaiian religion.  Following the death of Kamehameha I, a mourning period allowed for ʻai noa—free eating and the suspension of kapu restrictions—with the expectation that Liholiho would later restore the system. That restoration never came. Instead, tensions escalated into armed conflict, with both sides using a mix of Western and traditional Hawaiian weapons. The royalist forces, better equipped and greater in number, ultimately prevailed.  The traditionalists were left where they died and covered with lava rock cairns. The aftermath marked the collapse of the kapu system and a profound transformation of Hawaiian society, including the abandonment of their gods, kiʻi (religious images), heiaus temples, and long-held spiritual practices. This upheaval created a cultural and spiritual void—one that coincided with the arrival of American missionaries just three months later in March 1820. #MālamaKōAloha" 
     },
-     4: { traditional: "Kū Lua: End of the Kapu Kū at daybreak.", modernContext: "1894 (Jul 3): Illegal Republic's Constitution adopted." },
-    5: { traditional: "Kū Kolu: First night of the rising moon (at sunset).", modernContext: "1810 (Apr 1): Kaumuali‘i makes forced cession of Kaua‘i." },
+     4: { traditional: "Kū Lua: End of the Kapu Kū at daybreak.", modernContext: "TBD" },
+    5: { traditional: "Kū Kolu: First night of the rising moon (at sunset).", modernContext: "TBD" },
     6: { 
       traditional: "Kū Pau: Last day the moon rises while the sun is ascending.", 
       modernContext: "1912 Jul 8: Duke Kahanamoku won gold in the 100-meter freestyle at the 1912 Summer Olympics in Stockholm, Sweden. A five-time Olympic medalist (3 Gold, 2 Silver), he helped popularize surfing worldwide through exhibitions, served as a longtime Waikīkī lifeguard and Honolulu sheriff. Despite global fame, he consistently carried himself with humility and aloha, representing Hawaiian culture on the world stage at a time when it was often misunderstood or overlooked. Who hasn’t taken a photo in front of his statue at Waikīkī Beach?" 
@@ -51,15 +51,15 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
       traditional: "ʻOle Pau: The last day the sun is descending while the moon is seen rising.", 
       modernContext: "1848 (Jan 27): 'Great Mahele' begins, allowing non-Hawaiians land access through legal miscegenation." 
     },
-    11: { traditional: "Huna: Means hidden.", modernContext: "1819 (Oct/Nov): Ai Noa broken by Liholiho, his mother, and Kaahumanu." },
+    11: { traditional: "Huna: Means hidden.", modernContext: "TBD" },
 
     12: { 
       traditional: "Mōhala: Means 'shining forth.' First day of The Kapu Kāne. People went to heiau for prayer.", 
-      modernContext: "1840 (Oct 8): Kekaulu‘ohi and Kamehameha III make first Constitution. " 
+      modernContext: "TBD" 
     },
     13: { 
       traditional: "Hua: Means 'fruit' or 'egg.' Second day of The Kapu Kāne. Day of prayer.", 
-      modernContext: "1838 (Sep 2): Lili‘uokalani is born; she would become the last reigning monarch of the Kingdom." 
+      modernContext: "TBD" 
     },
     14: { 
       traditional: "Akua: Means 'god.' A sacred, well-rounded moon. Third night of The Kapu Kāne.", 
@@ -71,12 +71,12 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     },
     16: { 
       traditional: "Māhealani: Hazy moonlight of the waning full moon.", 
-      modernContext: "1917 (Nov 11): Queen Lili‘uokalani dies at Washington Place. 1842 (Jul 11): Punahou School is chartered for missionary children." 
+      modernContext: " 1842 (Jul 11): Punahou School is chartered for missionary children." 
     },
-    17: { traditional: "Kulu: The moon begins to 'drop' or wane.", modernContext: "1820 (Mar 31): First Calvinist missionaries arrive at Kamakahonu. Change of western time keeping." },
-    18: { traditional: "Lāʻau Kū Kahi: First night of Lāʻau. Good for harvesting medicinal plants.", modernContext: "1823 (Apr 27): 2nd group of missionaries arrive." },
-    19: { traditional: "Lāʻau Kū Lua: Second night of Lāʻau.", modernContext: "1843 (Feb 10): Lord Paulet arrives; demands cession to Great Britain." },
-    20: { traditional: "Lāʻau Pau: Last night of Lāʻau.", modernContext: "1839 (Apr 4): Kuhina Nui Ka‘ahumanu dies." },
+    17: { traditional: "Kulu: The moon begins to 'drop' or wane.", modernContext: "TBD" },
+    18: { traditional: "Lāʻau Kū Kahi: First night of Lāʻau. Good for harvesting medicinal plants.", modernContext: "TBD" },
+    19: { traditional: "Lāʻau Kū Lua: Second night of Lāʻau.", modernContext: "TBD" },
+    20: { traditional: "Lāʻau Pau: Last night of Lāʻau.", modernContext: "TBD" },
 
     21: { 
       traditional: "ʻOle Kū Kahi: First waning ʻOle. Moon is becoming a distinct crescent.", 
@@ -84,19 +84,19 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     },
     22: { 
       traditional: "ʻOle Kū Lua: Second day the sun is descending while the moon is seen rising.", 
-      modernContext: "1824 (Dec 13): Kapi‘olani defies Pele at Kilauea crater to prove the power of her new faith." 
+      modernContext: "TBD" 
     },
     23: { 
       traditional: "ʻOle Pau: Last night of the ʻOle nights. Kapu began for Akua Kanaloa.", 
-      modernContext: "1795 (May 12): Battle of Nu‘uanu Pali; Kamehameha wins his most decisive victory. Ka'iana dies in battle." 
+      modernContext: "TBD" 
     },
-     24: { traditional: "Kāloa Kū Kahi: First night of Kāloa/Kanaloa. Deep ocean energy.", modernContext: "1850 (Jun 4): Bernice Pauahi & Charles Bishop are married." },
+     24: { traditional: "Kāloa Kū Kahi: First night of Kāloa/Kanaloa. Deep ocean energy.", modernContext: "TBD" },
 
     25: { 
       traditional: "Kāloa Kū Lua: Second night of Kāloa. Pre-colonial: ending of the kapu of Akua Kanaloa.", 
-      modernContext: "1895 (Jan 24): Queen Lili‘uokalani is pressed to abdicate while imprisoned in ‘Iolani Palace." 
+      modernContext: "TBD" 
     },
-    26: { traditional: "Kāloa Pau: Last night of Kāloa.", modernContext: "1866 (Jan 6): First leprosy patients arrive in Kalawao, Moloka‘i." },
+    26: { traditional: "Kāloa Pau: Last night of Kāloa.", modernContext: "TBD" },
 
     27: { 
       traditional: "Kāne: Dedicated to the major akua Kāne. Day of prayer.", 
@@ -108,7 +108,7 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     },
     29: { 
       traditional: "Mauli: A ghostly crescent leading the sun. Kapu Kāne goes 'Noa'.", 
-      modernContext: "1779 (Jan 17): Cook anchors at Kealakekua." 
+      modernContext: "TBD" 
     },
     30: { 
       traditional: "Muku: Means 'cut off.' The moon has disappeared.", 
