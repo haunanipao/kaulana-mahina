@@ -15,7 +15,7 @@ export interface Moon {
   image: string;
   anahulu: string;
   traditional: string;
-  modernContext: string;
+  historicalContext: string;
 }
 
 export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
@@ -24,99 +24,99 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
   const moonInfo = {
     1: { 
       traditional: "Hilo means twisted thread of light. First night of every month. The Kapu Kū starts.", 
-      modernContext: "1768, Mar 17: Kaʻahumanu was born at Pu‘u Kauiki, Hāna, Mau'i —the birth of a woman who would marry Kamehameha I, assume power as Regent after his death, and, alongside his son Liholiho, encourage the breaking of the ʻAi Noa in November 1819, thereby initiating the end of the kapu system in Hawaiian society." 
+      historicalContext: "1768, Mar 17: Kaʻahumanu was born at Pu‘u Kauiki, Hāna, Mau'i —the birth of a woman who would marry Kamehameha I, assume power as Regent after his death, and, alongside his son Liholiho, encourage the breaking of the ʻAi Noa in November 1819, thereby initiating the end of the kapu system in Hawaiian society." 
     },
-    2: { traditional: "Ho‘aka means a bright arch. It was a day of prayer. The second night of The Kapu Ku", modernContext: "1976, May 8: Hōkūle‘a maiden voyage to Tahiti begins, arriving on June 4, returning to Hawai‘i on July 12, 1976. The Hōkūle‘a, or the Star of Arcturus (or Gladness), the zenith star of Hawai‘i, used traditional, non instrument, navigation techniques in double-hulled voyaging canoes (or Wa‘a). In 2025, Hōkūle‘a sailed to Aotearoa for a cultural exhange. Happy 50 years Hōkūle‘a! https://hokulea.com/" },
+    2: { traditional: "Ho‘aka means a bright arch. It was a day of prayer. The second night of The Kapu Ku", historicalContext: "1976, May 8: Hōkūle‘a maiden voyage to Tahiti begins, arriving on June 4, returning to Hawai‘i on July 12, 1976. The Hōkūle‘a, or the Star of Arcturus (or Gladness), the zenith star of Hawai‘i, used traditional, non instrument, navigation techniques in double-hulled voyaging canoes (or Wa‘a). In 2025, Hōkūle‘a sailed to Aotearoa for a cultural exhange. Happy 50 years Hōkūle‘a! https://hokulea.com/" },
     3: { 
       traditional: "Kū Kahi: Third night of The Kapu Kū. Day for punishing wrongdoers. First day the moon rises while the sun is ascending.", 
-      modernContext: "1819, Dec 20: The Battle of Kuamoʻo — briefly mentioned in history—was a defining conflict between traditionalists, led by Kekuaokalani and Chiefess Manono, and forces loyal to Liholiho (Kamehameha II), commanded by his advisor Kalanimōkū, over the abandonment of the kapu system and traditional Hawaiian religion.  Following the death of Kamehameha I, a mourning period allowed for ʻai noa—free eating and the suspension of kapu restrictions—with the expectation that Liholiho would later restore the system. That restoration never came. Instead, tensions escalated into armed conflict, with both sides using a mix of Western and traditional Hawaiian weapons. The royalist forces, better equipped and greater in number, ultimately prevailed.  The traditionalists were left where they died and covered with lava rock cairns. The aftermath marked the collapse of the kapu system and a profound transformation of Hawaiian society, including the abandonment of their gods, kiʻi (religious images), heiaus temples, and long-held spiritual practices. This upheaval created a cultural and spiritual void—one that coincided with the arrival of American missionaries just three months later in March 1820. #MālamaKōAloha" 
+      historicalContext: "1819, Dec 20: The Battle of Kuamoʻo — briefly mentioned in history—was a defining conflict between traditionalists, led by Kekuaokalani and Chiefess Manono, and forces loyal to Liholiho (Kamehameha II), commanded by his advisor Kalanimōkū, over the abandonment of the kapu system and traditional Hawaiian religion.  Following the death of Kamehameha I, a mourning period allowed for ʻai noa—free eating and the suspension of kapu restrictions—with the expectation that Liholiho would later restore the system. That restoration never came. Instead, tensions escalated into armed conflict, with both sides using a mix of Western and traditional Hawaiian weapons. The royalist forces, better equipped and greater in number, ultimately prevailed.  The traditionalists were left where they died and covered with lava rock cairns. The aftermath marked the collapse of the kapu system and a profound transformation of Hawaiian society, including the abandonment of their gods, kiʻi (religious images), heiaus temples, and long-held spiritual practices. This upheaval created a cultural and spiritual void—one that coincided with the arrival of American missionaries just three months later in March 1820. #MālamaKōAloha" 
     },
-     4: { traditional: "Kū Lua: End of the Kapu Kū at daybreak.", modernContext: "TBD" },
-    5: { traditional: "Kū Kolu: First night of the rising moon (at sunset).", modernContext: "TBD" },
+     4: { traditional: "Kū Lua: End of the Kapu Kū at daybreak.", historicalContext: "TBD" },
+    5: { traditional: "Kū Kolu: First night of the rising moon (at sunset).", historicalContext: "TBD" },
     6: { 
       traditional: "Kū Pau: Last day the moon rises while the sun is ascending.", 
-      modernContext: "1912 Jul 8: Duke Kahanamoku won gold in the 100-meter freestyle at the 1912 Summer Olympics in Stockholm, Sweden. A five-time Olympic medalist (3 Gold, 2 Silver), he helped popularize surfing worldwide through exhibitions, served as a longtime Waikīkī lifeguard and Honolulu sheriff. Despite global fame, he consistently carried himself with humility and aloha, representing Hawaiian culture on the world stage at a time when it was often misunderstood or overlooked. Who hasn’t taken a photo in front of his statue at Waikīkī Beach?" 
+      historicalContext: "1912 Jul 8: Duke Kahanamoku won gold in the 100-meter freestyle at the 1912 Summer Olympics in Stockholm, Sweden. A five-time Olympic medalist (3 Gold, 2 Silver), he helped popularize surfing worldwide through exhibitions, served as a longtime Waikīkī lifeguard and Honolulu sheriff. Despite global fame, he consistently carried himself with humility and aloha, representing Hawaiian culture on the world stage at a time when it was often misunderstood or overlooked. Who hasn’t taken a photo in front of his statue at Waikīkī Beach?" 
     },
     7: { 
       traditional: "ʻOle Kū Kahi: The first day the sun is descending while the moon is seen rising.", 
-      modernContext: "1976, Jan 4: Nine Hawaiian activists occupied Kahoʻolawe to protest U.S. Navy bombing of the island, which had been ongoing since 1941. The bombardment damaged the freshwater aquifer and left unexploded ordnance, rendering the island unable to sustain human life. Although bombing ceased in 1990, much of the ordnance remains uncleared. Known in pre-contact times as Kohemālamalama o Kanaloa (“the shining source of Kanaloa”), the island was used for traditional navigation and sailing practices tied to the ocean. #AlohaĀina" 
+      historicalContext: "1976, Jan 4: Nine Hawaiian activists occupied Kahoʻolawe to protest U.S. Navy bombing of the island, which had been ongoing since 1941. The bombardment damaged the freshwater aquifer and left unexploded ordnance, rendering the island unable to sustain human life. Although bombing ceased in 1990, much of the ordnance remains uncleared. Known in pre-contact times as Kohemālamalama o Kanaloa (“the shining source of Kanaloa”), the island was used for traditional navigation and sailing practices tied to the ocean. #AlohaĀina" 
     },
-     8: { traditional: "ʻOle Kū Lua: Second day the sun is descending while moon is seen rising.", modernContext: "1997 (Aug 10): Waha‘ula Heiau claimed by Pele." },
+     8: { traditional: "ʻOle Kū Lua: Second day the sun is descending while moon is seen rising.", historicalContext: "1997 (Aug 10): Waha‘ula Heiau claimed by Pele." },
 
     9: { 
       traditional: "ʻOle Kū Kolu: The third day the sun is descending while the moon is seen rising.", 
-      modernContext: "1779 (Jan 26): As a demonstration of goodwill, Kalani‘ōpu‘u gifted the ‘ahu ʻula (feathered cloak) and mahiole (feathered helmet) he was wearing to Captain Cook. Over time, these items passed through various museums and private collectors, eventually arriving at Te Papa Museum in Wellington, Aotearoa. In March 2016, the ‘ahu ʻula and mahiole were placed on long-term loan at the Bernice Pauahi Bishop Museum. On 9 July 2020, they were repatriated indefinitely. Mahalo, Te Papa!" 
+      historicalContext: "1779 (Jan 26): As a demonstration of goodwill, Kalani‘ōpu‘u gifted the ‘ahu ʻula (feathered cloak) and mahiole (feathered helmet) he was wearing to Captain Cook. Over time, these items passed through various museums and private collectors, eventually arriving at Te Papa Museum in Wellington, Aotearoa. In March 2016, the ‘ahu ʻula and mahiole were placed on long-term loan at the Bernice Pauahi Bishop Museum. On 9 July 2020, they were repatriated indefinitely. Mahalo, Te Papa!" 
     },
     10: { 
       traditional: "ʻOle Pau: The last day the sun is descending while the moon is seen rising.", 
-      modernContext: "1848 (Jan 27): 'Great Mahele' begins, allowing non-Hawaiians land access through legal miscegenation." 
+      historicalContext: "1848 (Jan 27): 'Great Mahele' begins, allowing non-Hawaiians land access through legal miscegenation." 
     },
-    11: { traditional: "Huna: Means hidden.", modernContext: "TBD" },
+    11: { traditional: "Huna: Means hidden.", historicalContext: "TBD" },
 
     12: { 
       traditional: "Mōhala: Means 'shining forth.' First day of The Kapu Kāne. People went to heiau for prayer.", 
-      modernContext: "TBD" 
+      historicalContext: "TBD" 
     },
     13: { 
       traditional: "Hua: Means 'fruit' or 'egg.' Second day of The Kapu Kāne. Day of prayer.", 
-      modernContext: "TBD" 
+      historicalContext: "TBD" 
     },
     14: { 
       traditional: "Akua: Means 'god.' A sacred, well-rounded moon. Third night of The Kapu Kāne.", 
-      modernContext: "1819 (May 8): Kamehameha I dies at Ahu'ena. Kapu is made 'Noa' for cathartic mourning, with the expectation that the new ali'i would restore order afterward." 
+      historicalContext: "1819 (May 8): Kamehameha I dies at Ahu'ena. Kapu is made 'Noa' for cathartic mourning, with the expectation that the new ali'i would restore order afterward." 
     },
     15: { 
       traditional: "Hoku: Night of the full moon. Complete illumination.", 
-      modernContext: "1887 (Jul 6): King Kalākaua forced to sign 'Bayonet' Constitution by the Hawaiian League, stripping him of sovereign power." 
+      historicalContext: "1887 (Jul 6): King Kalākaua forced to sign 'Bayonet' Constitution by the Hawaiian League, stripping him of sovereign power." 
     },
     16: { 
       traditional: "Māhealani: Hazy moonlight of the waning full moon.", 
-      modernContext: " 1842 (Jul 11): Punahou School is chartered for missionary children." 
+      historicalContext: " 1842 (Jul 11): Punahou School is chartered for missionary children." 
     },
-    17: { traditional: "Kulu: The moon begins to 'drop' or wane.", modernContext: "TBD" },
-    18: { traditional: "Lāʻau Kū Kahi: First night of Lāʻau. Good for harvesting medicinal plants.", modernContext: "TBD" },
-    19: { traditional: "Lāʻau Kū Lua: Second night of Lāʻau.", modernContext: "TBD" },
-    20: { traditional: "Lāʻau Pau: Last night of Lāʻau.", modernContext: "TBD" },
+    17: { traditional: "Kulu: The moon begins to 'drop' or wane.", historicalContext: "TBD" },
+    18: { traditional: "Lāʻau Kū Kahi: First night of Lāʻau. Good for harvesting medicinal plants.", historicalContext: "TBD" },
+    19: { traditional: "Lāʻau Kū Lua: Second night of Lāʻau.", historicalContext: "TBD" },
+    20: { traditional: "Lāʻau Pau: Last night of Lāʻau.", historicalContext: "TBD" },
 
     21: { 
       traditional: "ʻOle Kū Kahi: First waning ʻOle. Moon is becoming a distinct crescent.", 
-      modernContext: "1921 (Jul 10): Hawaii Homes Commission Act passed." 
+      historicalContext: "1921 (Jul 10): Hawaii Homes Commission Act passed." 
     },
     22: { 
       traditional: "ʻOle Kū Lua: Second day the sun is descending while the moon is seen rising.", 
-      modernContext: "TBD" 
+      historicalContext: "TBD" 
     },
     23: { 
       traditional: "ʻOle Pau: Last night of the ʻOle nights. Kapu began for Akua Kanaloa.", 
-      modernContext: "TBD" 
+      historicalContext: "TBD" 
     },
-     24: { traditional: "Kāloa Kū Kahi: First night of Kāloa/Kanaloa. Deep ocean energy.", modernContext: "TBD" },
+     24: { traditional: "Kāloa Kū Kahi: First night of Kāloa/Kanaloa. Deep ocean energy.", historicalContext: "TBD" },
 
     25: { 
       traditional: "Kāloa Kū Lua: Second night of Kāloa. Pre-colonial: ending of the kapu of Akua Kanaloa.", 
-      modernContext: "TBD" 
+      historicalContext: "TBD" 
     },
-    26: { traditional: "Kāloa Pau: Last night of Kāloa.", modernContext: "TBD" },
+    26: { traditional: "Kāloa Pau: Last night of Kāloa.", historicalContext: "TBD" },
 
     27: { 
       traditional: "Kāne: Dedicated to the major akua Kāne. Day of prayer.", 
-      modernContext: "1848 (Jan 27): The Great Māhele begins the process of alienating Hawaiians from their ancestral lands." 
+      historicalContext: "1848 (Jan 27): The Great Māhele begins the process of alienating Hawaiians from their ancestral lands." 
     },
     28: { 
       traditional: "Lono: Night devoted to Lono; still under the Kapu of Kāne.", 
-      modernContext: "1779 (Feb 14): Cook killed at Kealakekua while attempting to kidnap Kalaniʻōpuʻu. He was later buried in the bay with chief-level funerary rituals." 
+      historicalContext: "1779 (Feb 14): Cook killed at Kealakekua while attempting to kidnap Kalaniʻōpuʻu. He was later buried in the bay with chief-level funerary rituals." 
     },
     29: { 
       traditional: "Mauli: A ghostly crescent leading the sun. Kapu Kāne goes 'Noa'.", 
-      modernContext: "TBD" 
+      historicalContext: "TBD" 
     },
     30: { 
       traditional: "Muku: Means 'cut off.' The moon has disappeared.", 
-      modernContext: "1893, Jan 17: The Overthrow of the Hawaiian Kingdom. From the death of Kamehameha I in 1819 to the overthrow of Queen Liliʻuokalani in 1893, just 74 years later, the sovereign Kingdom of Hawaiʻi underwent one of the fastest political and social transformations of the 19th century. Hawaiʻi shifted from a strict religious monarchy rooted in the kapu system to a constitutional monarchy heavily influenced by christianity, Western law, and governance. During this period, the Kingdom was ruled by 7 monarchs, adopted 5 constitutions, established a public school system to educate Hawaiians to engage within their rapidly changing world, and formed diplomatic ties with major global powers through more than 20 treaties and over 90 legations and consulates worldwide.The Kingdom faced immense pressures from foreign invasions and threats, catastrophic population loss from diseases introduced by Western visitors, rapid land privatization through the Great Māhele, and the growing influence of missionaries and their descendants, many of whom became plantation capitalists. Hawaiʻi largely succeeded by Western standards of nationhood and international law, yet the Overthrow of the Hawaiian Kingdom was ultimately carried out by capitalist interests backed by U.S. military support, which intimidated the Queen into a temporary surrender to avoid bloodshed. Queen Liliʻuokalani was expecting the U.S. government to eventually recognize the illegality of the action and restore her monarchy. It never did, ending the sovereignty of an internationally recognized nation. This happened just 133 years ago." 
+      historicalContext: "1893, Jan 17: The Overthrow of the Hawaiian Kingdom. From the death of Kamehameha I in 1819 to the overthrow of Queen Liliʻuokalani in 1893, just 74 years later, the sovereign Kingdom of Hawaiʻi underwent one of the fastest political and social transformations of the 19th century. Hawaiʻi shifted from a strict religious monarchy rooted in the kapu system to a constitutional monarchy heavily influenced by christianity, Western law, and governance. During this period, the Kingdom was ruled by 7 monarchs, adopted 5 constitutions, established a public school system to educate Hawaiians to engage within their rapidly changing world, and formed diplomatic ties with major global powers through more than 20 treaties and over 90 legations and consulates worldwide.The Kingdom faced immense pressures from foreign invasions and threats, catastrophic population loss from diseases introduced by Western visitors, rapid land privatization through the Great Māhele, and the growing influence of missionaries and their descendants, many of whom became plantation capitalists. Hawaiʻi largely succeeded by Western standards of nationhood and international law, yet the Overthrow of the Hawaiian Kingdom was ultimately carried out by capitalist interests backed by U.S. military support, which intimidated the Queen into a temporary surrender to avoid bloodshed. Queen Liliʻuokalani was expecting the U.S. government to eventually recognize the illegality of the action and restore her monarchy. It never did, ending the sovereignty of an internationally recognized nation. This happened just 133 years ago." 
     }
 };
 
-  const info = moonInfo[id] || { traditional: "No traditional available.", modernContext: "Context pending research." };
+  const info = moonInfo[id] || { traditional: "No traditional available.", historicalContext: "Context pending research." };
 
   return {
     id: id,
@@ -124,6 +124,6 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     image: `/moons/${id}.png`,
     anahulu: id <= 10 ? "Hoʻonui/Growing" : id <= 20 ? "Poepoe/Rounding" : "Hoʻēmi/Diminishing",
     traditional: info.traditional,
-    modernContext: info.modernContext
+    historicalContext: info.historicalContext
   };
 });

@@ -5,7 +5,7 @@ interface Moon {
   id: number;
   name: string;
   traditional: string;
-  modernContext: string;
+  historicalContext: string;
 }
 
 interface MoonInfoCardsProps {
@@ -50,7 +50,7 @@ export const MoonInfoCards = ({ moon }: MoonInfoCardsProps) => {
             This Moon in History
           </h3>
           <p className="relative z-10 text-white/90 text-base md:text-lg leading-relaxed">
-            {moon.modernContext}
+            {moon.historicalContext}
           </p>
         </motion.div>
       </AnimatePresence>
