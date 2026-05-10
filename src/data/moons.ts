@@ -100,7 +100,7 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
 
     27: { 
       traditional: "Kāne: Dedicated to the major akua Kāne. Day of prayer.", 
-      modernContext: "1848 (Jan 27): The Great Mahele begins the process of alienating Hawaiians from their ancestral lands." 
+      modernContext: "1848 (Jan 27): The Great Māhele begins the process of alienating Hawaiians from their ancestral lands." 
     },
     28: { 
       traditional: "Lono: Night devoted to Lono; still under the Kapu of Kāne.", 
@@ -112,7 +112,7 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     },
     30: { 
       traditional: "Muku: Means 'cut off.' The moon has disappeared.", 
-      modernContext: "1893 (Jan 17): Monarchy illegally overthrown. The Kingdom was a global power with 90+ legations and 20+ international treaties." 
+      modernContext: "1893, Jan 17: The Overthrow of the Hawaiian Kingdom. From the death of Kamehameha I in 1819 to the overthrow of Queen Liliʻuokalani in 1893, just 74 years later, the sovereign Kingdom of Hawaiʻi underwent one of the fastest political and social transformations of the 19th century. Hawaiʻi shifted from a strict religious monarchy rooted in the kapu system to a constitutional monarchy heavily influenced by christianity, Western law, and governance. During this period, the Kingdom was ruled by 7 monarchs, adopted 5 constitutions, established a public school system to educate Hawaiians to engage within their rapidly changing world, and formed diplomatic ties with major global powers through more than 20 treaties and over 90 legations and consulates worldwide.The Kingdom faced immense pressures from foreign invasions and threats, catastrophic population loss from diseases introduced by Western visitors, rapid land privatization through the Great Māhele, and the growing influence of missionaries and their descendants, many of whom became plantation capitalists. Hawaiʻi largely succeeded by Western standards of nationhood and international law, yet the Overthrow of the Hawaiian Kingdom was ultimately carried out by capitalist interests backed by U.S. military support, which intimidated the Queen into a temporary surrender to avoid bloodshed. Queen Liliʻuokalani was expecting the U.S. government to eventually recognize the illegality of the action and restore her monarchy. It never did, ending the sovereignty of an internationally recognized nation. This happened just 133 years ago." 
     }
 };
 
