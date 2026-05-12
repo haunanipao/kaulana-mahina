@@ -29,13 +29,22 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     2: { traditional: "Ho‘aka means a bright arch. It was a day of prayer. The second night of The Kapu Ku", historicalContext: "1976, May 8: Hōkūle‘a maiden voyage to Tahiti begins, arriving on June 4, returning to Hawai‘i on July 12, 1976. The Hōkūle‘a, or the Star of Arcturus (or Gladness), the zenith star of Hawai‘i, used traditional, non instrument, navigation techniques in double-hulled voyaging canoes (or Wa‘a). In 2025, Hōkūle‘a sailed to Aotearoa for a cultural exhange. Happy 50 years Hōkūle‘a! https://hokulea.com/" },
     3: { 
       traditional: "Kū Kahi: Third night of The Kapu Kū. Day for punishing wrongdoers. First day the moon rises while the sun is ascending.", 
-      historicalContext: "1819, Dec 20: The Battle of Kuamoʻo — briefly mentioned in history—was a defining conflict between traditionalists, led by Kekuaokalani and Chiefess Manono, and forces loyal to Liholiho (Kamehameha II), commanded by his advisor Kalanimōkū, over the abandonment of the kapu system and traditional Hawaiian religion.  Following the death of Kamehameha I, a mourning period allowed for ʻai noa—free eating and the suspension of kapu restrictions—with the expectation that Liholiho would later restore the system. That restoration never came. Instead, tensions escalated into armed conflict, with both sides using a mix of Western and traditional Hawaiian weapons. The royalist forces, better equipped and greater in number, ultimately prevailed.  The traditionalists were left where they died and covered with lava rock cairns. The aftermath marked the collapse of the kapu system and a profound transformation of Hawaiian society, including the abandonment of their gods, kiʻi (religious images), heiaus temples, and long-held spiritual practices. This upheaval created a cultural and spiritual void—one that coincided with the arrival of American missionaries just three months later in March 1820. #MālamaKōAloha" 
+      historicalContext: 
+      [ 
+        "1819, Dec 20: The Battle of Kuamoʻo — briefly mentioned in history—was a defining conflict between traditionalists, led by Kekuaokalani and Chiefess Manono, and forces loyal to Liholiho (Kamehameha II), commanded by his advisor Kalanimōkū, over the abandonment of the kapu system and traditional Hawaiian religion.\n\n",  
+        "Following the death of Kamehameha I, a mourning period allowed for ʻai noa—free eating and the suspension of kapu restrictions—with the expectation that Liholiho would later restore the system. That restoration never came. Instead, tensions escalated into armed conflict, with both sides using a mix of Western and traditional Hawaiian weapons. The royalist forces, better equipped and greater in number, ultimately prevailed.\n\n",  
+        "The traditionalists were left where they died and covered with lava rock cairns. The aftermath marked the collapse of the kapu system and a profound transformation of Hawaiian society, including the abandonment of their gods, kiʻi (religious images), heiaus temples, and long-held spiritual practices. This upheaval created a cultural and spiritual void—one that coincided with the arrival of American missionaries just three months later in March 1820. #MālamaKōAloha" 
+      ]
     },
      4: { traditional: "Kū Lua: End of the Kapu Kū at daybreak.", historicalContext: "TBD" },
     5: { traditional: "Kū Kolu: First night of the rising moon (at sunset).", historicalContext: "TBD" },
     6: { 
       traditional: "Kū Pau: Last day the moon rises while the sun is ascending.", 
-      historicalContext: "1912 July 8: Duke Paoa Kahinu Mokoe Hulikohola Kahanamoku, born on 24 August 1890 in Honolulu, won gold in the 100-meter freestyle at the 1912 Summer Olympics in Stockholm, Sweden. He also competed in 1920 Antwerp and 1924 Paris Olympics winning 5 medals in total (3 gold and 2 silver).  With his 16 ft (4.9m), 114lb (52kg) koa wood surf board he called 'papa nui', he popularized surfing worldwide through exhibitions in Aotearoa, Australia and California to name a few. He served as a longtime Waikīkī lifeguard and as Honolulu sheriff from 1935 to 1961. Despite global fame, he consistently carried himself with aloha, representing Hawaiian culture on the world stage at a time when it was often misunderstood or overlooked. He passed away on January 22, 1968 and was buried at sea. There are many memorials to Duke Kahanamoku across Hawai‘i and the world, including a statue in Waikīkī 1990 and a first class commemorative stamp issued on 24 August 2002. #FatherOfSurfing"
+      historicalContext: [
+        "1912 July 8: Duke Paoa Kahinu Mokoe Hulikohola Kahanamoku, born on 24 August 1890 in Honolulu, won gold in the 100-meter freestyle at the 1912 Summer Olympics in Stockholm, Sweden. He also competed in 1920 Antwerp and 1924 Paris Olympics winning 5 medals in total (3 gold and 2 silver).\n\n",  
+        "With his 16 ft (4.9m), 114lb (52kg) koa wood surf board he called 'papa nui', he popularized surfing worldwide through exhibitions in Aotearoa, Australia and California to name a few. He served as a longtime Waikīkī lifeguard and as Honolulu sheriff from 1935 to 1961. Despite global fame, he consistently carried himself with aloha, representing Hawaiian culture on the world stage at a time when it was often misunderstood or overlooked.\n\n", 
+        "He passed away on January 22, 1968 and was buried at sea. There are many memorials to Duke Kahanamoku across Hawai‘i and the world, including a statue in Waikīkī 1990 and a first class commemorative stamp issued on 24 August 2002. #FatherOfSurfing"
+      ]
     },
     7: { 
       traditional: "ʻOle Kū Kahi: The first day the sun is descending while the moon is seen rising.", 
@@ -71,10 +80,18 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     },
     16: { 
       traditional: "Māhealani: Hazy moonlight of the waning full moon.", 
-      historicalContext: " 1842 (Jul 11): Punahou School is chartered for missionary children." 
+      historicalContext: "TBD" 
     },
     17: { traditional: "Kulu: The moon begins to 'drop' or wane.", historicalContext: "TBD" },
-    18: { traditional: "Lāʻau Kū Kahi: First night of Lāʻau. Good for harvesting medicinal plants.", historicalContext: "On May 5, 2026, a 37-year-old tourist from Seattle, Washington, was caught on video, hurling a large “coconut-sized” rock at the head of Lani, a well-known endangered Hawaiian monk seal, who frequents Front Street beach in Lahaina, Maui. As expected, the incident sparked widespread outrage among locals and online observers, as the Hawaiian monk seal is a protected endangered species under the Marine Mammal Protection Act. While the motive remains unknown, the incident reflects a broader problem in Hawaiʻi: some visitors arrive and seem to leave common sense at the gate, behaving as though paradise means freedom from responsibility. People often want close interactions and photos with wildlife, whether touching Hawaiian green sea turtles or approaching resting monk seals, without realizing the harm they can cause. Humans touching turtles can damage their protective shell surfaces and disturb the animals. Yet photo after photo continues to show tourists treating wild creatures like props.  When you visit Hawaiʻi or any other destination, respect the environment, respect the wildlife, respect the locals and keep your hands to yourself." },
+    18: { 
+      traditional: "Lāʻau Kū Kahi: First night of Lāʻau. \n\n Good for harvesting medicinal plants.", 
+      historicalContext: [
+        "On May 5, 2026, a 37-year-old tourist from Seattle, Washington, was caught on video, hurling a large “coconut-sized” rock at the head of Lani, a well-known endangered Hawaiian monk seal, who frequents Front Street beach in Lahaina, Maui. As expected, the incident sparked widespread outrage among locals and online observers, as the Hawaiian monk seal is a protected endangered species under the Marine Mammal Protection Act.\n\n", 
+        "While the motive remains unknown, the incident reflects a broader problem in Hawaiʻi: some visitors arrive and seem to leave common sense at the gate, behaving as though paradise means freedom from responsibility.\n\n", 
+        "People often want close interactions and photos with wildlife, whether touching Hawaiian green sea turtles or approaching resting monk seals, without realizing the harm they can cause. Humans touching turtles can damage their protective shell surfaces and disturb the animals. Yet photo after photo continues to show tourists treating wild creatures like props.\n\n",  
+        "When you visit Hawaiʻi or any destination, respect the environment, respect the wildlife, respect the locals and keep your hands to yourself."
+      ] 
+    },
     19: { traditional: "Lāʻau Kū Lua: Second night of Lāʻau.", historicalContext: "TBD" },
     20: { traditional: "Lāʻau Pau: Last night of Lāʻau.", historicalContext: "TBD" },
 
@@ -108,11 +125,22 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     },
     29: { 
       traditional: "Mauli: A ghostly crescent leading the sun. Kapu Kāne goes 'Noa'.", 
-      historicalContext: "TBD" 
+      historicalContext: 
+      [
+        "TBD",
+
+      ] 
     },
     30: { 
       traditional: "Muku: Means 'cut off.' The moon has disappeared.", 
-      historicalContext: "1893, Jan 17: The Overthrow of the Hawaiian Kingdom. From the death of Kamehameha I in 1819 to the overthrow of Queen Liliʻuokalani in 1893, just 74 years later, the sovereign Kingdom of Hawaiʻi underwent one of the fastest political and social transformations of the 19th century. Hawaiʻi shifted from a strict religious monarchy rooted in the kapu system to a constitutional monarchy heavily influenced by christianity, Western law, and governance. During this period, the Kingdom was ruled by 7 monarchs, adopted 5 constitutions, established a public school system to educate Hawaiians to engage within their rapidly changing world, and formed diplomatic ties with major global powers through more than 20 treaties and over 90 legations and consulates worldwide.The Kingdom faced immense pressures from foreign invasions and threats, catastrophic population loss from diseases introduced by Western visitors, rapid land privatization through the Great Māhele, and the growing influence of missionaries and their descendants, many of whom became plantation capitalists. Hawaiʻi largely succeeded by Western standards of nationhood and international law, yet the Overthrow of the Hawaiian Kingdom was ultimately carried out by capitalist interests backed by U.S. military support, which intimidated the Queen into a temporary surrender to avoid bloodshed. Queen Liliʻuokalani was expecting the U.S. government to eventually recognize the illegality of the action and restore her monarchy. It never did, ending the sovereignty of an internationally recognized nation. This happened just 133 years ago." 
+      historicalContext: 
+      [
+        "1893, Jan 17: The Overthrow of the Hawaiian Kingdom. From the death of Kamehameha I in 1819 to the overthrow of Queen Liliʻuokalani in 1893, just 74 years later, the sovereign Kingdom of Hawaiʻi underwent one of the fastest political and social transformations of the 19th century.\n\n", 
+        "Hawaiʻi shifted from a strict religious monarchy rooted in the kapu system to a constitutional monarchy heavily influenced by christianity, Western law, and governance. During this period, the Kingdom was ruled by 7 monarchs, adopted 5 constitutions, established a public school system to educate Hawaiians to engage within their rapidly changing world, and formed diplomatic ties with major global powers through more than 20 treaties and over 90 legations and consulates worldwide.\n\n",
+        "The Kingdom faced immense pressures from foreign invasions and threats, catastrophic population loss from diseases introduced by Western visitors, rapid land privatization through the Great Māhele, and the growing influence of missionaries and their descendants, many of whom became plantation capitalists.\n\n",
+        "Hawaiʻi largely succeeded by Western standards of nationhood and international law, yet the Overthrow of the Hawaiian Kingdom was ultimately carried out by capitalist interests backed by U.S. military support, which intimidated the Queen into a temporary surrender to avoid bloodshed. Queen Liliʻuokalani was expecting the U.S. government to eventually recognize the illegality of the action and restore her monarchy. It never did, ending the sovereignty of an internationally recognized nation.\n\n", 
+        "This happened just 133 years ago." 
+      ]
     }
 };
 

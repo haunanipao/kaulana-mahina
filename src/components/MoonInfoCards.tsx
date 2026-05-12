@@ -35,7 +35,7 @@ export const MoonInfoCards = ({ moon }: MoonInfoCardsProps) => {
         </motion.div>
       </AnimatePresence>
 
-      {/* Modern Context */}
+      {/* Historical Context */}
       <AnimatePresence mode="wait">
         <motion.div
           key={`context-${moon.id}`}
@@ -49,7 +49,7 @@ export const MoonInfoCards = ({ moon }: MoonInfoCardsProps) => {
           <h3 className="relative z-10 flex items-center gap-3 text-xl md:text-2xl font-body text-white font-semibold mb-5">
             This Moon in History
           </h3>
-          <p className="relative z-10 text-white/90 text-base md:text-lg leading-relaxed">
+          <p className="relative z-10 text-white/90 text-base md:text-lg leading-relaxed whitespace-pre-wrap">
             {moon.historicalContext}
           </p>
         </motion.div>
