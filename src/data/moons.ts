@@ -23,23 +23,24 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
 
   const moonInfo = {
     1: { 
-      traditional: "Hilo means twisted thread of light. First night of every month. The Kapu Kū starts.", 
-      historicalContext: "1768, Mar 17: Kaʻahumanu was born at Pu‘u Kauiki, Hāna, Mau'i —the birth of a woman who would marry Kamehameha I, assume power as Regent after his death, and, alongside his son Liholiho, encourage the breaking of the ʻAi Noa in November 1819, thereby initiating the end of the kapu system in Hawaiian society." 
+      traditional: "Hilo means twisted thread of light. First night of every month. First night of The Kapu Kū. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
+      historicalContext: "1768, Mar 17: Kaʻahumanu was born at Pu‘u Kauiki, Hāna, Mau'i — the birth of a woman who would marry Kamehameha I, assume power as Regent after his death, and, alongside his son Liholiho, encourage the breaking of the ʻAi Noa in November 1819, thereby initiating the end of the kapu system in Hawaiian society." 
     },
-    2: { traditional: "Ho‘aka means a bright arch. It was a day of prayer. The second night of The Kapu Ku", historicalContext: "1976, May 8: Hōkūle‘a maiden voyage to Tahiti begins, arriving on June 4, returning to Hawai‘i on July 12, 1976. The Hōkūle‘a, or the Star of Arcturus (or Gladness), the zenith star of Hawai‘i, used traditional, non instrument, navigation techniques in double-hulled voyaging canoes (or Wa‘a). In 2025, Hōkūle‘a sailed to Aotearoa for a cultural exhange. Happy 50 years Hōkūle‘a! https://hokulea.com/" },
+    2: { traditional: "Ho‘aka means a bright arch. A day of prayer. Second night of The Kapu Kū. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
+      historicalContext: "1976, May 8: Hōkūle‘a maiden voyage to Tahiti begins, arriving on June 4, returning to Hawai‘i on July 12, 1976. The Hōkūle‘a, or the Star of Arcturus (or Gladness), the zenith star of Hawai‘i, used traditional, non instrument, navigation techniques in double-hulled voyaging canoes (or Wa‘a). In 2025, Hōkūle‘a sailed to Aotearoa for a cultural exhange. Happy 50 years Hōkūle‘a! https://hokulea.com/" },
     3: { 
-      traditional: "Kū Kahi: Third night of The Kapu Kū. Day for punishing wrongdoers. First day the moon rises while the sun is ascending.", 
+      traditional: "Kū Kahi: Day for punishing wrongdoers. First day the moon rises while the sun is ascending. Third night of The Kapu Kū. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
       historicalContext: 
       [ 
         "1819, Dec 20: The Battle of Kuamoʻo — briefly mentioned in history—was a defining conflict between traditionalists, led by Kekuaokalani and Chiefess Manono, and forces loyal to Liholiho (Kamehameha II), commanded by his advisor Kalanimōkū, over the abandonment of the kapu system and traditional Hawaiian religion.\n\n",  
         "Following the death of Kamehameha I, a mourning period allowed for ʻai noa—free eating and the suspension of kapu restrictions—with the expectation that Liholiho would later restore the system. That restoration never came. Instead, tensions escalated into armed conflict, with both sides using a mix of Western and traditional Hawaiian weapons. The royalist forces, better equipped and greater in number, ultimately prevailed.\n\n",  
-        "The traditionalists were left where they died and covered with lava rock cairns. The aftermath marked the collapse of the kapu system and a profound transformation of Hawaiian society, including the abandonment of their gods, kiʻi (religious images), heiaus temples, and long-held spiritual practices. This upheaval created a cultural and spiritual void—one that coincided with the arrival of American missionaries just three months later in March 1820. #MālamaKōAloha" 
+        "The traditionalists were left where they died and covered with lava rock cairns. The aftermath marked the collapse of the kapu system and a profound transformation of Hawaiian society, including the abandonment of their gods, kiʻi (religious images), heiaus (temples), and long-held spiritual practices. This upheaval created a cultural and spiritual void—one that coincided with the arrival of American missionaries just three months later in March 1820. #MālamaKōAloha" 
       ]
     },
-     4: { traditional: "Kū Lua: End of the Kapu Kū at daybreak.", historicalContext: "TBD" },
+     4: { traditional: "Kū Lua: The Kapu Kū is lifted in the morning. (David Malo, Hawaiian Antiquities, 1951, page 32) ", historicalContext: "TBD" },
     5: { traditional: "Kū Kolu: First night of the rising moon (at sunset).", historicalContext: "TBD" },
     6: { 
-      traditional: "Kū Pau: Last day the moon rises while the sun is ascending.", 
+      traditional: "Kū Pau: Last day the moon rises while the sun is ascending. End of the Kū nights of the month.", 
       historicalContext: [
         "1912 July 8: Duke Paoa Kahinu Mokoe Hulikohola Kahanamoku, born on 24 August 1890 in Honolulu, won gold in the 100-meter freestyle at the 1912 Summer Olympics in Stockholm, Sweden. He also competed in 1920 Antwerp and 1924 Paris Olympics winning 5 medals in total (3 gold and 2 silver).\n\n",  
         "With his 16 ft (4.9m), 114lb (52kg) koa wood surf board he called 'papa nui', he popularized surfing worldwide through exhibitions in Aotearoa, Australia and California to name a few. He served as a longtime Waikīkī lifeguard and as Honolulu sheriff from 1935 to 1961. Despite global fame, he consistently carried himself with aloha, representing Hawaiian culture on the world stage at a time when it was often misunderstood or overlooked.\n\n", 
@@ -50,41 +51,43 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
       traditional: "ʻOle Kū Kahi: The first day the sun is descending while the moon is seen rising.", 
       historicalContext: "1976, Jan 4: Nine Hawaiian activists occupied Kahoʻolawe to protest U.S. Navy bombing of the island, which had been ongoing since 1941. The bombardment damaged the freshwater aquifer and left unexploded ordnance, rendering the island unable to sustain human life. Although bombing ceased in 1990, much of the ordnance remains uncleared. Known in pre-contact times as Kohemālamalama o Kanaloa (“the shining source of Kanaloa”), the island was used for traditional navigation and sailing practices tied to the ocean. #AlohaĀina" 
     },
-     8: { traditional: "ʻOle Kū Lua: Second day the sun is descending while moon is seen rising.", historicalContext: "1997 (Aug 10): Waha‘ula Heiau claimed by Pele." },
+     8: { traditional: "ʻOle Kū Lua: Second day the sun is descending while moon is seen rising. First Quarter Moon", historicalContext: "1997 (Aug 10): Waha‘ula Heiau claimed by Pele." },
 
     9: { 
       traditional: "ʻOle Kū Kolu: The third day the sun is descending while the moon is seen rising.", 
       historicalContext: "1779 (Jan 26): As a demonstration of goodwill, Kalani‘ōpu‘u gifted the ‘ahu ʻula (feathered cloak) and mahiole (feathered helmet) he was wearing to Captain Cook. Over time, these items passed through various museums and private collectors, eventually arriving at Te Papa Museum in Wellington, Aotearoa. In March 2016, the ‘ahu ʻula and mahiole were placed on long-term loan at the Bernice Pauahi Bishop Museum. On 9 July 2020, they were repatriated indefinitely. Mahalo, Te Papa!" 
     },
     10: { 
-      traditional: "ʻOle Pau: The last day the sun is descending while the moon is seen rising.", 
+      traditional: "ʻOle Pau: The last day the sun is descending while the moon is seen rising. End of the Ole period and a return to social activity by the community.", 
       historicalContext: "1848 (Jan 27): 'Great Mahele' begins, allowing non-Hawaiians land access through legal miscegenation." 
     },
-    11: { traditional: "Huna: Means hidden.", historicalContext: "TBD" },
+    11: { traditional: "Huna: Means 'hidden' in thoughts and deeds.", 
+      historicalContext: "TBD" },
 
     12: { 
-      traditional: "Mōhala: Means 'shining forth.' First day of The Kapu Kāne. People went to heiau for prayer.", 
+      traditional: "Mōhala: Means 'unfolded, developed, shining forth.' People went to heiau for prayer. First night of The Kapu Hua. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
       historicalContext: "TBD" 
     },
     13: { 
-      traditional: "Hua: Means 'fruit' or 'egg.' Second day of The Kapu Kāne. Day of prayer.", 
+      traditional: "Hua: Means 'fruit' or 'egg.' Day of prayer. Second night of The Kapu Hua. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
       historicalContext: "TBD" 
     },
     14: { 
-      traditional: "Akua: Means 'god.' A sacred, well-rounded moon. Third night of The Kapu Kāne.", 
+      traditional: "Akua: Means 'god, spirit.' A sacred, well-rounded moon. The Kapu Hua is lifted on the morning. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
       historicalContext: "1819 (May 8): Kamehameha I dies at Ahu'ena. Kapu is made 'Noa' for cathartic mourning, with the expectation that the new ali'i would restore order afterward." 
     },
     15: { 
-      traditional: "Hoku: Night of the full moon. Complete illumination.", 
+      traditional: "Hoku: Night of the Full moon. Complete illumination. And as the Full Moon is celebrated all over the world, this is a high point of social and spiritual energy.", 
       historicalContext: "1887 (Jul 6): King Kalākaua forced to sign 'Bayonet' Constitution by the Hawaiian League, stripping him of sovereign power." 
     },
     16: { 
-      traditional: "Māhealani: Hazy moonlight of the waning full moon.", 
+      traditional: "Māhealani: Hazy moonlight of the 'second' Full moon and a time for transition of social duties.", 
       historicalContext: "TBD" 
     },
-    17: { traditional: "Kulu: The moon begins to 'drop' or wane.", historicalContext: "TBD" },
+    17: { traditional: "Kulu: The rounded moon begins to wane as a gibbous waning moon.", 
+        historicalContext: "TBD" },
     18: { 
-      traditional: "Lāʻau Kū Kahi: First night of Lāʻau. \n\n Good for harvesting medicinal plants.", 
+      traditional: "Lāʻau Kū Kahi: First night of Lāʻau. \n\n A good time to focus on end of month protocols.", 
       historicalContext: [
         "On May 5, 2026, a 37-year-old tourist from Seattle, Washington, was caught on video, hurling a large “coconut-sized” rock at the head of Lani, a well-known endangered Hawaiian monk seal, who frequents Front Street beach in Lahaina, Maui. As expected, the incident sparked widespread outrage among locals and online observers, as the Hawaiian monk seal is a protected endangered species under the Marine Mammal Protection Act.\n\n", 
         "While the motive remains unknown, the incident reflects a broader problem in Hawaiʻi: some visitors arrive and seem to leave common sense at the gate, behaving as though paradise means freedom from responsibility.\n\n", 
@@ -92,11 +95,13 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
         "When you visit Hawaiʻi or any destination, respect the environment, respect the wildlife, respect the locals and keep your hands to yourself."
       ] 
     },
-    19: { traditional: "Lāʻau Kū Lua: Second night of Lāʻau.", historicalContext: "TBD" },
-    20: { traditional: "Lāʻau Pau: Last night of Lāʻau.", historicalContext: "TBD" },
+    19: { traditional: "Lāʻau Kū Lua: Second night of Lāʻau. Nothing Sacred.",  
+          historicalContext: "TBD" },
+    20: { traditional: "Lāʻau Pau: Last night of Lāʻau.", 
+          historicalContext: "TBD" },
 
     21: { 
-      traditional: "ʻOle Kū Kahi: First waning ʻOle. Moon is becoming a distinct crescent.", 
+      traditional: "ʻOle Kū Kahi: First waning ʻOle night.", 
       historicalContext: "1921 (Jul 10): Hawaii Homes Commission Act passed." 
     },
     22: { 
@@ -104,35 +109,36 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
       historicalContext: "TBD" 
     },
     23: { 
-      traditional: "ʻOle Pau: Last night of the ʻOle nights. Kapu began for Akua Kanaloa.", 
+      traditional: "ʻOle Pau: Last Quarter Moon. Last of the ʻOle nights. First night of The Kapu Kāloa/Kanaloa. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
       historicalContext: "TBD" 
     },
-     24: { traditional: "Kāloa Kū Kahi: First night of Kāloa/Kanaloa. Deep ocean energy.", historicalContext: "TBD" },
+     24: { traditional: "Kāloa Kū Kahi: Rituals for deep ocean energy were practiced for those that manage these protocols. Second night of The Kapu Kāloa/Kanaloa. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
+      historicalContext: "TBD" },
 
     25: { 
-      traditional: "Kāloa Kū Lua: Second night of Kāloa. Pre-colonial: ending of the kapu of Akua Kanaloa.", 
+      traditional: "Kāloa Kū Lua: The Kapu Kāloa/Kanaloa is lifted on the morning. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
       historicalContext: "TBD" 
     },
-    26: { traditional: "Kāloa Pau: Last night of Kāloa.", historicalContext: "TBD" },
+    26: { traditional: "Kāloa Pau: Last night of Kāloa/Kanaloa and transition towards the final nights of the moon cycle.",
+      historicalContext: "TBD" },
 
     27: { 
-      traditional: "Kāne: Dedicated to the major akua Kāne. Day of prayer.", 
+      traditional: "Kāne: Day of prayer. First night of The Kapu Kāne, a major god. (David Malo, Hawaiian Antiquities, 1951, page 33)", 
       historicalContext: "1848 (Jan 27): The Great Māhele begins the process of alienating Hawaiians from their ancestral lands." 
     },
     28: { 
-      traditional: "Lono: Night devoted to Lono; still under the Kapu of Kāne.", 
+      traditional: "Lono: Night devoted to Lono with prayers, a major god; Second night of The Kapu Kāne. (David Malo, Hawaiian Antiquities, 1951, page 33)", 
       historicalContext: "1779 (Feb 14): Cook killed at Kealakekua while attempting to kidnap Kalaniʻōpuʻu. He was later buried in the bay with chief-level funerary rituals." 
     },
     29: { 
-      traditional: "Mauli: A ghostly crescent leading the sun. Kapu Kāne goes 'Noa'.", 
+      traditional: "Mauli: A faint, ghostly crescent leading the sun. The Kapu Kāne is lifted in the morning. (David Malo, Hawaiian Antiquities, 1951, page 33)", 
       historicalContext: 
       [
         "TBD",
-
       ] 
     },
     30: { 
-      traditional: "Muku: Means 'cut off.' The moon has disappeared.", 
+      traditional: "Muku: Means 'cut off.' The new moon has disappeared because of the light of the rising sun and its illuminated surface faces away from the earth.", 
       historicalContext: 
       [
         "1893, Jan 17: The Overthrow of the Hawaiian Kingdom. From the death of Kamehameha I in 1819 to the overthrow of Queen Liliʻuokalani in 1893, just 74 years later, the sovereign Kingdom of Hawaiʻi underwent one of the fastest political and social transformations of the 19th century.\n\n", 
