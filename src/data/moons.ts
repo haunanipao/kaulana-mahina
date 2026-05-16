@@ -24,7 +24,9 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
   const moonInfo = {
     1: { 
       traditional: "Hilo means twisted thread of light. First night of every month. First night of The Kapu Kū. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
-      historicalContext: "1768, Mar 17: Kaʻahumanu was born at Pu‘u Kauiki, Hāna, Mau'i — the birth of a woman who would marry Kamehameha I, assume power as Regent after his death, and, alongside his son Liholiho, encourage the breaking of the ʻAi Noa in November 1819, thereby initiating the end of the kapu system in Hawaiian society." 
+      historicalContext: "1768, Mar 17: Kaʻahumanu was born at Pu‘u Kauiki, Hāna, Mau'i — the birth of a woman who would marry Kamehameha I, assume power as Regent after his death, and, alongside his son Liholiho, encourage the breaking of the ʻAi Noa in November 1819, thereby initiating the end of the kapu system in Hawaiian society.", 
+      link: "https://kaulana-mahina.vercel.app",
+      linkText: "View live",
     },
     2: { traditional: "Ho‘aka means a bright arch. A day of prayer. Second night of The Kapu Kū. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
       historicalContext: "1976, May 8: Hōkūle‘a maiden voyage to Tahiti begins, arriving on June 4, returning to Hawai‘i on July 12, 1976. The Hōkūle‘a, or the Star of Arcturus (or Gladness), the zenith star of Hawai‘i, used traditional, non instrument, navigation techniques in double-hulled voyaging canoes (or Wa‘a). In 2025, Hōkūle‘a sailed to Aotearoa for a cultural exhange. Happy 50 years Hōkūle‘a! https://hokulea.com/" },

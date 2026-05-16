@@ -1,5 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { Button } from './Button';
 
 interface Moon {
   id: number;
@@ -52,6 +53,14 @@ export const MoonInfoCards = ({ moon }: MoonInfoCardsProps) => {
           <p className="relative z-10 text-white/90 text-base md:text-lg leading-relaxed whitespace-pre-wrap">
             {moon.historicalContext}
           </p>
+          {/* <Button
+            label={moon.linkText}
+            href={moon.link}
+            icon="arrow"
+            variant="ghost"
+            size="sm"          
+            className="mt-5 shadow-orb-hover "
+          /> */}
         </motion.div>
       </AnimatePresence>
     </div>

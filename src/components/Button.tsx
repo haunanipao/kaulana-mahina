@@ -2,20 +2,18 @@
 - Integrated icon support with dynamic sizing based on button size
 - Improved accessibility by allowing both anchor and button elements
 - Refined styling for better visual consistency and hover effects
+- Ref forwarding for compatibility with Radix UI / Dialog Trigger
 */
-import React from "react";
+import React, { forwardRef } from "react";
 import { Calendar, ArrowUpRight, Moon, Target, ChevronLeft, ChevronRight } from "lucide-react";
 
-interface ButtonProps {
+interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   label: string; // The text to display on the button
   href?: string; // Link URL (if provided, renders an anchor tag instead of onClick button)
-  onClick?: () => void; // Added for button functionality
   variant?: 'primary' | 'secondary' | 'ghost'; 
   icon?: 'calendar' | 'arrow' | 'moon' | 'chevronleft' | 'chevronright' | 'target'; 
   iconClassName?: string;
   size?: 'sm' | 'md' | 'lg'; // Added size prop for button dimensions
-  className?: string; // Allow custom classes for additional styling
-  type?: "button" | "submit"; // Good practice for form buttons
   isCircle?: boolean; // For circle buttons
 }
 
@@ -28,18 +26,19 @@ const icons = {
   target: Target,
 };
 
-export const Button = ({
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
   label,
   href,
   onClick,
-  variant = 'primary',
+  variant = 'ghost',
   icon,
   iconClassName = "",
   size = 'md',
   className = "",
   type = "button",
-  isCircle = false, 
-}: ButtonProps) => {
+  isCircle = false,
+  ...props
+}, ref) => {
   
   // Define scale based on size
   const sizeStyles = {
@@ -67,8 +66,6 @@ export const Button = ({
     `,
     toggle: "flex-1 z-10 bg-transparent border-none shadow-none hover:scale-100"
   };
-
-  const paddingClass = isCircle ? "p-0" : ""; // Remove padding for circles
 
   const IconComponent = icon ? icons[icon] : null;
   const combinedClasses = `
@@ -102,8 +99,16 @@ export const Button = ({
   }
 
   return (
-    <button type={type} onClick={onClick} className={combinedClasses}>
+    <button 
+      ref={ref}
+      type={type} 
+      onClick={onClick} 
+      className={combinedClasses}
+      {...props}
+    >
       {content}
     </button>
   );
-};
+});
+
+Button.displayName = "Button";
