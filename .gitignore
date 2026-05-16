@@ -9,7 +9,6 @@ src/components/Logo.tsx
 src/components/MoonAura.tsx
 src/components/MoonCycle.tsx
 src/data/portfolioData.tsx
-src/sections/Contact.tsx
 src/sections/MyArt.tsx
 src/assets/rangitoto2026.png
 styles/animations.ts
