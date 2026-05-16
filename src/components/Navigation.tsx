@@ -18,7 +18,7 @@ export const Navigation = () => {
         label="Contact"
         variant="ghost" 
         onClick={scrollToContact}
-        className="!text-white hover:!text-[var(--color-accent-magenta)] !border-white/10 hover:!border-[var(--color-accent-magenta)]/50 transition-all duration-300"
+        className="!text-white border border-white/20 whitespace-nowrap shadow-orb-hover cursor-pointer ui-glass-base text-highlight transition-all duration-300"
       />
     </nav>
   );

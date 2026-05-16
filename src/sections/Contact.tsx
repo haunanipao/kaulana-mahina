@@ -53,11 +53,11 @@ export const Contact = () => {
     <section id="contact" className="relative py-15 px-5 md:py-25 md:px-10 z-10">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-5xl font-brand tracking-[0.2em] text-white uppercase mb-6">
+          <h2 className="text-3xl md:text-5xl font-brand font-bold text-white uppercase mb-6">
             Get in Touch
           </h2>
-          <p className="text-white/60 font-body text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-            Have questions about the lunar cycles or want to collaborate? Reach out below.
+          <p className="text-white/70 font-body text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+            Have questions about the lunar cycles or want to collaborate?
           </p>
         </div>
 
