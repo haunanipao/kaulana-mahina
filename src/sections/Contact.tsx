@@ -138,7 +138,7 @@ export const Contact = () => {
                 <Textarea
                   id="message"
                   name="message"
-                  placeholder="How can we help you?"
+                  placeholder="What's on your mind?"
                   value={formData.message}
                   onChange={handleChange}
                   required
