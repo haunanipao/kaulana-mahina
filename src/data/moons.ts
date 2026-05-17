@@ -147,7 +147,7 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
         "Hawaiʻi shifted from a strict religious monarchy rooted in the kapu system to a constitutional monarchy heavily influenced by christianity, Western law, and governance. During this period, the Kingdom was ruled by 7 monarchs, adopted 5 constitutions, established a public school system to educate Hawaiians to engage within their rapidly changing world, and formed diplomatic ties with major global powers through more than 20 treaties and over 90 legations and consulates worldwide.\n\n",
         "The Kingdom faced immense pressures from foreign invasions and threats, catastrophic population loss from diseases introduced by Western visitors, rapid land privatization through the Great Māhele, and the growing influence of missionaries and their descendants, many of whom became plantation capitalists.\n\n",
         "Hawaiʻi largely succeeded by Western standards of nationhood and international law, yet the Overthrow of the Hawaiian Kingdom was ultimately carried out by capitalist interests backed by U.S. military support, which intimidated the Queen into a temporary surrender to avoid bloodshed. Queen Liliʻuokalani was expecting the U.S. government to eventually recognize the illegality of the action and restore her monarchy. It never did, ending the sovereignty of an internationally recognized nation.\n\n", 
-        "This happened just 133 years ago." 
+        "As of 2026, this happened just 133 years ago." 
       ]
     }
 };
