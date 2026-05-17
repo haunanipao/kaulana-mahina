@@ -34,7 +34,7 @@ export const Footer = () => {
           <span>
             © {new Date().getFullYear()} Kaulana Mahina is a "work in progress" by
             <a
-              href="https://haunanipao-github-io.vercel.app/"
+              href="https://haunanipao.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--color-accent-soft)] ml-2 hover:text-white/80"
