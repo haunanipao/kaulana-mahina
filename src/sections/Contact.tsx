@@ -51,7 +51,7 @@ export const Contact = () => {
 
   return (
     <section id="contact" className="relative py-15 px-5 md:py-25 md:px-10 z-10">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-5xl font-brand font-bold text-white uppercase mb-6">
             Get in Touch
@@ -61,7 +61,7 @@ export const Contact = () => {
           </p>
         </div>
 
-        <div className="ui-glass-base p-8 md:p-12 rounded-[2.5rem] border-white/10 bg-white/5 shadow-[0_0_40px_rgba(212,80,150,0.1)]">
+        <div className="ui-glass-base p-5 md:p-12 rounded-[2.5rem] border-white/10 bg-white/5 shadow-[0_0_40px_rgba(212,80,150,0.1)]">
           {isSubmitted ? (
             <div className="flex flex-col items-center justify-center py-10 text-center animate-in fade-in zoom-in duration-500">
               <div className="w-20 h-20 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center mb-6 border border-green-500/50 shadow-[0_0_30px_rgba(34,197,94,0.3)]">

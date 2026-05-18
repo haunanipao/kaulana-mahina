@@ -16,7 +16,6 @@ styles/theme-dsn.css
 sections/MoonDial-2.tsx
 data/contentData.tsx
 data/moonsInfo.ts
-src/sections/About.tsx
 src/sections/MoonJournal.tsx
 src/services/lunarSource.ts
 
