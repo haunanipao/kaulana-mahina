@@ -61,7 +61,7 @@ export const About = () => {
             </p>
 
             <p>
-              I am amazed by the depth of knowledge and cultural significance embedded in the Hawaiian lunar calendar because what did they do to measure the change of the moon phase? And how did they decide to measure the cycle with 30 moons? I can only make guesses on how the Kilo Hōkū (Hawaiian astronomers) came to understand the lunar cycle, because I don't think they would pass their knowledge to non-Hawaiians, given the challenges of the times. But I can't help but be impressed by what I found and I will keep learning. 
+              I am amazed by the depth of knowledge and cultural significance embedded in the Hawaiian lunar calendar and its approach to timekeeping. How did they measure the changing moon phases? And how did they decide to organize the cycle into 30 moons? I can only speculate on how the kilo hōkū (Hawaiian astronomers) came to understand the lunar cycle, because I doubt they would have freely passed this knowledge to non-Hawaiians, especially given the challenges and disruptions of the colonial era.
             </p>
           </div>
         </div>
