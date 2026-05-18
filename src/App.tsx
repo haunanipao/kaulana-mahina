@@ -17,7 +17,7 @@ export default function App() {
       <Navigation />
       <main>
         <MoonDial />
-        {/* <About /> */}
+        <About />
         <Contact />
 
       </main>
