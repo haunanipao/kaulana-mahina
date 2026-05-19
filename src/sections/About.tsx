@@ -67,7 +67,7 @@ export const About = () => {
               This app is my "love language" to the many cultures around the world that still use the moon to mark significant events in the modern era—whether through the Māori maramataka, Lunar New Year traditions across Asia, the Islamic calendar, Jewish holidays, or Hindu festivals. I like that these traditions remain tied to the natural world and transcend the systems we use globally. The moon keeps time local, observable, and shared by everyone beneath the same sky.
             </p>
             <p>
-              This project is also part of my own ongoing journey of learning. The deeper I explored the Kaulana Mahina, the more I realized how much knowledge, observation, and cultural memory is carried within it. I do not see this app as a finished authority, but as a living project that will continue to evolve as I keep learning, researching, and reconnecting with these ways of understanding time.
+              This project is also part of my own ongoing journey of learning. The deeper I explored the Kaulana Mahina, the more I realized how much knowledge, observation, and cultural memory is carried within it. I do not see this app as a finished authority, but as a living project that will continue to evolve as I keep learning, researching, and reconnecting with these ways of understanding time, culture and history.
             </p>
           </div>
         </div>
