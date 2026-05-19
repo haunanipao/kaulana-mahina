@@ -61,7 +61,13 @@ export const About = () => {
             </p>
 
             <p>
-              I am amazed by the depth of knowledge and cultural significance embedded in the Hawaiian lunar calendar and its approach to timekeeping. How did they measure the changing moon phases? And how did they decide to organize the cycle into 30 moons? I can only speculate on how the kilo hōkū (Hawaiian astronomers) came to understand the lunar cycle, because I doubt they would have freely passed this knowledge to non-Hawaiians, especially given the challenges and disruptions of the colonial era.
+              I am amazed by the depth of knowledge and cultural significance embedded in the Hawaiian lunar calendar and its approach to timekeeping. How did they measure the changing moon phases? And how did they decide to organize the cycle into 30 moons? How did they coincide society's actions with each moon phase? I can only speculate on how the Kilo Hōkū (Hawaiian astronomers) came to understand the lunar cycle, because I doubt they would have freely passed this knowledge to non-Hawaiians, especially given the challenges and disruptions of the colonial era.
+            </p>
+            <p>
+              This app is my "love language" to the many cultures around the world that still use the moon to mark significant events in the modern era—whether through the Māori maramataka, Lunar New Year traditions across Asia, the Islamic calendar, Jewish holidays, or Hindu festivals. I like that these traditions remain tied to the natural world and transcend the systems we use globally. The moon keeps time local, observable, and shared by everyone beneath the same sky.
+            </p>
+            <p>
+              This project is also part of my own ongoing journey of learning. The deeper I explored the Kaulana Mahina, the more I realized how much knowledge, observation, and cultural memory is carried within it. I do not see this app as a finished authority, but as a living project that will continue to evolve as I keep learning, researching, and reconnecting with these ways of understanding time.
             </p>
           </div>
         </div>
