@@ -12,9 +12,13 @@ interface MoonHeartProps {
     anahulu: string;
   };
   isSouthernHemisphere: boolean;
+  location: {
+    city: string;
+    country: string;
+  } | null;
 }
 
-export const MoonHeart = ({ activeMoon, isSouthernHemisphere }: MoonHeartProps) => {
+export const MoonHeart = ({ activeMoon, isSouthernHemisphere, location }: MoonHeartProps) => {
   return (
     <div className="absolute z-5 flex flex-col items-center justify-center text-center w-[250px] h-[250px] sm:w-[350px] sm:h-[350px] md:w-[450px] md:h-[450px] p-10 rounded-full border border-white/10 bg-black/30 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
       <AnimatePresence mode="wait">
@@ -34,12 +38,17 @@ export const MoonHeart = ({ activeMoon, isSouthernHemisphere }: MoonHeartProps) 
           />
           
           <div className="flex flex-col mt-5 gap-2">
-            <span className="text-[var(--color-accent-soft)] text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-[0.4em]">
+            <span className="text-[var(--color-accent-soft)] text-[10px] sm:text-xs md:text-sm font-body font-bold uppercase tracking-[0.4em]">
               Moon {activeMoon.id} of 30 <br /> {activeMoon.anahulu}
             </span>
-            <h2 className="text-xl sm:text-3xl md:text-5xl font-bold text-white tracking-tight font-body">
+            <h2 className="text-xl sm:text-3xl md:text-5xl font-body font-bold text-white tracking-tight">
               {activeMoon.name}
             </h2>
+            {location && (
+              <div className="mt-2 text-[10px] md:text-[12px] uppercase tracking-[0.5em] text-white opacity-80 font-body font-bold">
+               {location.city}{location.country ? `, ${location.country}` : ""}
+              </div>
+            )}
           </div>
         </motion.div>
       </AnimatePresence>

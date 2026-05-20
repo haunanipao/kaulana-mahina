@@ -7,9 +7,17 @@ import React from "react";
 import { motion } from "motion/react";
 
 
-export const Logo = () => {
+interface LogoProps {
+  onClick?: () => void;
+  className?: string;
+}
+
+export const Logo = ({ onClick, className }: LogoProps) => {
   return (
-    <div className="flex flex-col leading-none gap-1">
+    <div 
+      className={`flex flex-col leading-none gap-1 cursor-pointer ${className}`}
+      onClick={onClick}
+    >
       
       <motion.div
         initial={{ opacity: 0, y: -10 }}

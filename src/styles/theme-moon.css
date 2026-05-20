@@ -129,5 +129,41 @@
     box-shadow: 0 0 25px rgba(212, 80, 150, 0.6);
   }
   .bg-main { background-color: var(--moon-bg); }
+
+  /* Navigation Styles */
+  .nav-base {
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+  }
+
+  .nav-glass {
+    background-color: rgba(5, 5, 5, 0.7) !important;
+    backdrop-filter: blur(25px) brightness(0.6);
+    -webkit-backdrop-filter: blur(25px) brightness(0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-hover:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important; 
+    color: var(--color-accent-soft); 
+    transform: translateY(-2px);
+    cursor:pointer;
+  }
+  
+  .nav-link-active {
+    color: var(--color-accent-soft) !important;
+    font-weight: 700;
+  }
+
+  .nav-icon-pulse {
+    animation: pulse-soft 5s infinite ease-in-out;
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.5; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
 }
   

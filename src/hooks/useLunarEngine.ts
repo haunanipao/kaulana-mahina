@@ -1,17 +1,17 @@
 // useLunarEngine - this runs the Luna show
 // This is how the App behaves with the data
 import { useState, useEffect } from 'react';
-import { fetchMoonset } from '../services/fetchMoonset';
+import { fetchMoonData, LunarLocationData } from '../services/fetchMoonset';
 import { calculateLunarIndex } from '../utils/lunarMath';
 
 export const useLunarEngine = () => {
   const [index, setIndex] = useState<number | null>(null);
-  const [moonsetTime, setMoonsetTime] = useState<string | null>(null);
+  const [lunarData, setLunarData] = useState<LunarLocationData | null>(null);
 
   useEffect(() => {
     const initEngine = async () => {
-      const time = await fetchMoonset();
-      setMoonsetTime(time);
+      const data = await fetchMoonData();
+      setLunarData(data);
 
       const realNow = new Date();
       // We create a "Lunar Clock" that is exactly 24 hours behind if it's before 6am
@@ -23,7 +23,7 @@ export const useLunarEngine = () => {
       }
 
       // We pass the EFFECTIVE date (April 19) to the math
-      const newIndex = calculateLunarIndex(effectiveDate, time);
+      const newIndex = calculateLunarIndex(effectiveDate, data.moonset);
       setIndex(newIndex);
     };
 
@@ -37,11 +37,16 @@ export const useLunarEngine = () => {
         effectiveDate.setDate(realNow.getDate() - 1);
       }
       
-      setIndex(calculateLunarIndex(effectiveDate, moonsetTime));
+      setIndex(calculateLunarIndex(effectiveDate, lunarData?.moonset || null));
     }, 60000);
 
     return () => clearInterval(timer);
-  }, [moonsetTime]);
+  }, [lunarData?.moonset]);
 
-  return { index, moonsetTime };
+  return { 
+    index, 
+    moonsetTime: lunarData?.moonset || null,
+    isDetectedSouthern: lunarData?.isSouthern || false,
+    location: lunarData?.location || null
+  };
 };

@@ -6,12 +6,20 @@ import { MoonHeader } from "../components/MoonHeader";
 import { MoonLei } from "../components/MoonLei";
 import { MoonHeart } from "../components/MoonHeart";
 import { MoonInfoCards } from '../components/MoonInfoCards';
-// import { MoonJournal } from './MoonJournal';
+import { useLunarEngine } from "../hooks/useLunarEngine";
 
 export const MoonDial = () => {
+  const { isDetectedSouthern, location } = useLunarEngine();
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [isSouthernHemisphere, setIsSouthernHemisphere] = useState(false);
   const [activeMoonId, setActiveMoonId] = useState<number>(1);
+
+  // Auto-detect hemisphere on initial load
+  useEffect(() => {
+    if (isDetectedSouthern !== undefined) {
+      setIsSouthernHemisphere(isDetectedSouthern);
+    }
+  }, [isDetectedSouthern]);
 
   const [windowWidth, setWindowWidth] = useState(
     typeof window !== "undefined" ? window.innerWidth : 1200
@@ -42,7 +50,7 @@ export const MoonDial = () => {
   }, [selectedDate]);
 
   return (
-    <section className="relative flex flex-col items-center w-full min-h-screen pt-20 md:pt-30 pb-10 gap-5">
+    <section id="moondial" className="relative flex flex-col items-center w-full min-h-screen pt-20 md:pt-30 pb-10 gap-5">
       <div className="z-30 scale-90 md:scale-100">
         <MoonHeader 
           selectedDate={selectedDate}
@@ -65,6 +73,7 @@ export const MoonDial = () => {
         <MoonHeart 
           activeMoon={activeMoon}
           isSouthernHemisphere={isSouthernHemisphere}
+          location={location}
         />
         {/* BACKGROUND GLOW */}
         <div className="absolute inset-[-50%] z-0 rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none" />
