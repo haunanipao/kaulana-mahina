@@ -28,9 +28,9 @@ npm run dev
 /src/components: UI components and moon visualization.
 
 ### To-Do / Future Ideas
-[ ] Add location switching.
+[ ] Complete historic events for "This Moon in History"
 
 [ ] Incorporate night-specific descriptions from nights.json.
 
-[ ] Refine the MoonVisual CSS for "H" nights (Hilo/Hoaka).
+
 
