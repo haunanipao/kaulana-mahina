@@ -16,12 +16,14 @@ export default function App() {
       <Background />
       <Navigation />
       <main>
+
         <MoonDial />
         <About />
         <Contact />
 
       </main>
       <Footer />
+
     </div>
   );
 }
