@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ChevronDown, ChevronUp, Sunrise, Sunset, MapPin } from 'lucide-react';
+import { ChevronDown, ChevronUp, MapPin } from 'lucide-react';
+import MoonRiseIcon from "../assets/icon-moon-rise.svg";
+import MoonSetIcon from "../assets/icon-moon-set.svg";
 
 interface Moon {
   id: number;
@@ -74,7 +76,20 @@ export const MoonInfoCards = ({ moon, moonriseTime, moonsetTime, location }: Moo
             <div className="flex justify-between items-center">
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-3 text-[var(--color-accent-soft)]/80">
-                  <Sunrise size={28} />
+                  <div 
+                    className="w-8 h-8 bg-[var(--color-accent-soft)] transition-all duration-300"
+                    style={{ 
+                      maskImage: `url(${MoonRiseIcon})`,
+                      WebkitMaskImage: `url(${MoonRiseIcon})`,
+                      maskRepeat: 'no-repeat',
+                      WebkitMaskRepeat: 'no-repeat',
+                      maskPosition: 'center',
+                      WebkitMaskPosition: 'center',
+                      maskSize: 'contain',
+                      WebkitMaskSize: 'contain',
+                      filter: 'drop-shadow(0 0 10px rgba(212, 80, 150, 0.6))'
+                    }}
+                  />
                   <span className="text-sm uppercase tracking-[0.3em] font-bold">Moonrise</span>
                 </div>
                 <span className="text-3xl text-white font-light tabular-nums">
@@ -87,7 +102,20 @@ export const MoonInfoCards = ({ moon, moonriseTime, moonsetTime, location }: Moo
               <div className="flex flex-col gap-2 items-end text-right">
                 <div className="flex items-center gap-3 text-[var(--color-accent-soft)]/80">
                   <span className="text-sm uppercase tracking-[0.3em] font-bold">Moonset</span>
-                  <Sunset size={28} />
+                  <div 
+                    className="w-8 h-8 bg-[var(--color-accent-soft)] transition-all duration-300"
+                    style={{ 
+                      maskImage: `url(${MoonSetIcon})`,
+                      WebkitMaskImage: `url(${MoonSetIcon})`,
+                      maskRepeat: 'no-repeat',
+                      WebkitMaskRepeat: 'no-repeat',
+                      maskPosition: 'center',
+                      WebkitMaskPosition: 'center',
+                      maskSize: 'contain',
+                      WebkitMaskSize: 'contain',
+                      filter: 'drop-shadow(0 0 10px rgba(212, 80, 150, 0.6))'
+                    }}
+                  />
                 </div>
                 <span className="text-3xl text-white font-light tabular-nums">
                   {displaySet}
