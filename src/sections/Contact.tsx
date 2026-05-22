@@ -85,7 +85,7 @@ export const Contact = () => {
                   <Input
                     id="firstName"
                     name="firstName"
-                    placeholder="First"
+                    placeholder="First Name"
                     value={formData.firstName}
                     onChange={handleChange}
                     required
@@ -97,7 +97,7 @@ export const Contact = () => {
                   <Input
                     id="lastName"
                     name="lastName"
-                    placeholder="Last"
+                    placeholder="Last Name"
                     value={formData.lastName}
                     onChange={handleChange}
                     required
@@ -125,7 +125,7 @@ export const Contact = () => {
                 <Input
                   id="subject"
                   name="subject"
-                  placeholder="What is this about?"
+                  placeholder="What do you want to talk about?"
                   value={formData.subject}
                   onChange={handleChange}
                   required

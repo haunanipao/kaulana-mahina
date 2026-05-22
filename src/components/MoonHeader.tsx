@@ -10,7 +10,7 @@
 import React, { useRef } from "react";
 import { format, addDays, subDays, isValid } from "date-fns";
 import { motion } from "motion/react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Moon } from "lucide-react";
 import { Button } from './Button';
 
 interface MoonHeaderProps {
@@ -35,11 +35,11 @@ export const MoonHeader = ({
   };
 
   return (
-    <div className="relative z-30 flex flex-col items-center w-full max-w-3xl mb-10 px-5 pt-20 md:pt-10 gap-5 transition-all">
+    <div className="relative z-30 flex flex-col items-center w-full max-w-4xl mb-10 px-5 pt-20 md:pt-10 gap-5 transition-all">
 
       <div className="flex flex-col md:flex-row items-stretch w-full gap-5">
         {/* DATE NAVIGATION */}
-        <div className="relative flex-[2] flex items-center justify-between w-full rounded-2xl px-2 py-2 gap-2 transition-all ui-glass-base text-highlight">
+        <div className="relative flex-[2.5] flex items-center justify-between w-full rounded-2xl px-2 py-2 gap-2 transition-all ui-glass-base text-highlight">
           <button
             onClick={() => setSelectedDate(subDays(selectedDate, 1))}
             className="p-3 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90">
@@ -74,46 +74,45 @@ export const MoonHeader = ({
           </button>
         </div>
 
-        {/* Today Button */}
-        <div className="flex-1 flex">
-          <Button 
-            label="Tonight's Moon" 
-            onClick={() => setSelectedDate(new Date())} 
-            icon="target" 
-            variant="ghost" 
-            size="md"
-            className="w-full h-full min-h-[60px] !rounded-2xl border border-white/20 whitespace-nowrap shadow-orb-hover cursor-pointer ui-glass-base text-highlight"
-          />
-        </div>
-      </div>
+        {/* ROW 1.2: Today Button and Hemisphere Switcher */}
+        <div className="flex flex-1 gap-5">
+          {/* Today Button */}
+          <div className="flex-1 flex">
+            <Button 
+              label="Tonight" 
+              onClick={() => setSelectedDate(new Date())} 
+              icon="target" 
+              variant="ghost" 
+              size="md"
+              className="w-full h-full min-h-[60px] !rounded-2xl border border-white/20 whitespace-nowrap shadow-orb-hover cursor-pointer ui-glass-base text-highlight"
+            />
+          </div>
 
-      {/* ROW 2: Hemisphere Toggle */}
-      <div className="relative flex items-center w-full h-15 p-1 rounded-full border border-white/10 bg-white/5 cursor-pointer">
-      <motion.div
-        /* Added pointer-events-none so it doesn't block the cursor */
-        className="absolute top-1 bottom-1 left-1 rounded-full border border-[var(--color-accent-soft)]/40 bg-[var(--color-accent-soft)]/20 shadow-[0_0_15px_rgba(212,80,150,0.4)] pointer-events-none "
-        animate={{ x: isSouthernHemisphere ? "100%" : "0%", width: "calc(50% - 4px)" }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      />
-      
-      <Button
-        variant="toggle"
-        label="North"
-        icon="moon"
-        size="sm"
-        className={!isSouthernHemisphere ? "text-white drop-shadow-[0_0_8px_rgba(212,80,150,0.8)]" : "text-white/30 text-highlight"}
-        onClick={() => setIsSouthernHemisphere(false)}
-      />
-      
-      <Button
-        variant="toggle"
-        label="South"
-        icon="moon"
-        iconClassName="rotate-270"
-        size="sm"
-        className={isSouthernHemisphere ? "text-white drop-shadow-[0_0_8px_rgba(212,80,150,0.8)]" : "text-white/30"}
-        onClick={() => setIsSouthernHemisphere(true)}
-      />
+          {/* Hemisphere Toggle */}
+          <div className="flex-1 relative flex items-center h-full p-1.5 rounded-2xl border border-white/10 ui-glass-base overflow-hidden gap-1">
+            <motion.div
+              className="absolute top-1.5 bottom-1.5 left-1.5 rounded-xl border border-[var(--color-accent-soft)]/40 bg-[var(--color-accent-soft)]/20 shadow-[0_0_15px_rgba(212,80,150,0.4)] pointer-events-none"
+              animate={{ x: isSouthernHemisphere ? "100%" : "0%", width: "calc(50% - 6px)" }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            />
+            
+            <button
+              onClick={() => setIsSouthernHemisphere(false)}
+              className={`flex-1 z-10 flex flex-col items-center justify-center py-2 transition-all group ${!isSouthernHemisphere ? 'text-white' : 'text-white/30 hover:text-white/60'}`}
+            >
+              <Moon size={18} className={`rotate-90 scale-x-[-1] ${!isSouthernHemisphere ? "drop-shadow-[0_0_15px_rgba(212,80,150,0.8)]" : ""}`} />
+              <span className="text-[10px] uppercase tracking-[0.2em] font-bold mt-2">North</span>
+            </button>
+            
+            <button
+              onClick={() => setIsSouthernHemisphere(true)}
+              className={`flex-1 z-10 flex flex-col items-center justify-center py-2 transition-all group ${isSouthernHemisphere ? 'text-white' : 'text-white/30 hover:text-white/60'}`}
+            >
+              <Moon size={18} className={`-rotate-90 ${isSouthernHemisphere ? "drop-shadow-[0_0_15px_rgba(212,80,150,0.8)]" : ""}`} />
+              <span className="text-[10px] uppercase tracking-[0.2em] font-bold mt-2">South</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

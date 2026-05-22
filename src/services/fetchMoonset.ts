@@ -3,6 +3,7 @@
 // The location data is cached for 24 hours to be kind to the API credits from IPGeolocation
 
 export interface LunarLocationData {
+  moonrise: string | null;
   moonset: string | null;
   isSouthern: boolean;
   location: {
@@ -46,6 +47,7 @@ export const fetchMoonData = async (): Promise<LunarLocationData> => {
     const data = await response.json();
 
     const result: LunarLocationData = {
+      moonrise: data.moonrise && data.moonrise !== "-:-" ? data.moonrise : null,
       moonset: data.moonset && data.moonset !== "-:-" ? data.moonset : null,
       isSouthern: data.location ? parseFloat(data.location.latitude) < 0 : false,
       location: data.location ? {
@@ -68,6 +70,7 @@ export const fetchMoonData = async (): Promise<LunarLocationData> => {
   } catch (error) {
     console.error("Fetch failed:", error);
     return {
+      moonrise: null,
       moonset: null,
       isSouthern: false,
       location: null

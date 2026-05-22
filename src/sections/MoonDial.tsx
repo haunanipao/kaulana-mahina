@@ -9,7 +9,7 @@ import { MoonInfoCards } from '../components/MoonInfoCards';
 import { useLunarEngine } from "../hooks/useLunarEngine";
 
 export const MoonDial = () => {
-  const { isDetectedSouthern, location } = useLunarEngine();
+  const { isDetectedSouthern, location, moonriseTime, moonsetTime } = useLunarEngine();
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [isSouthernHemisphere, setIsSouthernHemisphere] = useState(false);
   const [activeMoonId, setActiveMoonId] = useState<number>(1);
@@ -81,7 +81,12 @@ export const MoonDial = () => {
 
       {/* Moon Info Cards */}
       <div className="flex justify-center w-full mt-10 md:mt-20">
-        <MoonInfoCards moon={activeMoon} />
+        <MoonInfoCards 
+          moon={activeMoon} 
+          moonriseTime={moonriseTime}
+          moonsetTime={moonsetTime}
+          location={location}
+        />
         {/* <MoonJournal moon={activeMoon} /> */}
       </div>
     </section>

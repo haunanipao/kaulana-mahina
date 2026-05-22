@@ -45,6 +45,7 @@ export const useLunarEngine = () => {
 
   return { 
     index, 
+    moonriseTime: lunarData?.moonrise || null,
     moonsetTime: lunarData?.moonset || null,
     isDetectedSouthern: lunarData?.isSouthern || false,
     location: lunarData?.location || null
