@@ -65,7 +65,6 @@ export const MoonInfoCards = ({ moon }: MoonInfoCardsProps) => {
           
           <div className="relative z-10 flex-1">
             <motion.p 
-              layout
               className="text-white/90 text-base md:text-lg font-body font-light leading-relaxed whitespace-pre-wrap"
             >
               {displayContent}
