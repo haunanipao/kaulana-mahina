@@ -19,9 +19,9 @@ const HawaiianTerm = ({
   const lookupKey = (term || (typeof children === "string" ? children : "")).toLowerCase();
   const definition = hawaiianDictionary[lookupKey];
 
-  // If it's not the first time or there's no definition, just show it as highlighted text
+  // If it's not the first time or there's no definition, just show it as plain text (no span/highlight)
   if (!definition || !isFirst) {
-    return <span className="hawaiian-highlight">{children}</span>;
+    return <>{children}</>;
   }
 
   return (
