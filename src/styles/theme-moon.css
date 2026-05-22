@@ -84,6 +84,14 @@
     text-shadow: 0 0 10px var(--color-accent-soft), 0 0 25px var(--color-accent-soft);
   }
 
+  .hawaiian-highlight {
+    font-weight: 700;
+    color: var(--color-accent-soft);
+    text-shadow: 0 0 15px rgba(212, 80, 150, 0.5);
+    letter-spacing: 0.02em;
+    cursor: default;
+  }
+
   /* TOGGLE INSTRUMENT */
   .toggle-track {
     background: rgba(255, 255, 255, 0.03) !important;
