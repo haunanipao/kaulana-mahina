@@ -136,6 +136,15 @@
   .shadow-orb-hover:hover {
     box-shadow: 0 0 25px rgba(212, 80, 150, 0.6);
   }
+
+  .shadow-orb-glow {
+    box-shadow: 0 0 40px rgba(212, 80, 150, 0.5);
+  }
+
+  .shadow-orb-active {
+    box-shadow: 0 0 25px rgba(212, 80, 150, 0.6);
+  }
+
   .bg-main { background-color: var(--moon-bg); }
 
   /* Navigation Styles */

@@ -103,7 +103,8 @@ export const About = () => {
             </div>
           </div>
 
-          <HorizontalRule variant="diamond" pink opacity="opacity-10" />
+          <HorizontalRule variant="diamond" opacity="opacity-40" />
+
 
           {/* Inspiration Section */}
           <div className="text-center mb-12">
@@ -137,7 +138,7 @@ export const About = () => {
           </div>
           
         </div>
-        <HorizontalRule variant="starburst" opacity="opacity-20" />
+        <HorizontalRule variant="starburst" opacity="opacity-40" />
       </section>
     </TooltipProvider>
   );

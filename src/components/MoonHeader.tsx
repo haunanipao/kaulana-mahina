@@ -47,7 +47,7 @@ export const MoonHeader = ({
             icon="target" 
             variant="ghost" 
             size="md"
-            className="w-full h-full min-h-[70px] !rounded-2xl border border-white/20 whitespace-nowrap shadow-orb-hover cursor-pointer ui-glass-base text-highlight"
+            className="w-full h-full min-h-[70px] !rounded-2xl border border-white/20 whitespace-nowrap  cursor-pointer ui-glass-base text-highlight"
           />
         </div>
 
