@@ -34,7 +34,7 @@ const HawaiianTerm = ({
       </TooltipTrigger>
       <TooltipContent 
         sideOffset={8}
-        className="bg-[#050505]/95 border border-white/20 text-white p-6 max-w-sm rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-3xl z-50"
+        className="!bg-[#050505] border border-white/30 text-white p-6 max-w-sm rounded-[2rem] shadow-[0_25px_60px_rgba(0,0,0,1)] z-50"
       >
         <div className="space-y-3">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
@@ -49,7 +49,7 @@ const HawaiianTerm = ({
             <div className="h-px w-full bg-gradient-to-r from-[var(--color-accent-soft)]/50 to-transparent" />
             <div className="flex justify-between items-center text-[9px] text-white/40 uppercase tracking-[0.1em] font-medium italic">
               <span>{DICTIONARY_CREDIT}</span>
-              <span className="opacity-60">{DICTIONARY_SOURCE}</span>
+              <span className="opacity-70">{DICTIONARY_SOURCE}</span>
             </div>
           </div>
         </div>
