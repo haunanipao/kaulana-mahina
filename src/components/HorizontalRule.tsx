@@ -10,28 +10,24 @@ import hrStarburst from '../assets/hr-starburst.svg';
 
 /**
  * Available variants for the HorizontalRule component.
- * 'stars' and 'stars2' are full-width decorative lines.
- * 'arrows', 'sparkle', 'diamond', and 'starburst' are decorative dividers flanked by gradient lines.
  */
 export type HRVariant = 'arrows' | 'stars' | 'stars2' | 'sparkle' | 'diamond' | 'starburst';
 
 interface HorizontalRuleProps {
   /** The decorative style variant to use */
   variant?: HRVariant;
-  /** Optional custom SVG source to override the variant asset */
+  /** Optional custom SVG source */
   customSrc?: string;
-  /** Extra Tailwind classes for the container */
+  /** Extra Tailwind classes */
   className?: string;
   /** Width class (default: w-full) */
   width?: string;
-  /** Opacity class (default: opacity-30) */
+  /** Opacity class (default: opacity-50) */
   opacity?: string;
   /** Height class (default: h-10 md:h-16) */
   height?: string;
-  /** Vertical margin class following Base 10 rule (default: my-10 md:my-20) */
+  /** Vertical margin (Margin-Y) following Base 10 rule (default: my-10 md:my-20) */
   my?: string;
-  /** If true, adds a constant orb glow effect behind the rule (default: true) */
-  glow?: boolean;
 }
 
 const variantMap: Record<HRVariant, string> = {
@@ -45,52 +41,45 @@ const variantMap: Record<HRVariant, string> = {
 
 /**
  * HorizontalRule Component
- * A decorative divider that uses SVG assets to separate content sections.
- * Adheres to the "Base 10" spacing rule for vertical margins.
+ * A decorative divider that uses pink-filtered SVG assets.
+ * Stateless and simple.
  */
 export const HorizontalRule: React.FC<HorizontalRuleProps> = ({
   variant = 'stars',
   customSrc,
   className = '',
   width = 'w-full',
-  opacity = 'opacity-30',
+  opacity = 'opacity-50',
   height = 'h-10 md:h-16',
   my = 'my-10 md:my-20',
-  glow = true,
 }) => {
-  // Determine if the variant is a full-width line or a centered divider
   const isLineVariant = ['stars', 'stars2'].includes(variant) && !customSrc;
-  
   const imgSrc = customSrc || variantMap[variant];
 
-  return (
-    <div className={`relative flex items-center justify-center ${my} px-5 ${className}`}>
-      
-      {/* Persistent Orb Glow behind the rule - A moon-like radial spotlight */}
-      {glow && (
-        <div 
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full blur-3xl pointer-events-none opacity-40 shadow-orb-active" 
-          style={{
-            background: 'radial-gradient(circle, var(--color-accent-soft) 0%, transparent 70%)',
-          }}
-        />
-      )}
+  // This filter turns the white SVG into the project's soft pink accent color
+  const pinkFilter = { 
+    filter: 'invert(52%) sepia(35%) saturate(2171%) hue-rotate(301deg) brightness(88%) contrast(88%)'
+  };
 
+  return (
+    <div className={`flex items-center justify-center ${my} px-5 ${className}`}>
       {isLineVariant ? (
         <img 
           src={imgSrc} 
           alt="" 
-          className={`relative z-10 ${width} ${height} ${opacity} object-contain pointer-events-none select-none max-w-7xl`}
+          style={pinkFilter}
+          className={`${width} ${height} ${opacity} object-contain pointer-events-none select-none max-w-7xl`}
         />
       ) : (
         <div className={`relative z-10 flex items-center gap-5 md:gap-10 ${width} max-w-7xl`}>
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[var(--color-accent-soft)]/40 to-transparent" />
           <img 
             src={imgSrc} 
             alt="horizontal rule" 
+            style={pinkFilter}
             className={`${height} w-auto object-contain pointer-events-none select-none ${opacity}`}
           />
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[var(--color-accent-soft)]/40 to-transparent" />
         </div>
       )}
     </div>

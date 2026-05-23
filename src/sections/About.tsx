@@ -73,7 +73,7 @@ export const About = () => {
     <TooltipProvider delayDuration={200}>
       <section id="about" className="relative py-15 px-5 md:py-25 md:px-10 z-10">
         <div className="absolute inset-0 pointer-events-none tapa-dots opacity-50" />
-        <HorizontalRule variant="arrows" opacity="opacity-5" />
+        <HorizontalRule variant="arrows" opacity="opacity-40" />
 
         <div className="max-w-6xl mx-auto relative z-10">
           {/* About Kaulana Mahina Section */}
@@ -138,7 +138,7 @@ export const About = () => {
           </div>
           
         </div>
-        <HorizontalRule variant="starburst" opacity="opacity-40" />
+        <HorizontalRule variant="starburst" opacity="opacity-40" classname="shadow-orb-active" />
       </section>
     </TooltipProvider>
   );
