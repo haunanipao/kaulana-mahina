@@ -6,6 +6,7 @@ import {
   TooltipTrigger,
 } from "../components/ui/tooltip";
 import { hawaiianDictionary, DICTIONARY_SOURCE, DICTIONARY_CREDIT } from "../data/hawaiianDictionary";
+import { HorizontalRule } from "../components/HorizontalRule";
 
 const HawaiianTerm = ({ 
   term, 
@@ -72,7 +73,8 @@ export const About = () => {
     <TooltipProvider delayDuration={200}>
       <section id="about" className="relative py-15 px-5 md:py-25 md:px-10 z-10">
         <div className="absolute inset-0 pointer-events-none tapa-dots opacity-50" />
-        
+        <HorizontalRule variant="arrows" opacity="opacity-5" />
+
         <div className="max-w-6xl mx-auto relative z-10">
           {/* About Kaulana Mahina Section */}
           <div className="text-center mb-12">
@@ -80,7 +82,7 @@ export const About = () => {
               About Kaulana Mahina
             </h2>
           </div>
-
+          
           <div className="bg-[var(--color-accent-soft)]/10 border border-[var(--color-accent-soft)]/20 p-6 md:p-12 rounded-[2.5rem] liquid-glass shadow-[0_0_40px_rgba(212,80,150,0.1)] mb-20">
             <div className="space-y-6 text-white/80 font-body font-light leading-relaxed text-lg">
               <p>
@@ -101,7 +103,7 @@ export const About = () => {
             </div>
           </div>
 
-          <div className="w-50 h-1 bg-gradient-to-r from-transparent via-[var(--color-accent-soft)] to-transparent opacity-30 mx-auto mb-20" />
+          <HorizontalRule variant="diamond" pink opacity="opacity-10" />
 
           {/* Inspiration Section */}
           <div className="text-center mb-12">
@@ -131,9 +133,13 @@ export const About = () => {
                 This project is also part of my own {renderTerm("alaloa")} or ongoing journey of learning. The deeper I explored the {renderTerm("kaulana mahina", "Kaulana Mahina")}, the more I realized how much knowledge, observation, and cultural memory is carried within it. I do not see this app as a finished authority, but as a living project that will continue to evolve as I keep learning, researching, and reconnecting with these ways of understanding time, culture and history.
               </p>
             </div>
+            
           </div>
+          
         </div>
+        <HorizontalRule variant="starburst" opacity="opacity-20" />
       </section>
     </TooltipProvider>
   );
 };
+            

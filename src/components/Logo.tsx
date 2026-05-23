@@ -30,7 +30,7 @@ export const Logo = ({ onClick, className }: LogoProps) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.7 }} 
           transition={{ delay: 0.5 }}
-          className="relative text-base sm:text-xs md:text-xl font-bold uppercase text-white tracking-[0.48em] mt-1 pl-0 font-brand">
+          className="relative text-base sm:text-xs md:text-xl font-bold uppercase text-white tracking-[0.2em] mt-1 pl-0 font-brand">
           The Position of the Moon
         </motion.p>
       </motion.div>
