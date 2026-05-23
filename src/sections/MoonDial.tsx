@@ -51,6 +51,7 @@ export const MoonDial = () => {
 
   return (
     <section id="moondial" className="relative flex flex-col items-center w-full min-h-screen pt-20 md:pt-30 pb-10 gap-5">
+      <h1 className="sr-only">Kaulana Mahina: Hawaiian Lunar Calendar</h1>
       <div className="z-30 scale-90 md:scale-100">
         <MoonHeader 
           selectedDate={selectedDate}
