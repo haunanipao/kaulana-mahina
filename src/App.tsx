@@ -7,23 +7,26 @@ import { MoonDial } from './sections/MoonDial';
 import { About } from './sections/About';
 import { Contact } from './sections/Contact';
 import { Footer } from './sections/Footer';
+import { TooltipProvider } from './components/ui/tooltip';
 
 
 export default function App() {
 
   return (
-    <div className="min-h-screen overflow-x-hidden">
-      <Background />
-      <Navigation />
-      <main>
+    <TooltipProvider delayDuration={200}>
+      <div className="min-h-screen overflow-x-hidden">
+        <Background />
+        <Navigation />
+        <main>
 
-        <MoonDial />
-        <About />
-        <Contact />
+          <MoonDial />
+          <About />
+          <Contact />
 
-      </main>
-      <Footer />
+        </main>
+        <Footer />
 
-    </div>
+      </div>
+    </TooltipProvider>
   );
 }

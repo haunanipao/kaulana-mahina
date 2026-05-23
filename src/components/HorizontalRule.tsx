@@ -71,7 +71,7 @@ export const HorizontalRule: React.FC<HorizontalRuleProps> = ({
           className={`${width} ${height} ${opacity} object-contain pointer-events-none select-none max-w-7xl`}
         />
       ) : (
-        <div className={`relative z-10 flex items-center gap-5 md:gap-10 ${width} max-w-7xl`}>
+        <div className={`flex items-center gap-5 md:gap-10 ${width} max-w-7xl`}>
           <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[var(--color-accent-soft)]/40 to-transparent" />
           <img 
             src={imgSrc} 
