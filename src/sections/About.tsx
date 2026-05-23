@@ -34,7 +34,7 @@ const HawaiianTerm = ({
       </TooltipTrigger>
       <TooltipContent 
         sideOffset={8}
-        className="liquid-glass border border-white/20 text-white p-5 max-w-sm rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-2xl bg-white/5"
+        className="bg-[#050505]/95 border border-white/20 text-white p-6 max-w-sm rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-3xl z-50"
       >
         <div className="space-y-3">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
@@ -138,7 +138,7 @@ export const About = () => {
           </div>
           
         </div>
-        <HorizontalRule variant="starburst" opacity="opacity-40" classname="shadow-orb-active" />
+        <HorizontalRule variant="starburst" opacity="opacity-40"/>
       </section>
     </TooltipProvider>
   );
