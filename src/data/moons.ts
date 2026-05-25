@@ -61,7 +61,13 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     },
     10: { 
       traditional: "ʻOle Pau: The last day the sun is descending while the moon is seen rising. End of the Ole period and a return to social activity by the community.", 
-      historicalContext: "1848 (Jan 27): 'Great Mahele' begins, allowing non-Hawaiians land access through legal miscegenation." 
+      historicalContext: [
+       "1848, Jan 27 : The Great Māhele. If you want to understand why Hawaiʻi's land is owned the way it is today, you have to start here. Before the Māhele, land was not privately owned in the Western sense. It was organized through ahupuaʻa, managed by aliʻi, and stewarded by the people. Under pressure from foreign powers and seeking to protect Hawaiian sovereignty through Western law, Kamehameha III reorganized land tenure into Crown, Government, and Konohiki lands, while providing a process for makaʻāinana to claim kuleana parcels.\n\n",
+
+       "The system largely failed the people it was intended to protect. Legal costs, surveys, paperwork, and unfamiliar concepts of private ownership meant that ordinary Hawaiians claimed only a tiny fraction of the islands. At the same time, laws were passed allowing foreigners to own land, accelerating the transfer of Hawaiian lands into private hands and laying the foundations for the plantation economy and the rise of the Big Five corporations.\n\n",
+
+       "The legacy of the Māhele remains visible today. Much of Hawaiʻi's land is controlled by government agencies, large private trusts, the U.S. military, and wealthy landowners. In 2016, billionaire Mark Zuckerberg became a lightning rod for criticism after using quiet title actions against descendants of Native Hawaiian families whose ancestral kuleana lands lay within his Kauaʻi estate. While the lawsuits were eventually dropped, the episode served as a reminder that the land system created in 1848 still enables the wealthy to exert disproportionate influence over Hawaiʻi's most precious resource: ʻāina.",
+      ] 
     },
     11: { traditional: "Huna: Means 'hidden' in thoughts and deeds.", 
       historicalContext: "TBD" },
@@ -130,13 +136,19 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     },
     28: { 
       traditional: "Lono: Night devoted to Lono with prayers, a major god; Second night of The Kapu Kāne. (David Malo, Hawaiian Antiquities, 1951, page 33)", 
-      historicalContext: "1779 (Feb 14): Cook killed at Kealakekua while attempting to kidnap Kalaniʻōpuʻu. He was later buried in the bay with chief-level funerary rituals." 
+      historicalContext: "TBD" 
     },
     29: { 
       traditional: "Mauli: A faint, ghostly crescent leading the sun. The Kapu Kāne is lifted in the morning. (David Malo, Hawaiian Antiquities, 1951, page 33)", 
       historicalContext: 
       [
-        "TBD",
+        "1779, February 14 : The Reckoning at Kealakekua Bay. After overstaying his welcome during the Makahiki season and exhausting local resources, the British navigator James Cook—famous in the West for 'discovering' lands Pacific islanders had inhabited for centuries—made a fatal miscalculation. Having just departed, his ships were forced to return to Hawaiʻi Island to repair a broken mast.\n\n",
+
+        "To the Hawaiian people, who were busy reclaiming their normal lives and resetting their food supplies, this uninvited return was exhausting and thoughtless. Tensions quickly snapped. When Cook arrogantly marched armed marines into the village of Kaʻawaloa to kidnap the sacred aliʻi nui Kalaniʻōpuʻu over a stolen boat, the community rushed to protect their leader. Cook’s entitlement caught up with him, and he was killed in the chaotic skirmish on the shoreline.\n\n",
+
+        "In the days that followed, Cook's bitter crew unleashed a vengeful, disproportionate assault, firing ship cannons into the coastal villages and burning homes near the sacred heiau. Out of respect for his status as a leader, Hawaiian priests granted Cook's body traditional royal funerary rites, preserving his bones for their mana. His remains were later returned to his crew and buried at sea. Though a submerged plaque at the bay marks the site of his death, he remains a symbol of Western intrusion rather than heroism.\n\n",
+
+        "This clash unfolded during the dark, fading energy of the Mauli moon—a deeply spiritual time of transition and strict kapu. Cook’s aggressive, self-serving actions completely violated the sanctity of these nights, pushing the patience of the Hawaiian people past its absolute limit.",
       ] 
     },
     30: { 

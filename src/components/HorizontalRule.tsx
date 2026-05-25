@@ -7,11 +7,12 @@ import hrStars2 from '../assets/hr-stars2.svg';
 import hrSparkle from '../assets/hr-sparkle.svg';
 import hrDiamond from '../assets/hr-diamond.svg';
 import hrStarburst from '../assets/hr-starburst.svg';
+import hrMoons from '../assets/hr-moons.svg';
 
 /**
  * Available variants for the HorizontalRule component.
  */
-export type HRVariant = 'arrows' | 'stars' | 'stars2' | 'sparkle' | 'diamond' | 'starburst';
+export type HRVariant = 'arrows' | 'stars' | 'stars2' | 'sparkle' | 'diamond' | 'starburst' | 'moons';
 
 interface HorizontalRuleProps {
   /** The decorative style variant to use */
@@ -37,6 +38,7 @@ const variantMap: Record<HRVariant, string> = {
   sparkle: hrSparkle,
   diamond: hrDiamond,
   starburst: hrStarburst,
+  moons: hrMoons,
 };
 
 /**
