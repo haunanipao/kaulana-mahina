@@ -84,21 +84,21 @@ export const About = () => {
         
         <div className="bg-[#0a0a0a] border border-white/10 p-6 md:p-12 rounded-[2.5rem] shadow-[0_0_40px_rgba(212,80,150,0.1)] mb-20 relative z-10">
           <div className="space-y-6 text-white/80 font-body font-light leading-relaxed text-lg">
-            <p>
-              The {renderTerm("kaulana mahina", "Kaulana Mahina")}, or “the position of the moon,” describes the moon phases across each synodic lunar cycle. The moon travels along the ecliptic as it orbits the Earth in a cycle of roughly 29.5 days. It rises and sets about 48 minutes later each night, revealing a different moon phase and, therefore, a different significance.
-            </p>
-            <p> 
-              This system is based on meticulous observations by {renderTerm("nā kilo hōkū")}, or Hawaiian astronomers, who studied the moon ({renderTerm("ka mahina", "Ka Mahina")}), the sun ({renderTerm("ka lā")}), the planets ({renderTerm("na hōkū hele")}, or “traveling stars”), and the stars ({renderTerm("nā hōkū")}), among many other environmental signs. The 30 moon phases are organized into three 10-night cycles called {renderTerm("nā ʻanahulu")}. Together, these phases track the waxing, rounding to full, and waning stages of the moon, beginning with {renderTerm("hilo", "Hilo")}, the first crescent moon phase visible in the western sky, and ending with {renderTerm("muku", "Muku")}, the 30th phase. Three {renderTerm("nā ʻanahulu")} make up one month ({renderTerm("ka malama")}) and the months are organised by a wet and dry season.
-            </p>   
-            <p> 
-              Twelve lunar months total roughly 360 (idealised structure) days, requiring adjustments around the rising of {renderTerm("makaliʻi", "Makaliʻi")} (the Pleiades), which signaled the {renderTerm("makahiki", "Makahiki")} season and the Hawaiian New Year. Timekeeping was deeply connected to seasonal change, weather, agriculture, fishing, ceremony, and navigation. The knowledge gathered by these astronomers was passed forward through oral tradition from one generation to the next. In the post-contact era, Hawaiians also had to reconcile their lunar system with the Western calendar and Gregorian New Year.
-            </p>
-            <p> 
-              Pre-contact Hawaiians measured time primarily by nights rather than days. Nightfall—not midnight or sunrise—likely marked the transition into a new day. In this sense, Hawaiian timekeeping was oriented around the night sky and the movement of celestial bodies.
-            </p>
-            <p> 
-              Different islands maintained variations of the {renderTerm("kaulana mahina", "Kaulana Mahina")}, and farmers and fishermen often adapted the calendar to suit their own practices and responsibilities tied to {renderTerm("mālama ʻāina", "mālama ʻāina")}, or stewardship of the land. The information used in this project primarily follows traditions from the island of {renderTerm("hawaiʻi", "Hawaiʻi")}.
-            </p>
+           <p>
+  The {renderTerm("kaulana mahina", "Kaulana Mahina")}, or “the position of the moon,” describes the moon phases across each synodic lunar cycle. The moon travels along the ecliptic as it orbits the Earth in a cycle of roughly 29.5 days. It rises and sets about 48 minutes later each night, revealing a different moon phase and, therefore, a different significance.
+</p>
+<p> 
+  This system is based on meticulous observations by {renderTerm("nā kilo hōkū")}, or Hawaiian astronomers, who studied the moon ({renderTerm("ka mahina", "Ka Mahina")}), the sun ({renderTerm("ka lā")}), the planets ({renderTerm("na hōkū hele")}, or “traveling stars”), and the stars ({renderTerm("nā hōkū")}), among many other environmental signs. The 30 moon phases are organised into three 10-night cycles called {renderTerm("nā ʻanahulu")}. Together, these phases track the waxing, rounding to full, and waning stages of the moon, beginning with {renderTerm("hilo", "Hilo")}, the first crescent moon phase visible in the western sky, and ending with {renderTerm("muku", "Muku")}, the 30th phase. Three {renderTerm("nā ʻanahulu")} make up one month ({renderTerm("ka malama")}) and the months are organised by a wet and dry season. The calendar showcased both performative and prohibitive tasks, organising activities by specific days. For example, in the modern era, one might designate every Saturday as "grocery shopping day in their schedule," the Hawaiian lunar calendar ordered "night & days" based on expected and accepted activities for the community.
+</p>   
+<p> 
+  Twelve lunar months total roughly 360 (idealised structure) days, requiring adjustments around the rising of {renderTerm("makaliʻi", "Makaliʻi")} (the Pleiades), which signaled the {renderTerm("makahiki", "Makahiki")} season and the Hawaiian New Year. Timekeeping was deeply connected to seasonal change, weather, agriculture, fishing, ceremony, and navigation. The sophisticated knowledge gathered by these astronomers was passed forward through oral tradition from one generation to the next. 
+</p>
+<p> 
+  Pre-contact Hawaiians measured time primarily by nights rather than days. Nightfall—not midnight or sunrise—likely marked the transition into a new day. In this sense, Hawaiian timekeeping was oriented around the night sky and the movement of celestial bodies. Hawaiians managed "lunar drift"—a misalignment between the lunar cycles and solar year—the Hawaiian calendar needed to be adjusted periodically by alternating month lengths, omitting days, and inserting "leap" months and bonus days. In the post-contact era, Hawaiians also had to reconcile their lunar system with the Western calendar and Gregorian New Year. 
+</p>
+<p> 
+  Different islands maintained variations of the {renderTerm("kaulana mahina", "Kaulana Mahina")}, and farmers and fishermen often adapted the calendar to suit their own practices and responsibilities tied to {renderTerm("mālama ʻāina", "mālama ʻāina")}, or stewardship of the land. The information used in this project primarily follows traditions from the island of {renderTerm("hawaiʻi", "Hawaiʻi")}.              
+</p>
           </div>
         </div>
 

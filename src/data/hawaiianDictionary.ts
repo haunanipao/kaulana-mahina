@@ -18,7 +18,7 @@ export const hawaiianDictionary: Record<string, string> = {
   "muku": "The 30th night of the moon, when it is entirely gone; cut off, shortened, severed.",
   "ka malama": "Month, moon; to take care of, tend, attend, care for, preserve, protect, beware, save, maintain.",
   "makaliʻi": "Pleiades; Castor and Pollux; the Seven Stars; the constellation whose rising marks the beginning of the Hawaiian New Year.",
-  "makahiki": "Year, age; ancient festival beginning about the middle of October and lasting about four months, with sports and religious festivities.",
+  "makahiki": "In pre-contact times, an annual season beginning around the middle of October and lasting four months. Acts of war was forbidden. Activities included sports and religious festivities. The season was different from island to island, but generally began with the rising of the Pleiades (Makaliʻi). We call this the Hawaiian New Year.",
   "mālama ʻāina": "Stewardship of the land; to care for and nurture the land.",
   "kilo hōkū": "Astronomer; to observe stars.",
   "alaloa": "Highway, main road, belt road around an island; long path.",
