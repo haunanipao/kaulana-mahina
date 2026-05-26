@@ -34,7 +34,8 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
       [
         "1976, May 8: Guided by the Stars - Hōkūleʻa.\n\n", 
         "The legendary double-hulled voyaging canoe (waʻa kaulua) Hōkūleʻa departed from Honolua Bay, Maui, on her historic maiden voyage to Tahiti. Navigating without a single modern instrument, the crew relied entirely on the ancient, traditional arts of wayfinding—reading the ocean swells, the winds, and the celestial paths of the night sky.\n\n",
-        "Named after the Star of Gladness (Arcturus), the zenith star of Hawaiʻi, Hōkūleʻa successfully arrived in Tahiti on June 4, proving to the world that ancestral Polynesians intentionally explored and settled the vast Pacific. Decades later, her journey continues; following a powerful cultural exchange voyage to Aotearoa in 2025, Hōkūleʻa reclaims the oceans and breathing life back into Hawaiian identity. Happy 50 years Hōkūle‘a! https://hokulea.com/",
+        "Named after the Star of Gladness (Arcturus), the zenith star of Hawaiʻi, Hōkūleʻa successfully arrived in Tahiti on June 4, proving to the world that ancestral Polynesians intentionally explored and settled the vast Pacific. Decades later, her journey continues; following a powerful cultural exchange voyage to Aotearoa in 2025, Hōkūleʻa reclaims the oceans and breathing life back into Hawaiian identity.\n\n", 
+        "Happy 50 years Hōkūle‘a! https://hokulea.com/",
       ]
     },
     3: { 
@@ -44,7 +45,8 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
         "1819, Dec 20: The Battle of Kuamoʻo\n\n",
         "Briefly mentioned in history was a defining conflict between traditionalists, led by Kekuaokalani and Chiefess Manono, and forces loyal to Liholiho (Kamehameha II), commanded by his advisor Kalanimōkū, over the abandonment of the kapu system and traditional Hawaiian religion.\n\n",  
         "Following the death of Kamehameha I, a mourning period allowed for ʻai noa—free eating and the suspension of kapu restrictions—with the expectation that Liholiho would later restore the system. That restoration never came. Instead, tensions escalated into armed conflict, with both sides using a mix of Western and traditional Hawaiian weapons. The royalist forces, better equipped and greater in number, ultimately prevailed.\n\n",  
-        "The traditionalists were left where they died and covered with lava rock cairns. The aftermath marked the collapse of the kapu system and a profound transformation of Hawaiian society, including the abandonment of their gods, kiʻi (religious images), heiaus (temples), and long-held spiritual practices. This upheaval created a cultural and spiritual void—one that coincided with the arrival of American missionaries just three months later in March 1820. #MālamaKōAloha" 
+        "The traditionalists were left where they died and covered with lava rock cairns. The aftermath marked the collapse of the kapu system and a profound transformation of Hawaiian society, including the abandonment of their gods, kiʻi (religious images), heiaus (temples), and long-held spiritual practices. This upheaval created a cultural and spiritual void—one that coincided with the arrival of American missionaries just three months later in March 1820.\n\n", 
+        "#MālamaKōAloha", 
       ]
     },
      4: { traditional: "Kū Lua: The Kapu Kū is lifted in the morning. (David Malo, Hawaiian Antiquities, 1951, page 32) ", historicalContext: [
@@ -60,10 +62,11 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     6: { 
       traditional: "Kū Pau: Last day the moon rises while the sun is ascending. End of the Kū nights of the month.", 
       historicalContext: [
-        "1912 July 8: Aloha on the World Stage\n\n",
+        "1912, July 8: Aloha on the World Stage\n\n",
         "Duke Paoa Kahinu Mokoe Hulikohola Kahanamoku, born on 24 August 1890 in Honolulu, won gold in the 100-meter freestyle at the 1912 Summer Olympics in Stockholm, Sweden. He also competed in 1920 Antwerp and 1924 Paris Olympics winning 5 medals in total (3 gold and 2 silver).\n\n",  
         "With his 16 ft (4.9m), 114lb (52kg) koa wood surf board he called 'papa nui', he popularized surfing worldwide through exhibitions in Aotearoa, Australia and California to name a few. He served as a longtime Waikīkī lifeguard and as Honolulu sheriff from 1935 to 1961. Despite global fame, he consistently carried himself with aloha, representing Hawaiian culture on the world stage at a time when it was often misunderstood or overlooked.\n\n", 
-        "He passed away on January 22, 1968 and was buried at sea. There are many memorials to Duke Kahanamoku across Hawai‘i and the world, including a statue in Waikīkī 1990 and a first class commemorative stamp issued on 24 August 2002. #FatherOfSurfing"
+        "He passed away on January 22, 1968 and was buried at sea. There are many memorials to Duke Kahanamoku across Hawai‘i and the world, including a statue in Waikīkī 1990 and a first class commemorative stamp issued on 24 August 2002.\n\n", 
+        "#FatherOfSurfing",
       ]
     },
     7: { 
@@ -72,11 +75,13 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
         "1976, Jan 4: Kohemālamalama: The Fight for Kahoʻolawe\n\n",
         "Nine Hawaiian activists crossed the channel and occupied Kahoʻolawe to protest the devastating U.S. Navy bombing of the island, a destructive practice that had been ongoing since 1941. Decades of heavy military bombardment severely fractured the island's freshwater aquifer and littered the landscape with dangerous unexploded ordnance, rendering the land unable to sustain human life.\n\n",
         "Known in pre-contact times as Kohemālamalama o Kanaloa (“the shining source of Kanaloa”), the island was historically a deeply sacred site used for spiritual ceremonies, traditional navigation training, and voyaging practices intimately tied to the ocean. Although the relentless bombing finally ceased in 1990 due to the dangerous and courageous efforts of the Protect Kahoʻolawe ʻOhana (PKO), much of the unexploded ordnance remains uncleared.\n\n",
-        "Essentially, the U.S. government paid what they decided was enough (400 Million), did three-quarters of the job, and passed the physical management of a heavily fractured island back to the people of Hawaiʻi. #AlohaĀina", 
+        "Essentially, the U.S. government paid what they decided was enough (400 Million), did three-quarters of the job, and passed the physical management of a heavily fractured island back to the people of Hawaiʻi.\n\n", 
+        "#AlohaĀina", 
       ]
     },
      8: { traditional: "ʻOle Kū Lua: Second day the sun is descending while moon is seen rising. First Quarter Moon", historicalContext: [
-        "1997 (Aug 10): Waha‘ula Heiau claimed by Pele."
+        "1997 (Aug 10): Waha‘ula Heiau claimed by Pele.",
+        "\n\n",
       ] },
 
     9: { 
@@ -87,18 +92,19 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
         "During the height of the Makahiki peace festival, Kalaniʻōpuʻu—the great Aliʻi Nui (supreme ruler) of Hawaiʻi Island, a direct ancestor of Kamehameha I, and a renowned warrior chief who held his kingdom through immense strategic strength—made a historic gesture of diplomacy.\n\n",
         "As a profound demonstration of goodwill and royal protocol, he took the very ʻahu ʻula (feathered cloak) and mahiole (feathered helmet) off his own body and placed them onto Captain James Cook. Woven from the feathers of thousands of sacred native birds, these garments represented the highest level of spiritual mana and political sovereignty a Hawaiian leader could possess.\n\n",
         "Just three years after this encounter, in April 1782, the great chief passed away in Kaʻū. In his death, Kalaniʻōpuʻu made a monumental final decree that reshaped history: he split his inheritance, passing his political rule to his son Kīwalaʻō, but granting the supreme guardianship of the fierce war god Kūkaʻilimoku to his brilliant nephew, Kamehameha I. This crucial decision ignited the series of epic battles that ultimately allowed Kamehameha to fulfill his destiny and unify all the Hawaiian islands under one kingdom.\n\n",
-        "Following Cook's death, these sacred items were taken to Europe, passing through various private collectors and British museums before eventually being acquired by Te Papa Tongarewa Museum in Wellington, Aotearoa (New Zealand). After generations away from their homeland, a historic partnership led to the regalia being placed on loan at the Bishop Museum in 2016, culminating in their indefinite, official repatriation to Hawaiʻi on July 9, 2020. This return restored a vital piece of ancestral mana to the Hawaiian people. Mahalo, Te Papa! Mahalo Aotearoa! #ManaRestored", 
+        "Following Cook's death, these sacred items were taken to Europe, passing through various private collectors and British museums before eventually being acquired by Te Papa Tongarewa Museum in Wellington, Aotearoa (New Zealand). After generations away from their homeland, a historic partnership led to the regalia being placed on loan at the Bishop Museum in 2016, culminating in their indefinite, official repatriation to Hawaiʻi on July 9, 2020. This return restored a vital piece of ancestral mana to the Hawaiian people.\n\n",
+        "Mahalo Te Papa! Mahalo Aotearoa! #ManaRestored", 
       ] 
     },
     10: { 
       traditional: "ʻOle Pau: The last day the sun is descending while the moon is seen rising. End of the Ole period and a return to social activity by the community.", 
       historicalContext: [
        "1848, Jan 27 : The Great Māhele.\n\n",
-        "If you want to understand why Hawaiʻi's land is owned the way it is today, you have to start here. Before the Māhele, land was not privately owned in the Western sense. It was organized through ahupuaʻa, managed by aliʻi, and stewarded by the people. Under pressure from foreign powers and seeking to protect Hawaiian sovereignty through Western law, Kamehameha III reorganized land tenure into Crown, Government, and Konohiki lands, while providing a process for makaʻāinana to claim kuleana parcels.\n\n",
+        "If you want to understand why Hawaiʻi's land is owned the way it is today, you have to start here. Before the Māhele, land was not privately owned in the Western sense. It was organized through ahupuaʻa from mauna to makai, managed by aliʻi and chiefs, and stewarded by the people. Under pressure from foreign powers and seeking to protect Hawaiian sovereignty through Western law, Kamehameha III reorganized land tenure into Crown, Government, and Konohiki lands, while providing a process for makaʻāinana to claim kuleana parcels.\n\n",
 
-       "The system largely failed the people it was intended to protect. Legal costs, surveys, paperwork, and unfamiliar concepts of private ownership meant that ordinary Hawaiians claimed only a tiny fraction of the islands. At the same time, laws were passed allowing foreigners to own land, accelerating the transfer of Hawaiian lands into private hands and laying the foundations for the plantation economy and the rise of the Big Five corporations.\n\n",
+       "The system largely failed the people it was intended to protect. Legal costs, surveys, paperwork, and unfamiliar concepts of private ownership meant that ordinary Hawaiians claimed only a tiny fraction of the islands. At the same time, laws were passed allowing foreigners to own land, accelerating the transfer of Hawaiian lands into private hands and laying the foundations for the plantation economy and the rise of the Big Five sugar plantation corporations.\n\n",
 
-       "The legacy of the Māhele remains visible today. Much of Hawaiʻi's land is controlled by government agencies, large private trusts, the U.S. military, and wealthy landowners. In 2016, billionaire Mark Zuckerberg became a lightning rod for criticism after using quiet title actions against descendants of Native Hawaiian families whose ancestral kuleana lands lay within his Kauaʻi estate. While the lawsuits were eventually dropped, the episode served as a reminder that the land system created in 1848 still enables the wealthy to exert disproportionate influence over Hawaiʻi's most precious resource: ʻāina.",
+       "The legacy of the Māhele remains visible today. Much of Hawaiʻi's land is controlled by government agencies, large private trusts, the U.S. military, and wealthy landowners. In 2016, billionaire Mark Zuckerberg became a lightning rod for criticism after using 'quiet title actions' against descendants of Native Hawaiian families whose ancestral kuleana lands lay within his Kauaʻi estate. While the lawsuits were eventually dropped, the episode served as a reminder that the land system created in 1848 still enables the wealthy to exert disproportionate influence over Hawaiʻi's most precious resource: The Land, ʻāina.",
       ] 
     },
     11: { traditional: "Huna: Means 'hidden' in thoughts and deeds.", 
@@ -146,7 +152,8 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     18: { 
       traditional: "Lāʻau Kū Kahi: First night of Lāʻau. \n\n A good time to focus on end of month protocols.", 
       historicalContext: [
-        "2026, May 5: A 37-year-old tourist from Seattle, Washington, was caught on video, hurling a large “coconut-sized” rock at the head of Lani, a well-known endangered Hawaiian monk seal, who frequents Front Street beach in Lahaina, Maui. As expected, the incident sparked widespread outrage among locals and online observers, as the Hawaiian monk seal is a protected endangered species under the Marine Mammal Protection Act.\n\n", 
+        "2026, May 5: Tourist loses his damn mind! \n\n",
+        "A 37-year-old tourist from Seattle, Washington, was caught on video, hurling a large “coconut-sized” rock at the head of Lani, a well-known endangered Hawaiian monk seal, who frequents Front Street beach in Lahaina, Maui. As expected, the incident sparked widespread outrage among locals and online observers, as the Hawaiian monk seal is a protected endangered species under the Marine Mammal Protection Act.\n\n", 
         "While the motive remains unknown, the incident reflects a broader problem in Hawaiʻi: some visitors arrive and seem to leave common sense at the gate, behaving as though paradise means freedom from responsibility.\n\n", 
         "People often want close interactions and photos with wildlife, whether touching Hawaiian green sea turtles or approaching resting monk seals, without realizing the harm they can cause. Humans touching turtles can damage their protective shell surfaces and disturb the animals. Yet photo after photo continues to show tourists treating wild creatures like props.\n\n",  
         "When you visit Hawaiʻi or any destination, respect the environment, respect the wildlife, respect the locals and keep your hands to yourself."
@@ -220,9 +227,10 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
       [
         "1779, Jan 17: The Arrival of the 'Lono' Illusion.\n\n",
         
-        "The British ships Resolution and Discovery anchored in Kealakekua Bay to a breathtaking sight: an estimated 10,000 Hawaiian people lined the shores or paddled out in a massive fleet of over 1,000 canoes. This monumental welcome occurred during the height of the Makahiki festival, an annual season of peace and abundance dedicated to the god Lono.\n\n",
-        "Because Cook’s ships sailed clockwise around the island and bore tall masts with white sails, they perfectly mirrored the sacred banners of the deity. Believing Lono had physically returned, the Hawaiian people treated the visitors with extraordinary hospitality. High priests escorted Cook to the sacred Hikeau Heiau, while Chief Kalaniʻōpuʻu gifted him priceless royal feather cloaks. For nearly three weeks, the community generously fed and resupplied the entire British crew with massive stores of pigs, taro, and sweet potatoes—gifts the entitled Westerners took entirely for granted.\n\n",
+        "The British ships Resolution and Discovery anchored in Kealakekua Bay to a breathtaking sight: an estimated 10,000 Hawaiian people lined the shores or paddled out in a massive fleet of over 1,000 canoes. This monumental welcome occurred during the height of the Makahiki festival, an annual season of peace and abundance dedicated to the akua Lono.\n\n",
+        "Because Cook’s ships sailed clockwise around the island and bore tall masts with white sails, they perfectly mirrored the sacred banners of the deity. Believing Lono had physically returned, the Hawaiian people treated the visitors with extraordinary hospitality. High priests escorted Cook to the sacred Hikiau Heiau, while Chief Kalaniʻōpuʻu gifted him priceless royal feather cloaks. For nearly three weeks, the community generously fed and resupplied the entire British crew with massive stores of pigs, taro, and sweet potatoes—gifts the entitled Westerners took entirely for granted.\n\n",
         "Aligning perfectly with the Lono moon phase, this arrival took place during the nights most sacred to the god of fertility and peace. The spiritual alignment of the moon deeply amplified the priests' belief that a deity had stepped onto their shores, inspiring a level of Hawaiian generosity and cultural reverence that the British crew would later tragically exploit.\n\n",
+        "\n\n",
       ]  
     },
     29: { 
@@ -234,6 +242,7 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
         "To the Hawaiian people, who were busy reclaiming their normal lives and resetting their food supplies, this uninvited return was exhausting and thoughtless. Tensions quickly snapped. When Cook arrogantly marched armed marines into the village of Kaʻawaloa to kidnap the sacred aliʻi nui Kalaniʻōpuʻu over a stolen boat, the community rushed to protect their leader. Cook’s entitlement caught up with him, and he was killed in the chaotic skirmish on the shoreline.\n\n",
         "In the days that followed, Cook's bitter crew unleashed a vengeful, disproportionate assault, firing ship cannons into the coastal villages and burning homes near the sacred heiau. Out of respect for his status as a leader, Hawaiian priests granted Cook's body traditional royal funerary rites, preserving his bones for their mana. His remains were later returned to his crew and buried at sea. Though a submerged plaque at the bay marks the site of his death, he remains a symbol of Western intrusion rather than heroism.\n\n",
         "This clash unfolded during the dark, fading energy of the Mauli moon—a deeply spiritual time of transition and strict kapu. Cook’s aggressive, self-serving actions completely violated the sanctity of these nights, pushing the patience of the Hawaiian people past its absolute limit.",
+        "\n\n",
       ] 
     },
     30: { 
@@ -245,7 +254,7 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
         "Hawaiʻi shifted from a strict religious monarchy rooted in the kapu system to a constitutional monarchy heavily influenced by christianity, Western law, and governance. During this period, the Kingdom was ruled by 7 monarchs, adopted 5 constitutions, established a public school system to educate Hawaiians to engage within their rapidly changing world, and formed diplomatic ties with major global powers through more than 20 treaties and over 90 legations and consulates worldwide.\n\n",
         "The Kingdom faced immense pressures from foreign invasions and threats, catastrophic population loss from diseases introduced by Western visitors, rapid land privatization through the Great Māhele, and the growing influence of missionaries and their descendants, many of whom became plantation capitalists.\n\n",
         "Hawaiʻi largely succeeded by Western standards of nationhood and international law, yet the Overthrow of the Hawaiian Kingdom was ultimately carried out by capitalist interests backed by U.S. military support, which intimidated the Queen into a temporary surrender to avoid bloodshed. Queen Liliʻuokalani was expecting the U.S. government to eventually recognize the illegality of the action and restore her monarchy. It never did, ending the sovereignty of an internationally recognized nation.\n\n", 
-        "As of 2026, this happened just 133 years ago." 
+        "As of 2026, this happened just 133 years ago.", 
       ]
     }
 };
