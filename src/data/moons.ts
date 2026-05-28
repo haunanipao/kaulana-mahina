@@ -134,7 +134,23 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     },
     14: { 
       traditional: "Akua: Means 'god, spirit.' A sacred, well-rounded moon. The Kapu Hua is lifted on the morning. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
-      historicalContext: "1819 (May 8): Kamehameha I dies at Ahu'ena. Kapu is made 'Noa' for cathartic mourning, with the expectation that the new ali'i would restore order afterward." 
+      historicalContext: 
+      [
+        "1736 – 1819: The Legacy of Kamehameha I.\n\n",
+        "Born at Kapaʻakai, Kohala, in 1736, Kamehameha I (Paiʻea) rose within the traditional chiefly system during a period of immense upheaval following the 1779 arrival of Captain James Cook. The sudden appearance of foreign powers operating outside the kapu system forced Hawaiian aliʻi to recognize a rapidly changing world of international trade, warfare, and diplomacy that would permanently alter the future of the islands.\n\n",
+
+        "Driven by deep allegiance to Kūkāʻilimoku, the war deity entrusted to his care, Kamehameha spent 14 years engaged in military campaigns that ultimately unified the Hawaiian Islands in 1810 through warfare and diplomacy. While his contemporaries viewed him as an unstoppable strategic force, the prolonged conflict devastated agricultural systems across the islands, contributing to widespread famine and social disruption after unification was achieved.\n\n",
+
+        "Faced with a starving population, Kamehameha shifted the kingdom toward cultivation, stability, and diplomacy. At Kūāhewa above Kailua Bay, he worked alongside commoners planting kalo and ʻuala while promoting ecological practices designed to ensure long-term food security. At Kamakahonu, he transformed Ahuʻena Heiau from a war temple into a center of governance and learning dedicated to Lono, reflecting a broader transition from conquest toward peace and statecraft.\n\n",
+
+        "In preparing for the future of the kingdom, Kamehameha divided political and sacred authority between his son Liholiho and his nephew Kekuaokalani, mirroring older chiefly traditions. However, this fragile balance failed to account for the political strength of Kaʻahumanu, who assumed the role of Kuhina Nui following his death in on May 8, 1819, at 83. The succession tensions that followed accelerated the collapse of the centuries-old kapu system and transformed Hawaiian society forever.\n\n",
+
+      "References:\n",
+      "• Kamakau, S. M. (1961). 'Ruling Chiefs of Hawaii'. Kamehameha Schools Press, chapter 17.\n",
+      "• ʻIʻi, J. P. (1959). 'Fragments of Hawaiian History'. Bishop Museum Press. \n",
+      "• Images of Old Hawaiʻi. 'Kūāhewa'. https://imagesofoldhawaii.com/kuahewa/\n",
+    ]
+ 
     },
     15: { 
       traditional: "Hoku: Night of the Full moon. Complete illumination. And as the Full Moon is celebrated all over the world, this is a high point of social and spiritual energy.", 
