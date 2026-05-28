@@ -143,7 +143,7 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
 
         "Faced with a starving population, Kamehameha shifted the kingdom toward cultivation, stability, and diplomacy. At Kūāhewa above Kailua Bay, he worked alongside the makaʻāinana planting kalo and ʻuala while promoting ecological practices designed to ensure long-term food security. At Kamakahonu bay in Kona, he transformed Ahuʻena Heiau from a war temple into a center of governance and learning dedicated to Lono, reflecting a broader transition from conquest toward peace and statecraft.\n\n",
 
-        "In preparing for the future of the kingdom, Kamehameha divided political and sacred authority between his son Liholiho and his nephew Kekuaokalani, mirroring older chiefly traditions. However, this fragile balance failed to account for the political strength of Kaʻahumanu, who assumed the role of Kuhina Nui following his death in 1819, at 83. The succession tensions that followed accelerated the collapse of the centuries-old kapu system and transformed Hawaiian society forever.\n\n",
+        "In preparing for the future of the kingdom, Kamehameha divided political and sacred authority between his son Liholiho and his nephew Kekuaokalani, mirroring older chiefly traditions. However, this fragile balance failed to account for the political strength of Kaʻahumanu, who assumed the role of Kuhina Nui following his death in 1819, at 83. The tensions that followed accelerated the collapse of the centuries-old kapu system and transformed Hawaiian society forever.\n\n",
 
       "References:\n",
       "• Kamakau, S. M. (1961). 'Ruling Chiefs of Hawaii'. Kamehameha Schools Press, chapter 17 XVII.\n",
