@@ -1,8 +1,8 @@
 // MoonLei.tsx - Just a lei of moons around the neck of Hina, the Moon goddess. 
 // This is where the magic happens - the circular layout of 30 moon phases, the click interactions, the hover tooltips. 
 // It's a bit of trigonometry to place each moon along a responsive radius.
-import React, { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import React, { useState, useMemo, useRef } from "react";
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "motion/react";
 import { MOON_DATA } from "../data/moons";
 
 interface MoonLeiProps {
@@ -12,8 +12,145 @@ interface MoonLeiProps {
   radius: number;
 }
 
+// Proximity Component to isolate the math for each moon
+const ProximityMoon = ({ 
+  moon, 
+  mouseX, 
+  mouseY, 
+  isActive, 
+  isSouthernHemisphere, 
+  onMoonClick, 
+  moonImgSize,
+  slotSize
+}: any) => {
+  const [isHovered, setIsHovered] = useState(false);
+  
+  // Calculate distance from this specific moon to the mouse
+  const distance = useTransform([mouseX, mouseY], ([x, y]: any) => {
+    const dx = x - moon.x;
+    const dy = y - moon.y;
+    return Math.sqrt(dx * dx + dy * dy);
+  });
+
+  // Map distance to scale and other properties
+  // When distance is 0, scale is 1.4. When distance is 150px, scale is 1.
+  const proximityScale = useTransform(distance, [0, 150], [1.4, 1], { clamp: true });
+  const proximityBrightness = useTransform(distance, [0, 150], [1.3, 0.7], { clamp: true });
+  const proximityGlow = useTransform(distance, [0, 150], [1, 0], { clamp: true });
+
+  // Use springs for that "liquid" feel
+  const springConfig = { damping: 25, stiffness: 200 };
+  const scale = useSpring(proximityScale, springConfig);
+  const brightness = useSpring(proximityBrightness, springConfig);
+  const glowOpacity = useSpring(proximityGlow, springConfig);
+
+  const tooltipInward = moon.y > 0;
+
+  return (
+    <motion.div
+      className="absolute origin-center flex items-center justify-center pointer-events-auto"
+      style={{
+        left: `calc(50% + ${moon.x}px)`,
+        top: `calc(50% + ${moon.y}px)`,
+        width: `${slotSize}px`,
+        height: `${slotSize}px`,
+        x: "-50%",
+        y: "-50%",
+        zIndex: isHovered ? 100 : isActive ? 50 : 10,
+        scale: isActive ? 1.25 : scale,
+      }}
+    >
+      {/* ACTIVE GLOW */}
+      {isActive && (
+        <motion.div
+          animate={{ 
+            opacity: [0.2, 0.5, 0.2], 
+            scale: [1, 1.2, 1] 
+          }}
+          transition={{ 
+            duration: 4, 
+            repeat: Infinity, 
+            ease: "easeInOut" 
+          }}
+          className="absolute inset-0 rounded-full bg-[var(--color-accent-soft)] blur-2xl mix-blend-screen"
+        />
+      )}
+
+      {/* PROXIMITY GLOW (Dynamic) */}
+      {!isActive && (
+        <motion.div
+          style={{ opacity: glowOpacity }}
+          className="absolute inset-0 rounded-full bg-[var(--color-accent-soft)]/20 blur-xl mix-blend-screen"
+        />
+      )}
+
+      <button
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onClick={() => onMoonClick(moon.id)}
+        className={`relative flex items-center justify-center rounded-full group focus:outline-none transition-all duration-500 ease-in-out
+          ${isActive 
+            ? "shadow-orb" 
+            : `grayscale-[40%] hover:grayscale-0 ${isHovered ? "shadow-orb-hover" : ""}`
+          }`}
+      >
+        {isActive && (
+          <div className="absolute inset-[-5px] rounded-full border-2 border-[var(--color-accent-soft)]/30 mix-blend-plus-lighter" />
+        )}
+
+        <motion.img
+          src={moon.image}
+          alt=""
+          style={{ 
+            filter: isActive ? "brightness(1.25)" : `brightness(${brightness.get()})`,
+            WebkitFilter: isActive ? "brightness(1.25)" : `brightness(${brightness.get()})`
+          }}
+          className={`${moonImgSize} relative z-10 rounded-full object-cover
+            ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}
+            ${isActive ? "" : "opacity-60 hover:opacity-100"}`}
+        />
+
+        <AnimatePresence>
+          {isHovered && !isActive && (
+            <motion.div
+              initial={{ opacity: 0, y: tooltipInward ? -5 : 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              style={{ zIndex: 110 }}
+              className={`absolute whitespace-nowrap px-3 py-1 text-[10px] md:text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-accent-soft)] bg-[#0a0514] border border-[var(--color-accent-soft)]/40 shadow-2xl rounded-sm pointer-events-none
+                ${tooltipInward ? "-top-12" : "-bottom-12"}
+              `}
+            >
+              {moon.id}. {moon.name}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </button>
+    </motion.div>
+  );
+};
+
 export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radius }: MoonLeiProps) => {
-  const [hoveredMoonId, setHoveredMoonId] = useState<number | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  // Design Engineering: Proximity Values
+  const mouseX = useMotionValue(9999);
+  const mouseY = useMotionValue(9999);
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    mouseX.set(e.clientX - centerX);
+    mouseY.set(e.clientY - centerY);
+  };
+
+  const handleMouseLeave = () => {
+    // Move mouse far away to reset scales
+    mouseX.set(9999);
+    mouseY.set(9999);
+  };
 
   const isSmallScale = radius < 200;
   const slotSize = isSmallScale ? 50 : 70;
@@ -30,8 +167,12 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
   }, [radius]);
 
   return (
-    <div className="absolute inset-0 mt-5 pointer-events-none">
-      
+    <div 
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="absolute inset-0 mt-5 pointer-events-auto"
+    >
       <AnimatePresence mode="wait">
         <motion.div
           key={isSouthernHemisphere ? "south" : "north"}
@@ -41,82 +182,19 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
           transition={{ duration: 0.5 }}
           className="absolute inset-0 pointer-events-none"
         >
-          {moonsWithPositions.map((moon) => {
-            const isActive = moon.id === activeMoonId;
-            const isHovered = moon.id === hoveredMoonId;
-            const tooltipInward = moon.y > 0;
-
-            return (
-              <div
-                key={moon.id}
-                className="absolute origin-center flex items-center justify-center pointer-events-auto"
-                style={{
-                  left: `calc(50% + ${moon.x}px)`,
-                  top: `calc(50% + ${moon.y}px)`,
-                  width: `${slotSize}px`,
-                  height: `${slotSize}px`,
-                  transform: "translate(-50%, -50%)",
-                  zIndex: isHovered ? 100 : isActive ? 50 : 10,
-                }}
-              >
-               
-                {isActive && (
-                  <motion.div
-                    animate={{ 
-                      opacity: [0.2, 0.5, 0.2], 
-                      scale: [1, 1.2, 1] 
-                    }}
-                    transition={{ 
-                      duration: 4, 
-                      repeat: Infinity, 
-                      ease: "easeInOut" 
-                    }}
-                    className="absolute inset-0 rounded-full bg-[var(--color-accent-soft)] blur-2xl mix-blend-screen"
-                  />
-                )}
-
-                <button
-                  onMouseEnter={() => setHoveredMoonId(moon.id)}
-                  onMouseLeave={() => setHoveredMoonId(null)}
-                  onClick={() => onMoonClick(moon.id)}
-                  className={`relative flex items-center justify-center rounded-full group focus:outline-none transition-all duration-500 ease-in-out
-                    ${isActive 
-                      ? "scale-110 md:scale-125 shadow-orb" 
-                      : `opacity-30 grayscale-[40%] hover:grayscale-0 hover:opacity-100 ${isHovered ? "scale-110 shadow-orb-hover" : ""}`
-                    }`}
-                >
-                  {isActive && (
-                    <div className="absolute inset-[-5px] rounded-full border-2 border-[var(--color-accent-soft)]/30 mix-blend-plus-lighter" />
-                  )}
-
-                  <img
-                    src={moon.image}
-                    alt=""
-                    className={`${moonImgSize} relative z-10 rounded-full object-cover
-                      ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}
-                      ${isActive ? "brightness-125" : "brightness-75 hover:brightness-100"}`}
-                  />
-
-                  {/* Tooltips - Only use AnimatePresence for the text labels */}
-                  <AnimatePresence>
-                    {isHovered && !isActive && (
-                      <motion.div
-                        initial={{ opacity: 0, y: tooltipInward ? -5 : 5 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0 }}
-                        style={{ zIndex: 110 }}
-                        className={`absolute whitespace-nowrap px-3 py-1 text-[10px] md:text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-accent-soft)] bg-[#0a0514] border border-[var(--color-accent-soft)]/40 shadow-2xl rounded-sm pointer-events-none
-                          ${tooltipInward ? "-top-12" : "-bottom-12"}
-                        `}
-                      >
-                        {moon.id}. {moon.name}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </button>
-              </div>
-            );
-          })}
+          {moonsWithPositions.map((moon) => (
+            <ProximityMoon
+              key={moon.id}
+              moon={moon}
+              mouseX={mouseX}
+              mouseY={mouseY}
+              isActive={moon.id === activeMoonId}
+              isSouthernHemisphere={isSouthernHemisphere}
+              onMoonClick={onMoonClick}
+              moonImgSize={moonImgSize}
+              slotSize={slotSize}
+            />
+          ))}
         </motion.div>
       </AnimatePresence>
     </div>
