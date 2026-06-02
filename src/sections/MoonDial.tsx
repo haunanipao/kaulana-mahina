@@ -75,6 +75,8 @@ export const MoonDial = () => {
           activeMoon={activeMoon}
           isSouthernHemisphere={isSouthernHemisphere}
           location={location}
+          moonriseTime={moonriseTime}
+          moonsetTime={moonsetTime}
         />
         {/* BACKGROUND GLOW */}
         <div className="absolute inset-[-50%] z-0 rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none" />

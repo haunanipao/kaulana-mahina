@@ -24,6 +24,9 @@ export const hawaiianDictionary: Record<string, string> = {
   "alaloa": "Highway, main road, belt road around an island; long path.",
   "hula": "A Hawaiian dance form accompanied by chant or song; to dance hula.",
   "hawaiʻi": "The largest of the Hawaiian Islands; also used to refer to the entire archipelago.",
+  "hoʻonui": "To grow, increase, swell, wax (as the moon).",
+  "poepoe": "Round, full (as the moon).",
+  "hoʻēmi": "To decrease, diminish, wane (as the moon).",
 };
 
 export const DICTIONARY_SOURCE = "wehe.hilo.hawaii.edu";

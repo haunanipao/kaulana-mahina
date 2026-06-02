@@ -50,13 +50,18 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
       ]
     },
      4: { traditional: "Kū Lua: The Kapu Kū is lifted in the morning. (David Malo, Hawaiian Antiquities, 1951, page 32) ", historicalContext: [
+       "1819, Nov 6: The Deliberate Breaking of ʻAi Kapu.\n\n",
         "TBD \n\n",
         "\n\n",
       ] 
     },
     5: { traditional: "Kū Kolu: First night of the rising moon (at sunset).", historicalContext: [
-        "TBD \n\n",
-        "\n\n",
+        "Months after Kamehameha's death, the temporary mourning period had ended, and the kingdom was forced back into strict Kapu protocols. Kaʻahumanu, having solidified her allies—including the sacred Queen Mother Keōpūolani and High Priest Hewahewa—chose this moment to strike permanently. Because the Kapu had been reinstated, breaking it now was a deliberate, revolutionary act to dismantle the state's religion. \n\n",
+        "At a grand feast in Kailua-Kona, Liholiho executed the plan by openly sitting at the women's table and consuming forbidden foods. On November 6, 1819, official royal orders reached Honolulu decreeing that 'Ai Noa (free eating) was now the permanent social law of the land. Under the sharp, clearing energy of the Lāʻau moon, orders were given to systematically chop down the heiau (temples) and burn the state idols, permanently shattering the ancient code. \n\n",
+        "References:\n",
+      "• Marín, F. de P. (1973). 'Don Francisco de Paula Marín: A Biography' by Ross H. Gast & Agnes C. Conrad. Hawaiian Historical Society. (Primary diary entry recording Nov 6 as the date royal orders arrived in Honolulu to break the eating taboos).\n",
+      "• Kuykendall, R. S. (1938). 'The Hawaiian Kingdom, Vol. 1: 1778-1854'. University of Hawaiʻi Press. (Analysis of the political collaboration between Kaʻahumanu, Keōpūolani, and Hewahewa). \n",
+      
       ] 
     },
     6: { 
@@ -136,7 +141,7 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
       traditional: "Akua: Means 'god, spirit.' A sacred, well-rounded moon. The Kapu Hua is lifted on the morning. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
       historicalContext: 
       [
-        "1736 – 1819: The Legacy of Kamehameha I.\n\n",
+        "1736 – 1819: Kamehameha the GOAT \n\n",
         "Born at Kapaʻakai, Kohala, in 1736, Kamehameha I (Paiʻea) rose within the traditional chiefly system during a period of immense upheaval following the 1779 arrival of Captain James Cook. The sudden appearance of foreign powers operating outside the kapu system forced Hawaiian aliʻi to recognize a rapidly changing world of international trade, warfare, and diplomacy that would permanently alter the future of the islands.\n\n",
 
         "Driven by deep allegiance to Kūkāʻilimoku, the war deity entrusted to his care, Kamehameha spent 14 years engaged in military campaigns that ultimately unified the Hawaiian Islands on 16, April 1810 with the inclusion of Kaua'i through diplomacy. The prolonged conflict devastated agricultural systems across the islands, contributing to widespread famine and social disruption after unification was achieved.\n\n",
