@@ -34,8 +34,22 @@ export const MoonHeart = ({
   const displayRise = formatTime(moonriseTime);
   const displaySet = formatTime(moonsetTime);
 
-  // Split anahulu to handle potential highlight (e.g., "Hoʻonui/Growing")
-  const anahuluTerm = activeMoon.anahulu.split('/')[0].toLowerCase();
+  // Consolidated content for the popover
+  const consolidatedDescription = (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between border-b border-white/10 pb-2">
+        <p className="font-body font-bold text-xl text-[var(--color-accent-soft)] uppercase tracking-widest">
+          {activeMoon.name}
+        </p>
+      </div>
+      <p className="text-[var(--color-accent-soft)] font-bold uppercase tracking-[0.2em] text-xs">
+        {activeMoon.anahulu}
+      </p>
+      <p className="font-body font-light text-base leading-relaxed text-white/90">
+        {activeMoon.traditional}
+      </p>
+    </div>
+  );
 
   return (
     <div className="absolute z-5 flex flex-col items-center justify-center text-center w-[250px] h-[250px] sm:w-[350px] sm:h-[350px] md:w-[450px] md:h-[450px] p-10 rounded-full border border-white/10 bg-black/30 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
@@ -48,28 +62,34 @@ export const MoonHeart = ({
           transition={{ duration: 0.3, ease: "easeOut" }}
           className="flex flex-col items-center pointer-events-auto"
         >
-          <img
-            src={activeMoon.image}
-            alt={activeMoon.name}
-            className={`w-25 h-25 sm:w-40 sm:h-40 md:w-60 md:h-60 object-cover 
-              ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`} 
-          />
-          
-          <div className="flex flex-col mt-5 gap-1 md:gap-2">
-            <span className="text-[var(--color-accent-soft)] text-[10px] sm:text-xs md:text-sm font-body font-bold uppercase tracking-[0.4em]">
-              Moon {activeMoon.id} of 30 <br /> 
-              <HawaiianTerm term={anahuluTerm}>{activeMoon.anahulu}</HawaiianTerm>
-            </span>
-            <h2 className="text-xl sm:text-3xl md:text-5xl font-body font-bold text-white tracking-tight">
-              <HawaiianTerm 
-                term={activeMoon.name.toLowerCase()} 
-                definition={activeMoon.traditional}
-                source="David Malo, Hawaiian Antiquities"
-              >
-                {activeMoon.name}
-              </HawaiianTerm>
-            </h2>
+          {/* CONSOLIDATED INTERACTIVE AREA */}
+          <HawaiianTerm 
+            term={activeMoon.name}
+            definition={consolidatedDescription as any}
+            source="David Malo, Hawaiian Antiquities"
+            showHighlight={false}
+          >
+            <div className="flex flex-col items-center cursor-pointer group">
+              <img
+                src={activeMoon.image}
+                alt={activeMoon.name}
+                className={`w-25 h-25 sm:w-40 sm:h-40 md:w-60 md:h-60 object-cover transition-transform duration-300 group-hover:scale-105
+                  ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`} 
+              />
+              
+              <div className="flex flex-col mt-5 gap-1 md:gap-2">
+                <span className="text-[var(--color-accent-soft)] text-[10px] sm:text-xs md:text-sm font-body font-bold uppercase tracking-[0.4em]">
+                  Moon {activeMoon.id} of 30 <br /> 
+                  {activeMoon.anahulu}
+                </span>
+                <h2 className="text-xl sm:text-3xl md:text-5xl font-body font-bold text-white tracking-tight group-hover:text-[var(--color-accent-soft)] transition-colors">
+                  {activeMoon.name}
+                </h2>
+              </div>
+            </div>
+          </HawaiianTerm>
             
+          <div className="flex flex-col items-center">
             {location && (
               <div className="mt-1 text-[9px] md:text-[11px] uppercase tracking-[0.4em] text-white/60 font-body font-bold">
                {location.city}{location.country ? `, ${location.country}` : ""}
@@ -77,45 +97,51 @@ export const MoonHeart = ({
             )}
 
             {/* CELESTIAL TIMING MINI-BLOCK */}
-            <div className="mt-4 flex items-center justify-center gap-6 border-t border-white/10 pt-4">
-              <div className="flex items-center gap-2">
-                <div 
-                  className="w-4 h-4 md:w-5 md:h-5 bg-[var(--color-accent-soft)]/60"
-                  style={{ 
-                    maskImage: `url(${MoonRiseIcon})`,
-                    WebkitMaskImage: `url(${MoonRiseIcon})`,
-                    maskRepeat: 'no-repeat',
-                    WebkitMaskRepeat: 'no-repeat',
-                    maskPosition: 'center',
-                    WebkitMaskPosition: 'center',
-                    maskSize: 'contain',
-                    WebkitMaskSize: 'contain',
-                  }}
-                />
-                <span className="text-xs md:text-sm text-white font-light tabular-nums">
+            <div className="mt-6 flex items-center justify-center gap-8 border-t border-white/10 pt-6">
+              <div className="flex flex-col items-center gap-1">
+                <div className="flex items-center gap-2">
+                  <div 
+                    className="w-5 h-5 md:w-6 md:h-6 bg-[var(--color-accent-soft)]/80"
+                    style={{ 
+                      maskImage: `url(${MoonRiseIcon})`,
+                      WebkitMaskImage: `url(${MoonRiseIcon})`,
+                      maskRepeat: 'no-repeat',
+                      WebkitMaskRepeat: 'no-repeat',
+                      maskPosition: 'center',
+                      WebkitMaskPosition: 'center',
+                      maskSize: 'contain',
+                      WebkitMaskSize: 'contain',
+                    }}
+                  />
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-bold">Rise</span>
+                </div>
+                <span className="text-xl sm:text-2xl md:text-3xl text-white font-light tabular-nums">
                   {displayRise}
                 </span>
               </div>
               
-              <div className="w-px h-3 bg-white/20" />
+              <div className="w-px h-10 bg-white/10" />
 
-              <div className="flex items-center gap-2">
-                <span className="text-xs md:text-sm text-white font-light tabular-nums">
+              <div className="flex flex-col items-center gap-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-bold">Set</span>
+                  <div 
+                    className="w-5 h-5 md:w-6 md:h-6 bg-[var(--color-accent-soft)]/80"
+                    style={{ 
+                      maskImage: `url(${MoonSetIcon})`,
+                      WebkitMaskImage: `url(${MoonSetIcon})`,
+                      maskRepeat: 'no-repeat',
+                      WebkitMaskRepeat: 'no-repeat',
+                      maskPosition: 'center',
+                      WebkitMaskPosition: 'center',
+                      maskSize: 'contain',
+                      WebkitMaskSize: 'contain',
+                    }}
+                  />
+                </div>
+                <span className="text-xl sm:text-2xl md:text-3xl text-white font-light tabular-nums">
                   {displaySet}
                 </span>
-                <div 
-                  className="w-4 h-4 md:w-5 md:h-5 bg-[var(--color-accent-soft)]/60"
-                  style={{ 
-                    maskImage: `url(${MoonSetIcon})`,
-                    WebkitMaskImage: `url(${MoonSetIcon})`,
-                    maskRepeat: 'no-repeat',
-                    WebkitMaskRepeat: 'no-repeat',
-                    maskPosition: 'center',
-                    WebkitMaskPosition: 'center',
-                    maskSize: 'contain',
-                    WebkitMaskSize: 'contain',
-                  }}
-                />
               </div>
             </div>
           </div>

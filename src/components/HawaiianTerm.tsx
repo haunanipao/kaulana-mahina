@@ -11,13 +11,15 @@ interface HawaiianTermProps {
   children: React.ReactNode;
   definition?: string;
   source?: string;
+  showHighlight?: boolean;
 }
 
 export const HawaiianTerm = ({ 
   term, 
   children,
   definition: customDefinition,
-  source: customSource
+  source: customSource,
+  showHighlight = true
 }: HawaiianTermProps) => {
   const lookupKey = (term || (typeof children === "string" ? children : "")).toLowerCase();
   const definition = customDefinition || hawaiianDictionary[lookupKey];
@@ -32,7 +34,7 @@ export const HawaiianTerm = ({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <span className="hawaiian-highlight cursor-help underline decoration-dotted decoration-white/20 underline-offset-4 hover:decoration-white/50 transition-colors">
+        <span className={showHighlight ? "hawaiian-highlight cursor-help underline decoration-dotted decoration-white/20 underline-offset-4 hover:decoration-white/50 transition-colors" : "cursor-pointer"}>
           {children}
         </span>
       </PopoverTrigger>
