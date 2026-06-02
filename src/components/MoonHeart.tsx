@@ -34,19 +34,20 @@ export const MoonHeart = ({
   const displayRise = formatTime(moonriseTime);
   const displaySet = formatTime(moonsetTime);
 
+  // Strip redundant moon name from the start of the description
+  const cleanTraditional = activeMoon.traditional
+    .replace(new RegExp(`^${activeMoon.name}[:\\s]*(means\\s+)?`, 'i'), (match) => {
+      return match.toLowerCase().includes('means') ? 'Means ' : '';
+    });
+
   // Consolidated content for the popover
   const consolidatedDescription = (
     <div className="space-y-3">
-      <div className="flex items-center justify-between border-b border-white/10 pb-2">
-        <p className="font-body font-bold text-xl text-[var(--color-accent-soft)] uppercase tracking-widest">
-          {activeMoon.name}
-        </p>
-      </div>
       <p className="text-[var(--color-accent-soft)] font-bold uppercase tracking-[0.2em] text-xs">
-        {activeMoon.anahulu}
+        Anahulu: {activeMoon.anahulu}
       </p>
       <p className="font-body font-light text-base leading-relaxed text-white/90">
-        {activeMoon.traditional}
+        {cleanTraditional}
       </p>
     </div>
   );
