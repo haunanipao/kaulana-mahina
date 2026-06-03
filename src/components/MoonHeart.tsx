@@ -91,58 +91,60 @@ export const MoonHeart = ({
           </HawaiianTerm>
             
           <div className="flex flex-col items-center">
-            {location && (
-              <div className="mt-1 text-[9px] md:text-[11px] uppercase tracking-[0.4em] text-white/60 font-body font-bold">
-               {location.city}{location.country ? `, ${location.country}` : ""}
-              </div>
-            )}
-
             {/* CELESTIAL TIMING MINI-BLOCK */}
-            <div className="mt-6 flex items-center justify-center gap-8 border-t border-white/10 pt-6">
-              <div className="flex flex-col items-center gap-1">
-                <div className="flex items-center gap-2">
-                  <div 
-                    className="w-5 h-5 md:w-6 md:h-6 bg-[var(--color-accent-soft)]/80"
-                    style={{ 
-                      maskImage: `url(${MoonRiseIcon})`,
-                      WebkitMaskImage: `url(${MoonRiseIcon})`,
-                      maskRepeat: 'no-repeat',
-                      WebkitMaskRepeat: 'no-repeat',
-                      maskPosition: 'center',
-                      WebkitMaskPosition: 'center',
-                      maskSize: 'contain',
-                      WebkitMaskSize: 'contain',
-                    }}
-                  />
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-bold">Rise</span>
+            <div className="mt-6 flex flex-col items-center border-t border-white/10 pt-4 gap-4">
+              {location && (
+                <div className="text-[9px] md:text-[11px] uppercase tracking-[0.4em] text-white/60 font-body font-bold">
+                 {location.city}{location.country ? `, ${location.country}` : ""}
                 </div>
-                <span className="text-xl sm:text-2xl md:text-3xl text-white font-light tabular-nums">
-                  {displayRise}
-                </span>
-              </div>
-              
-              <div className="w-px h-10 bg-white/10" />
+              )}
 
-              <div className="flex flex-col items-center gap-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-bold">Set</span>
-                  <div 
-                    className="w-5 h-5 md:w-6 md:h-6 bg-[var(--color-accent-soft)]/80"
-                    style={{ 
-                      maskImage: `url(${MoonSetIcon})`,
-                      WebkitMaskImage: `url(${MoonSetIcon})`,
-                      maskRepeat: 'no-repeat',
-                      WebkitMaskRepeat: 'no-repeat',
-                      maskPosition: 'center',
-                      WebkitMaskPosition: 'center',
-                      maskSize: 'contain',
-                      WebkitMaskSize: 'contain',
-                    }}
-                  />
+              <div className="flex items-center justify-center gap-8">
+                <div className="flex flex-col items-center gap-1">
+                  <div className="flex items-center gap-2">
+                    <div 
+                      className="w-5 h-5 md:w-6 md:h-6 bg-[var(--color-accent-soft)]/80"
+                      style={{ 
+                        maskImage: `url(${MoonRiseIcon})`,
+                        WebkitMaskImage: `url(${MoonRiseIcon})`,
+                        maskRepeat: 'no-repeat',
+                        WebkitMaskRepeat: 'no-repeat',
+                        maskPosition: 'center',
+                        WebkitMaskPosition: 'center',
+                        maskSize: 'contain',
+                        WebkitMaskSize: 'contain',
+                      }}
+                    />
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-bold">Rise</span>
+                  </div>
+                  <span className="text-xl sm:text-2xl md:text-3xl text-white font-light tabular-nums">
+                    {displayRise}
+                  </span>
                 </div>
-                <span className="text-xl sm:text-2xl md:text-3xl text-white font-light tabular-nums">
-                  {displaySet}
-                </span>
+                
+                <div className="w-px h-10 bg-white/10" />
+
+                <div className="flex flex-col items-center gap-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-bold">Set</span>
+                    <div 
+                      className="w-5 h-5 md:w-6 md:h-6 bg-[var(--color-accent-soft)]/80"
+                      style={{ 
+                        maskImage: `url(${MoonSetIcon})`,
+                        WebkitMaskImage: `url(${MoonSetIcon})`,
+                        maskRepeat: 'no-repeat',
+                        WebkitMaskRepeat: 'no-repeat',
+                        maskPosition: 'center',
+                        WebkitMaskPosition: 'center',
+                        maskSize: 'contain',
+                        WebkitMaskSize: 'contain',
+                      }}
+                    />
+                  </div>
+                  <span className="text-xl sm:text-2xl md:text-3xl text-white font-light tabular-nums">
+                    {displaySet}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
