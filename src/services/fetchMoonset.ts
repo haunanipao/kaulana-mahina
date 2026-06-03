@@ -14,9 +14,10 @@ export interface LunarLocationData {
   } | null;
 }
 
-export const fetchMoonData = async (): Promise<LunarLocationData> => {
+export const fetchMoonData = async (date?: Date): Promise<LunarLocationData> => {
   const apiKey = import.meta.env.VITE_IPGEOLOCATION_API_KEY;
-  const CACHE_KEY = 'lunar_location_cache';
+  const dateStr = date ? date.toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
+  const CACHE_KEY = `lunar_data_${dateStr}`;
   const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours
 
   // 1. Check Cache First
@@ -28,22 +29,18 @@ export const fetchMoonData = async (): Promise<LunarLocationData> => {
       const hasValidLocation = data && data.location && data.location.city && data.location.city !== "undefined";
       
       if (isFresh && hasValidLocation) {
-        console.log("Using cached lunar location data:", data.location.city);
+        console.log("Using cached lunar data for:", dateStr, data.location.city);
         return data;
       }
-      
-      // If we have a cache but it's invalid/undefined, we'll fall through to fetch fresh data
-      console.log("Cache invalid or incomplete, fetching fresh data...");
     }
   } catch (e) {
     console.warn("Cache read failed:", e);
   }
 
   try {
-    // Calling without lat/long defaults to the user's IP location
-    const response = await fetch(
-      `https://api.ipgeolocation.io/astronomy?apiKey=${apiKey}`
-    );
+    // Calling with date parameter
+    const url = `https://api.ipgeolocation.io/astronomy?apiKey=${apiKey}&date=${dateStr}`;
+    const response = await fetch(url);
     const data = await response.json();
 
     const result: LunarLocationData = {
@@ -58,7 +55,7 @@ export const fetchMoonData = async (): Promise<LunarLocationData> => {
       } : null
     };
 
-    console.log("New lunar data fetched for:", result.location?.city);
+    console.log("New lunar data fetched for:", dateStr, result.location?.city);
 
     // 2. Save to Cache
     localStorage.setItem(CACHE_KEY, JSON.stringify({

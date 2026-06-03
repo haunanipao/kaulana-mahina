@@ -28,3 +28,22 @@ export const calculateLunarIndex = (date: Date): number => {
   // Guard against the 0.999... edge case
   return dayNum > 30 ? 30 : dayNum;
 };
+
+/**
+ * Finds the nearest date that corresponds to a target lunar index
+ * relative to a given starting date.
+ */
+export const getNearestDateForIndex = (targetIndex: number, relativeDate: Date): Date => {
+  const currentIndex = calculateLunarIndex(relativeDate);
+  let diff = targetIndex - currentIndex;
+  
+  // The Hawaiian calendar has 30 nights.
+  // We want to find the closest occurrence of the targetIndex.
+  // If diff is 28, it's closer to go back 2 days (-2) than forward 28.
+  if (diff > 15) diff -= 30;
+  if (diff < -15) diff += 30;
+  
+  const newDate = new Date(relativeDate);
+  newDate.setDate(newDate.getDate() + diff);
+  return newDate;
+};

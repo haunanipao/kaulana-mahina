@@ -4,44 +4,33 @@ import { useState, useEffect } from 'react';
 import { fetchMoonData, LunarLocationData } from '../services/fetchMoonset';
 import { calculateLunarIndex } from '../utils/lunarMath';
 
-export const useLunarEngine = () => {
+export const useLunarEngine = (selectedDate: Date = new Date()) => {
   const [index, setIndex] = useState<number | null>(null);
   const [lunarData, setLunarData] = useState<LunarLocationData | null>(null);
 
+  // Fetch data when date changes
   useEffect(() => {
-    const initEngine = async () => {
-      const data = await fetchMoonData();
+    const loadData = async () => {
+      const data = await fetchMoonData(selectedDate);
       setLunarData(data);
-
-      const realNow = new Date();
-      // We create a "Lunar Clock" that is exactly 24 hours behind if it's before 6am
-      let effectiveDate = new Date(realNow.getTime());
-
-      if (realNow.getHours() < 6) {
-        effectiveDate.setDate(realNow.getDate() - 1);
-        console.log("Midnight Shield Active: Using yesterday's date:", effectiveDate.toDateString());
-      }
-
-      // We pass the EFFECTIVE date (April 19) to the math
-      const newIndex = calculateLunarIndex(effectiveDate, data.moonset);
-      setIndex(newIndex);
     };
+    loadData();
+  }, [selectedDate.toDateString()]);
 
-    initEngine();
-
-    const timer = setInterval(() => {
-      const realNow = new Date();
-      let effectiveDate = new Date(realNow.getTime());
-
-      if (realNow.getHours() < 6) {
-        effectiveDate.setDate(realNow.getDate() - 1);
-      }
-      
-      setIndex(calculateLunarIndex(effectiveDate, lunarData?.moonset || null));
-    }, 60000);
-
-    return () => clearInterval(timer);
-  }, [lunarData?.moonset]);
+  // Update index based on selectedDate and moonset
+  useEffect(() => {
+    setIndex(calculateLunarIndex(selectedDate));
+    
+    // Only set up a timer if we are looking at "Today"
+    const isToday = selectedDate.toDateString() === new Date().toDateString();
+    
+    if (isToday) {
+      const timer = setInterval(() => {
+        setIndex(calculateLunarIndex(new Date()));
+      }, 60000);
+      return () => clearInterval(timer);
+    }
+  }, [selectedDate.toDateString(), lunarData?.moonset]);
 
   return { 
     index, 
