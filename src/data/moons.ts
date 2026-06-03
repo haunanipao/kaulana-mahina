@@ -23,13 +23,13 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
 
   const moonInfo = {
     1: { 
-      traditional: "Hilo means twisted thread of light. First night of every month. First night of The Kapu Kū. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
+      traditional: "Hilo means twisted thread of light. First night of every month. First night of The Kapu Kū.", 
       historicalContext: "1768, Mar 17: Kaʻahumanu was born at Pu‘u Kauiki, Hāna, Mau'i — the birth of a woman who would marry Kamehameha I, assume power as Regent after his death, and, alongside his son Liholiho, encourage the breaking of the ʻAi Noa in November 1819, thereby initiating the end of the kapu system in Hawaiian society.", 
       link: "https://kaulana-mahina.vercel.app",
       linkText: "View live",
     },
     2: { 
-      traditional: "Ho‘aka means a bright arch. A day of prayer. Second night of The Kapu Kū. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
+      traditional: "Ho‘aka means a bright arch. A day of prayer. Second night of The Kapu Kū.", 
       historicalContext:  
       [
         "1976, May 8: Guided by the Stars - Hōkūleʻa.\n\n", 
@@ -39,7 +39,7 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
       ]
     },
     3: { 
-      traditional: "Kū Kahi: Day for punishing wrongdoers. First day the moon rises while the sun is ascending. Third night of The Kapu Kū. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
+      traditional: "Kū Kahi: Day for punishing wrongdoers. First day the moon rises while the sun is ascending. Third night of The Kapu Kū.", 
       historicalContext: 
       [ 
         "1819, Dec 20: The Battle of Kuamoʻo\n\n",
@@ -49,7 +49,7 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
         "#MālamaKōAloha", 
       ]
     },
-     4: { traditional: "Kū Lua: The Kapu Kū is lifted in the morning. (David Malo, Hawaiian Antiquities, 1951, page 32) ", historicalContext: [
+     4: { traditional: "Kū Lua: The Kapu Kū is lifted in the morning.", historicalContext: [
        "1819, Nov 6: The Deliberate Breaking of ʻAi Kapu.\n\n",
         "TBD \n\n",
         "\n\n",
@@ -124,21 +124,21 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     },
 
     12: { 
-      traditional: "Mōhala: Means 'unfolded, developed, shining forth.' People went to heiau for prayer. First night of The Kapu Hua. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
+      traditional: "Mōhala: Means 'unfolded, developed, shining forth.' People went to heiau for prayer. First night of The Kapu Hua.", 
       historicalContext: [
         "TBD \n\n",
         "\n\n",
       ] 
     },
     13: { 
-      traditional: "Hua: Means 'fruit' or 'egg.' Day of prayer. Second night of The Kapu Hua. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
+      traditional: "Hua: Means 'fruit' or 'egg.' Day of prayer. Second night of The Kapu Hua.", 
      historicalContext: [
         "TBD \n\n",
         "\n\n",
       ] 
     },
     14: { 
-      traditional: "Akua: Means 'god, spirit.' A sacred, well-rounded moon. The Kapu Hua is lifted on the morning. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
+      traditional: "Akua: Means 'god, spirit.' A sacred, well-rounded moon. The Kapu Hua is lifted on the morning.", 
       historicalContext: 
       [
         "1736 – 1819: Kamehameha the GOAT \n\n",
@@ -210,14 +210,14 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     },
 
     23: { 
-      traditional: "ʻOle Pau: Last Quarter Moon. Last of the ʻOle nights. First night of The Kapu Kāloa/Kanaloa. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
+      traditional: "ʻOle Pau: Last Quarter Moon. Last of the ʻOle nights. First night of The Kapu Kāloa/Kanaloa.", 
       historicalContext: [
         "TBD \n\n",
         "\n\n",
       ] 
     },
 
-     24: { traditional: "Kāloa Kū Kahi: Rituals for deep ocean energy were practiced for those that manage these protocols. Second night of The Kapu Kāloa/Kanaloa. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
+     24: { traditional: "Kāloa Kū Kahi: Rituals for deep ocean energy were practiced for those that manage these protocols. Second night of The Kapu Kāloa/Kanaloa.", 
       historicalContext: [
         "TBD \n\n",
         "\n\n",
@@ -225,7 +225,7 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     },
 
     25: { 
-      traditional: "Kāloa Kū Lua: The Kapu Kāloa/Kanaloa is lifted on the morning. (David Malo, Hawaiian Antiquities, 1951, page 32)", 
+      traditional: "Kāloa Kū Lua: The Kapu Kāloa/Kanaloa is lifted on the morning.", 
       historicalContext: [
         "TBD \n\n",
         "\n\n",
@@ -247,7 +247,7 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
       ] 
     },
     28: { 
-      traditional: "Lono: Night devoted to Lono with prayers, a major god; Second night of The Kapu Kāne. (David Malo, Hawaiian Antiquities, 1951, page 33)", 
+      traditional: "Lono: Night devoted to Lono with prayers, a major god; Second night of The Kapu Kāne.", 
       historicalContext: 
       [
         "1779, Jan 17: The Arrival of the 'Lono' Illusion.\n\n",
@@ -258,7 +258,7 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
       ]  
     },
     29: { 
-      traditional: "Mauli: A faint, ghostly crescent leading the sun. The Kapu Kāne is lifted in the morning. (David Malo, Hawaiian Antiquities, 1951, page 33)", 
+      traditional: "Mauli: A faint, ghostly crescent leading the sun. The Kapu Kāne is lifted in the morning.", 
       historicalContext: 
       [
         "1779, Feb 14: The Reckoning at Kealakekua Bay.\n\n", 
