@@ -127,8 +127,3 @@ export const MoonDial = () => {
     </section>
   );
 };
-        {/* <MoonJournal moon={activeMoon} /> */}
-      </div>
-    </section>
-  );
-};
