@@ -35,9 +35,9 @@ export const MoonHeader = ({
   };
 
   return (
-    <div className="relative z-30 flex flex-col items-center w-full max-w-7xl mb-10 px-5 pt-20 md:pt-10 gap-5 transition-all">
+    <div className="relative z-30 flex flex-col items-center w-full max-w-7xl mb-8 px-6 pt-10 md:pt-10 gap-4 md:gap-6 transition-all">
 
-      <div className="flex flex-col md:flex-row items-stretch w-full gap-5">
+      <div className="flex flex-col md:flex-row items-stretch w-full max-w-4xl gap-4 md:gap-6">
         
         {/* 1. TONIGHT BUTTON (Left) */}
         <div className="flex-1 flex order-2 md:order-1">
@@ -47,15 +47,15 @@ export const MoonHeader = ({
             icon="target" 
             variant="ghost" 
             size="md"
-            className="w-full h-full min-h-[70px] !rounded-2xl border border-white/20 whitespace-nowrap  cursor-pointer ui-glass-base text-highlight"
+            className="w-full h-full min-h-[70px] !rounded-2xl border border-white/20 whitespace-nowrap cursor-pointer ui-glass-base text-highlight text-sm md:text-base font-bold tracking-widest"
           />
         </div>
 
         {/* 2. DATE NAVIGATION (Center - Primary Focus) */}
-        <div className="relative flex-[1.5] md:flex-[3] flex items-center justify-between w-full rounded-2xl px-4 py-2 gap-4 transition-all ui-glass-base text-highlight order-1 md:order-2">
+        <div className="relative flex-[1.5] md:flex-[1.5] flex items-center justify-between w-full rounded-2xl px-4 py-3 md:px-6 md:py-2 gap-4 transition-all ui-glass-base text-highlight order-1 md:order-2">
           <button
             onClick={() => setSelectedDate(subDays(selectedDate, 1))}
-            className="p-3 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90">
+            className="p-2 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90">
             <ChevronLeft size={28} />
           </button>
         
@@ -63,11 +63,11 @@ export const MoonHeader = ({
             className="relative flex flex-col items-center group cursor-pointer"
             onClick={() => dateInputRef.current?.showPicker?.()}>
 
-            <span className="day-name-glow text-[10px] sm:text-xs font-bold uppercase tracking-[0.4em] mb-1">
+            <span className="day-name-glow text-xs font-bold uppercase tracking-[0.4em] mb-1">
               {format(selectedDate, "EEEE")}
             </span>
 
-            <div className="flex items-center text-lg md:text-2xl font-light text-white gap-3 whitespace-nowrap">
+            <div className="flex items-center text-lg md:text-xl font-semibold text-white gap-3 whitespace-nowrap">
               {format(selectedDate, "d MMMM yyyy")}
             </div>
 
@@ -82,13 +82,13 @@ export const MoonHeader = ({
 
           <button
             onClick={() => setSelectedDate(addDays(selectedDate, 1))}
-            className="p-3 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90">
+            className="p-2 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90">
             <ChevronRight size={28} />
           </button>
         </div>
 
         {/* 3. HEMISPHERE TOGGLE (Right) */}
-        <div className="flex-1 md:flex-[1.2] flex order-3">
+        <div className="flex-1 md:flex-1 flex order-3">
           <div className="relative flex items-center w-full h-full min-h-[70px] p-1.5 rounded-2xl border border-white/10 ui-glass-base overflow-hidden gap-[5px]">
             <motion.div
               className="absolute top-1.5 bottom-1.5 left-1.5 rounded-xl border border-[var(--color-accent-soft)]/40 bg-[var(--color-accent-soft)]/20 shadow-[0_0_15px_rgba(212,80,150,0.4)] pointer-events-none"

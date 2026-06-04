@@ -4,10 +4,11 @@ import { MOON_DATA } from "../data/moons";
 import { calculateLunarIndex, getNearestDateForIndex } from "../utils/lunarMath";
 import { MoonHeader } from "../components/MoonHeader";
 import { MoonLei } from "../components/MoonLei";
-import { MoonRibbon } from "../components/MoonRibbon";
 import { MoonHeart } from "../components/MoonHeart";
 import { MoonInfoCards } from '../components/MoonInfoCards';
 import { useLunarEngine } from "../hooks/useLunarEngine";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { addDays, subDays } from "date-fns";
 
 export const MoonDial = () => {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
@@ -60,11 +61,14 @@ export const MoonDial = () => {
     setSelectedDate(newDate);
   };
 
+  const nextDay = () => setSelectedDate(addDays(selectedDate, 1));
+  const prevDay = () => setSelectedDate(subDays(selectedDate, 1));
+
   return (
-    <section id="moondial" className="relative flex flex-col items-center w-full min-h-screen pt-20 md:pt-30 pb-10 gap-5 overflow-hidden">
+    <section id="moondial" className="relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-6 md:px-12 gap-10 md:gap-16 overflow-hidden">
       <h1 className="sr-only">Kaulana Mahina: Hawaiian Lunar Calendar</h1>
       
-      <div className="z-30 scale-90 md:scale-100">
+      <div className="z-30 scale-95 md:scale-100 w-full flex justify-center">
         <MoonHeader 
           selectedDate={selectedDate}
           setSelectedDate={setSelectedDate}
@@ -74,16 +78,41 @@ export const MoonDial = () => {
       </div>
 
       {/* Main Content Area */}
-      <div className={`relative flex flex-col items-center w-full ${isMobile ? 'gap-10' : 'justify-center'}`}>
+      <div className={`relative flex flex-col items-center w-full ${isMobile ? 'gap-12 mt-12' : 'justify-center'}`}>
         
         {/* The Heart of the Moon (Always centered/visible) */}
-        <div 
+        <motion.div 
           className="relative flex items-center justify-center" 
           style={{ 
             width: isMobile ? '100%' : dynamicRadius * 2.2, 
-            height: isMobile ? 300 : dynamicRadius * 2.2 
+            height: isMobile ? 340 : dynamicRadius * 2.2 
+          }}
+          // Swipe Gestures for Mobile
+          drag={isMobile ? "x" : false}
+          dragConstraints={{ left: 0, right: 0 }}
+          onDragEnd={(_, info) => {
+            if (info.offset.x < -50) nextDay();
+            if (info.offset.x > 50) prevDay();
           }}
         >      
+          {/* NAVIGATION ARROWS (Mobile Only) */}
+          {isMobile && (
+            <>
+              <button 
+                onClick={prevDay}
+                className="absolute left-[-15px] z-40 p-3 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90"
+              >
+                <ChevronLeft size={32} />
+              </button>
+              <button 
+                onClick={nextDay}
+                className="absolute right-[-15px] z-40 p-3 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90"
+              >
+                <ChevronRight size={32} />
+              </button>
+            </>
+          )}
+
           {!isMobile && (
             <MoonLei 
               activeMoonId={activeMoonId}
@@ -103,20 +132,11 @@ export const MoonDial = () => {
           
           {/* BACKGROUND GLOW */}
           <div className="absolute inset-[-50%] z-0 rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none" />
-        </div>
-
-        {/* The Ribbon of Moons (Mobile Only) */}
-        {isMobile && (
-          <MoonRibbon 
-            activeMoonId={activeMoonId}
-            isSouthernHemisphere={isSouthernHemisphere}
-            onMoonClick={handleMoonClick}
-          />
-        )}
+        </motion.div>
       </div>
 
       {/* Moon Info Cards */}
-      <div className="flex justify-center w-full mt-10 md:mt-20">
+      <div className="flex justify-center w-full mt-10 md:mt-20 px-4 md:px-0">
         <MoonInfoCards 
           moon={activeMoon} 
           moonriseTime={moonriseTime}

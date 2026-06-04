@@ -53,10 +53,10 @@ export const MoonHeart = ({
   );
 
   return (
-    <div className="absolute z-5 flex flex-col items-center justify-center text-center w-[250px] h-[250px] sm:w-[350px] sm:h-[350px] md:w-[450px] md:h-[450px] p-10 rounded-full border border-white/10 bg-black/30 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
+    <div className="absolute z-5 flex flex-col items-center justify-center text-center w-[340px] h-[340px] sm:w-[380px] sm:h-[380px] md:w-[450px] md:h-[450px] p-6 md:p-10 rounded-full border border-white/10 bg-black/30 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
       
       {/* 1. ANIMATED MOON & NAME (INSTANT UPDATE) */}
-      <div className="relative h-[160px] sm:h-[220px] md:h-[300px] flex items-center justify-center">
+      <div className="relative h-[240px] sm:h-[280px] md:h-[300px] flex items-center justify-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={`${activeMoon.id}-${isSouthernHemisphere}`}
@@ -76,16 +76,16 @@ export const MoonHeart = ({
                 <img
                   src={activeMoon.image}
                   alt={activeMoon.name}
-                  className={`w-25 h-25 sm:w-40 sm:h-40 md:w-60 md:h-60 object-cover transition-transform duration-300 group-hover:scale-105
+                  className={`w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 object-cover transition-transform duration-300 group-hover:scale-105
                     ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`} 
                 />
                 
-                <div className="flex flex-col mt-5 gap-1 md:gap-2">
-                  <span className="text-[var(--color-accent-soft)] text-[10px] sm:text-xs md:text-sm font-body font-bold uppercase tracking-[0.4em]">
+                <div className="flex flex-col mt-8 gap-2 md:gap-3">
+                  <span className="text-[var(--color-accent-soft)] text-xs sm:text-sm md:text-base font-body font-bold uppercase tracking-[0.5em]">
                     Moon {activeMoon.id} of 30 <br /> 
                     {activeMoon.anahulu}
                   </span>
-                  <h2 className="text-xl sm:text-3xl md:text-5xl font-body font-bold text-white tracking-tight group-hover:text-[var(--color-accent-soft)] transition-colors">
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-body font-bold text-white tracking-tight group-hover:text-[var(--color-accent-soft)] transition-colors leading-tight">
                     {activeMoon.name}
                   </h2>
                 </div>
@@ -96,17 +96,17 @@ export const MoonHeart = ({
       </div>
         
       {/* 2. STABLE CELESTIAL TIMING (ASYNC UPDATE) */}
-      <div className="flex flex-col items-center pointer-events-auto">
-        <div className="mt-2 md:mt-6 flex flex-col items-center border-t border-white/10 pt-4 gap-4 w-full">
+      <div className="flex flex-col items-center pointer-events-auto w-full">
+        <div className="mt-8 md:mt-10 flex flex-col items-center border-t border-white/10 pt-8 gap-8 w-full">
           {location && (
-            <div className="text-[9px] md:text-[11px] uppercase tracking-[0.4em] text-white/60 font-body font-bold">
+            <div className="text-[11px] md:text-xs uppercase tracking-[0.6em] text-white/60 font-body font-bold text-center px-4 leading-loose whitespace-nowrap">
               {location.city}{location.country ? `, ${location.country}` : ""}
             </div>
           )}
 
-          <div className="flex items-center justify-center gap-8">
-            <div className="flex flex-col items-center gap-1">
-              <div className="flex items-center gap-2">
+          <div className="flex items-center justify-center gap-6 md:gap-16 w-full">
+            <div className="flex flex-col items-center gap-3">
+              <div className="flex items-center gap-3">
                 <div 
                   className="w-5 h-5 md:w-6 md:h-6 bg-[var(--color-accent-soft)]/80"
                   style={{ 
@@ -120,23 +120,23 @@ export const MoonHeart = ({
                     WebkitMaskSize: 'contain',
                   }}
                 />
-                <span className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-bold">Rise</span>
+                <span className="text-[11px] uppercase tracking-[0.3em] text-white/40 font-bold">Rise</span>
               </div>
               <motion.span 
                 key={displayRise}
                 initial={{ opacity: 0.5 }}
                 animate={{ opacity: 1 }}
-                className="text-xl sm:text-2xl md:text-3xl text-white font-light tabular-nums"
+                className="text-xl sm:text-2xl md:text-3xl text-white font-light tabular-nums whitespace-nowrap"
               >
                 {displayRise}
               </motion.span>
             </div>
             
-            <div className="w-px h-10 bg-white/10" />
+            <div className="w-px h-16 bg-white/10" />
 
-            <div className="flex flex-col items-center gap-1">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-bold">Set</span>
+            <div className="flex flex-col items-center gap-3">
+              <div className="flex items-center gap-3">
+                <span className="text-[11px] uppercase tracking-[0.3em] text-white/40 font-bold">Set</span>
                 <div 
                   className="w-5 h-5 md:w-6 md:h-6 bg-[var(--color-accent-soft)]/80"
                   style={{ 
@@ -155,7 +155,7 @@ export const MoonHeart = ({
                 key={displaySet}
                 initial={{ opacity: 0.5 }}
                 animate={{ opacity: 1 }}
-                className="text-xl sm:text-2xl md:text-3xl text-white font-light tabular-nums"
+                className="text-xl sm:text-2xl md:text-3xl text-white font-light tabular-nums whitespace-nowrap"
               >
                 {displaySet}
               </motion.span>
