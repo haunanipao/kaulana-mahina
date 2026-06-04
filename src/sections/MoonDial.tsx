@@ -4,6 +4,7 @@ import { MOON_DATA } from "../data/moons";
 import { calculateLunarIndex, getNearestDateForIndex } from "../utils/lunarMath";
 import { MoonHeader } from "../components/MoonHeader";
 import { MoonLei } from "../components/MoonLei";
+import { MoonRibbon } from "../components/MoonRibbon";
 import { MoonHeart } from "../components/MoonHeart";
 import { MoonInfoCards } from '../components/MoonInfoCards';
 import { useLunarEngine } from "../hooks/useLunarEngine";
@@ -35,6 +36,8 @@ export const MoonDial = () => {
   typeof window !== "undefined" ? window.innerHeight : 800
 );
 
+  const isMobile = windowWidth < 768;
+
    // RESPONSIVE RADIUS
   useEffect(() => {
     const handleResize = () => {
@@ -46,7 +49,7 @@ export const MoonDial = () => {
   }, []);
 
   // CALCULATED RADIUS
-  const dynamicRadius = windowWidth < 768 
+  const dynamicRadius = isMobile 
   ? Math.min(windowWidth / 2 - 60, windowHeight / 3.5) // Mobile constraint
   : Math.min(360, windowHeight / 2.8);
   const activeMoon = MOON_DATA.find((m) => m.id === activeMoonId) || MOON_DATA[0];
@@ -58,8 +61,9 @@ export const MoonDial = () => {
   };
 
   return (
-    <section id="moondial" className="relative flex flex-col items-center w-full min-h-screen pt-20 md:pt-30 pb-10 gap-5">
+    <section id="moondial" className="relative flex flex-col items-center w-full min-h-screen pt-20 md:pt-30 pb-10 gap-5 overflow-hidden">
       <h1 className="sr-only">Kaulana Mahina: Hawaiian Lunar Calendar</h1>
+      
       <div className="z-30 scale-90 md:scale-100">
         <MoonHeader 
           selectedDate={selectedDate}
@@ -68,26 +72,47 @@ export const MoonDial = () => {
           setIsSouthernHemisphere={setIsSouthernHemisphere}
         />
       </div>
-      {/* Container for the Moon Dial */}
-      <div 
-      className="relative flex items-center justify-center mt-[-20px] md:mt-[-50px]" 
-      style={{ width: dynamicRadius * 2.2, height: dynamicRadius * 2.2 }}
-    >      
-        <MoonLei 
-          activeMoonId={activeMoonId}
-          isSouthernHemisphere={isSouthernHemisphere}
-          onMoonClick={handleMoonClick}
-          radius={dynamicRadius} 
-        />
-        <MoonHeart 
-          activeMoon={activeMoon}
-          isSouthernHemisphere={isSouthernHemisphere}
-          location={location}
-          moonriseTime={moonriseTime}
-          moonsetTime={moonsetTime}
-        />
-        {/* BACKGROUND GLOW */}
-        <div className="absolute inset-[-50%] z-0 rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none" />
+
+      {/* Main Content Area */}
+      <div className={`relative flex flex-col items-center w-full ${isMobile ? 'gap-10' : 'justify-center'}`}>
+        
+        {/* The Heart of the Moon (Always centered/visible) */}
+        <div 
+          className="relative flex items-center justify-center" 
+          style={{ 
+            width: isMobile ? '100%' : dynamicRadius * 2.2, 
+            height: isMobile ? 300 : dynamicRadius * 2.2 
+          }}
+        >      
+          {!isMobile && (
+            <MoonLei 
+              activeMoonId={activeMoonId}
+              isSouthernHemisphere={isSouthernHemisphere}
+              onMoonClick={handleMoonClick}
+              radius={dynamicRadius} 
+            />
+          )}
+
+          <MoonHeart 
+            activeMoon={activeMoon}
+            isSouthernHemisphere={isSouthernHemisphere}
+            location={location}
+            moonriseTime={moonriseTime}
+            moonsetTime={moonsetTime}
+          />
+          
+          {/* BACKGROUND GLOW */}
+          <div className="absolute inset-[-50%] z-0 rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none" />
+        </div>
+
+        {/* The Ribbon of Moons (Mobile Only) */}
+        {isMobile && (
+          <MoonRibbon 
+            activeMoonId={activeMoonId}
+            isSouthernHemisphere={isSouthernHemisphere}
+            onMoonClick={handleMoonClick}
+          />
+        )}
       </div>
 
       {/* Moon Info Cards */}
@@ -98,6 +123,10 @@ export const MoonDial = () => {
           moonsetTime={moonsetTime}
           location={location}
         />
+      </div>
+    </section>
+  );
+};
         {/* <MoonJournal moon={activeMoon} /> */}
       </div>
     </section>

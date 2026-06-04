@@ -50,14 +50,15 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
       ]
     },
      4: { traditional: "Kū Lua: The Kapu Kū is lifted in the morning.", historicalContext: [
-       "1819, Nov 6: The Deliberate Breaking of ʻAi Kapu.\n\n",
+       "\n\n",
         "TBD \n\n",
         "\n\n",
       ] 
     },
     5: { traditional: "Kū Kolu: First night of the rising moon (at sunset).", historicalContext: [
-        "Months after Kamehameha's death, the temporary mourning period had ended, and the kingdom was forced back into strict Kapu protocols. Kaʻahumanu, having solidified her allies—including the sacred Queen Mother Keōpūolani and High Priest Hewahewa—chose this moment to strike permanently. Because the Kapu had been reinstated, breaking it now was a deliberate, revolutionary act to dismantle the state's religion. \n\n",
-        "At a grand feast in Kailua-Kona, Liholiho executed the plan by openly sitting at the women's table and consuming forbidden foods. On November 6, 1819, official royal orders reached Honolulu decreeing that 'Ai Noa (free eating) was now the permanent social law of the land. Under the sharp, clearing energy of the Lāʻau moon, orders were given to systematically chop down the heiau (temples) and burn the state idols, permanently shattering the ancient code. \n\n",
+        "1819, Nov 6: The Deliberate Breaking of ʻAi Kapu.\n\n",
+        "Months after Kamehameha's death, the temporary mourning period had ended, and the kingdom moved back into strict Kapu protocols. Kaʻahumanu, having solidified her allies—including the King, Liholiho's, mother Keōpūolani and the High Priest Hewahewa—chose this moment to strike permanently. Since the Society Kapu had been reinstated, breaking it now was a deliberate, revolutionary act to dismantle the state's religion and social construct. \n\n",
+        "At a grand feast in Kailua-Kona, Liholiho executed the plan by openly sitting at the women's table and consuming women's foods. On November 6, 1819, official royal orders reached Honolulu decreeing that 'Ai Noa (free eating) was now the permanent social law of the land. The impact of this social change, meant that the heiau (temples) were destroyed and the idols found within were burned, permanently shattering the society norms and setting things in motion for a showdown between the Monarchy and the Traditionalists, a few weeks later. \n\n",
         "References:\n",
       "• Marín, F. de P. (1973). 'Don Francisco de Paula Marín: A Biography' by Ross H. Gast & Agnes C. Conrad. Hawaiian Historical Society. (Primary diary entry recording Nov 6 as the date royal orders arrived in Honolulu to break the eating taboos).\n",
       "• Kuykendall, R. S. (1938). 'The Hawaiian Kingdom, Vol. 1: 1778-1854'. University of Hawaiʻi Press. (Analysis of the political collaboration between Kaʻahumanu, Keōpūolani, and Hewahewa). \n",
