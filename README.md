@@ -30,7 +30,5 @@ npm run dev
 ### To-Do / Future Ideas
 [ ] Complete historic events for "This Moon in History"
 
-[ ] Incorporate night-specific descriptions from nights.json.
-
 
 

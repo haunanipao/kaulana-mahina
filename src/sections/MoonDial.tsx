@@ -65,7 +65,7 @@ export const MoonDial = () => {
   const prevDay = () => setSelectedDate(subDays(selectedDate, 1));
 
   return (
-    <section id="moondial" className="relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-6 md:px-12 gap-10 md:gap-16 overflow-hidden">
+    <section id="moondial" className="relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-10 md:gap-16 overflow-hidden">
       <h1 className="sr-only">Kaulana Mahina: Hawaiian Lunar Calendar</h1>
       
       <div className="z-30 scale-95 md:scale-100 w-full flex justify-center">
@@ -136,12 +136,13 @@ export const MoonDial = () => {
       </div>
 
       {/* Moon Info Cards */}
-      <div className="flex justify-center w-full mt-10 md:mt-20 px-4 md:px-0">
+      <div className="flex justify-center w-full mt-10 md:mt-20">
         <MoonInfoCards 
           moon={activeMoon} 
           moonriseTime={moonriseTime}
           moonsetTime={moonsetTime}
           location={location}
+          onNavigate={handleMoonClick}
         />
       </div>
     </section>

@@ -13,7 +13,7 @@ describe('calculateLunarIndex', () => {
   // Next Hilo (1): May 17, 2026, 17:48:41 (approx)
 
   it('calculates Hilo (Index 1) correctly for the reference date', () => {
-    const referenceDate = new Date(2026, 3, 18, 0, 0, 0); // April 18, 2026, 00:00:00
+    const referenceDate = new Date(2026, 3, 18, 12, 0, 0); // April 18, 2026, 12:00:00
     expect(calculateLunarIndex(referenceDate)).toBe(1); // Hilo
   });
 

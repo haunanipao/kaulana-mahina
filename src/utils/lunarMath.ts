@@ -1,7 +1,7 @@
 const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
 // Calibrating: April 18, 2026 is Hilo (Index 1). 
 // Using 12:00 PM as the anchor prevents "boundary hop" errors.
-const REFERENCE_DATE = new Date(2026, 3, 18, 0, 0, 0).getTime();
+const REFERENCE_DATE = new Date(2026, 3, 17, 12, 46, 0).getTime();
 
 export const calculateLunarIndex = (date: Date): number => {
   const calculationDate = new Date(date);
