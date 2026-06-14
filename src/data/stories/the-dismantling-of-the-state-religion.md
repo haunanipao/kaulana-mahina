@@ -13,8 +13,8 @@
     }
   ],
   "sources": [
-    { label: "Marín, F. de P. (1973). 'Don Francisco de Paula Marín: A Biography' by Ross H. Gast & Agnes C. Conrad. Hawaiian Historical Society." },
-    { label: "Kuykendall, R. S. (1938). 'The Hawaiian Kingdom, Vol. 1: 1778-1854'. University of Hawaiʻi Press." }
+    { "label": "Marín, F. de P. (1973). 'Don Francisco de Paula Marín: A Biography' by Ross H. Gast & Agnes C. Conrad. Hawaiian Historical Society." },
+    { "label": "Kuykendall, R. S. (1938). 'The Hawaiian Kingdom, Vol. 1: 1778-1854'. University of Hawaiʻi Press." }
 
   ]
 }

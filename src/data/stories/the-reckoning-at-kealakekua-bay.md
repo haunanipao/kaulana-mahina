@@ -13,9 +13,9 @@
     }
   ],
   "sources": [
-    { label: "Kamakau, S. M. (1961). 'Ruling Chiefs of Hawaii'. Kamehameha Schools Press, chapter 17 XVII." },
-    { label: "ʻIʻi, J. P. (1959). 'Fragments of Hawaiian History'. Bishop Museum Press." },
-    { label: "Image by Herb Kawainui Kāne", url: "https://www.herbkanehawaii.com" }
+    { "label": "Kamakau, S. M. (1961). 'Ruling Chiefs of Hawaii'. Kamehameha Schools Press, chapter 17 XVII." },
+    { "label": "ʻIʻi, J. P. (1959). 'Fragments of Hawaiian History'. Bishop Museum Press." },
+    { "label": "Image by Herb Kawainui Kāne", "url": "https://www.herbkanehawaii.com" }
 
   ]
 }

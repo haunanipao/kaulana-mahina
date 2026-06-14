@@ -15,9 +15,9 @@
     }
   ],
   "sources": [
-    { label: "More info at hokulea.com", url: "https://hokulea.com/" },
-    { label: "More info at waahonua.com", url: "https://waahonua.com/" },
-    { label: "Image by Herb Kawainui Kāne", url: "https://www.herbkanehawaii.com" }
+    { "label": "More info at hokulea.com", "url": "https://hokulea.com/" },
+    { "label": "More info at waahonua.com", "url": "https://waahonua.com/" },
+    { "label": "Image by Herb Kawainui Kāne", "url": "https://www.herbkanehawaii.com" }
 
   ]
 }

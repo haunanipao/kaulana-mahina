@@ -6,7 +6,7 @@
   "abstract": "The transition from a communal feudal system to private property titles, significantly altering Hawaiian land stewardship.",
   "heroMedia": [
     {
-      "type": "https://images.unsplash.com/photo-1516331138075-f3adc1e149cd?auto=format&fit=crop&q=80&w=1200",
+      "type": "",
       "url": "",
       "alt": "",
       "caption": ""

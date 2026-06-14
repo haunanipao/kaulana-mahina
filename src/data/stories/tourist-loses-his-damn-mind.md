@@ -5,12 +5,12 @@
   "eventDate": "5 May 2026",
   "abstract": "Hey Tourist! Look with your eyes, not with your hands.",
   "heroMedia": [
-    {
       "type": "image",
-      "url": "''",
-      "alt": "",
-      "caption": ""
-    }
+      "url": "https://images.unsplash.com/photo-1516331138075-f3adc1e149cd?auto=format&fit=crop&q=80&w=1200",
+      "alt": "Alt Text",
+      "caption": "landscape example",
+      "align": "center",
+      "aspect": "landscape"
   ],
   "sources": [
     {

@@ -15,19 +15,17 @@
     }
   ],
   "sources": [
-    { label: "Kamakau, S. M. (1961). 'Ruling Chiefs of Hawaii'. Kamehameha Schools Press, chapter 17 XVII." },
-    { label: "ʻIʻi, J. P. (1959). 'Fragments of Hawaiian History'. Bishop Museum Press." },
-    { label: "Kūāhewa, Images of Old Hawaiʻi.", url: "https://imagesofoldhawaii.com/kuahewa/" },
-    { label: "It was a dark and stormy night, Images of Old Hawaiʻi.",
-      url: "https://imagesofoldhawaii.com/it-was-a-dark-and-stormy-night-2" },
-    { label: "The Legend of Kokoiki and the Birthday of Kamehameha I. Hawaiian Historical Society Annual Report for 1935",  url: "https://ulukau.org/ulukau-books/?a=d&d=EBOOK-KINGDOM1.2.22.2&e=-------en-20--1--txt-txPT-----------" },
-    { label: "Image by Brook Kapūkuniahi Parker, Hawaiian at Art",  url: "https://hawaiianatart.org/" },
+    { "label": "Kamakau, S. M. (1961). 'Ruling Chiefs of Hawaii'. Kamehameha Schools Press, chapter 17 XVII." },
+    { "label": "ʻIʻi, J. P. (1959). 'Fragments of Hawaiian History'. Bishop Museum Press." },
+    { "label": "Kūāhewa, Images of Old Hawaiʻi.", "url": "https://imagesofoldhawaii.com/kuahewa/" },
+    { "label": "It was a dark and stormy night, Images of Old Hawaiʻi.", "url": "https://imagesofoldhawaii.com/it-was-a-dark-and-stormy-night-2" },
+    { "label": "The Legend of Kokoiki and the Birthday of Kamehameha I. Hawaiian Historical Society, 44th Annual Report for 1935, published May 1936", "url": "http://evols.library.manoa.hawaii.edu/bitstream/10524/50/2/AR44.pdf" },
+    { "label": "Image by Brook Kapūkuniahi Parker, Hawaiian at Art", "url": "https://hawaiianatart.org/" }
   ]
 }
 ---
+Born at Kapaʻakai in Kohala, Hawaiʻi Island, Kamehameha I was spirited away at birth and raised in secret due to a death decree by his great-uncle, Alapaʻi. The exile was short-lived, however; as a child, he was eventually brought into Alapaʻi’s court to live with his parents until his father, Keōua, passed away. Following a period of political tension between Alapaʻi and his paternal uncle, Kalaniʻōpuʻu, the young chief spent his youth under Kalaniʻōpuʻu's patronage. There, Kamehameha mastered traditional chiefly skills through a rigorous regimen of sports, games, and mock battles, honing the leadership and martial skills that would define his future.
 
- Born at Kapaʻakai in Kohala, Hawaiʻi Island, Kamehameha I was spirited away at birth and raised in secret due to a death decree by his great-uncle, Alapaʻi. The exile was short-lived, however; as a child, he was eventually brought into Alapaʻi’s court to live with his parents until his father, Keōua, passed away. Following a period of political tension between Alapaʻi and his paternal uncle, Kalaniʻōpuʻu, the young chief spent his youth under Kalaniʻōpuʻu's patronage. There, Kamehameha mastered traditional chiefly skills through a rigorous regimen of sports, games, and mock battles, honing the leadership and martial skills that would define his future.
-     
 He and other Hawaiians quickly learned that the sudden appearance of foreign powers operating outside the kapu system forced Hawaiian aliʻi to recognise a rapidly changing world of international trade, warfare, and diplomacy that would permanently alter the future of the islands. Unlike many aliʻi of his generation, Kamehameha recognised that foreign ships brought more than trade goods. Through relationships with foreign advisors John Young and Isaac Davis, he gained access to muskets, cannon, maritime knowledge, and international trade networks. By integrating these new technologies into existing Hawaiian systems of leadership and warfare, he strengthened his position among competing aliʻi while preserving Hawaiian control over strategy and governance.
 
 During this period of rising conflict, Kamehameha established principles for the protection of non-combatants through the Kānāwai Māmalahoe (Law of the Splintered Paddle). Rooted in an earlier encounter that is said to have deeply affected him, the law protected travellers, farmers, fishermen, and other civilians from harm. It articulated the principle that the safety and dignity of ordinary people were essential to just rule, and it remains one of his most enduring legacies.

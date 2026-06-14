@@ -16,10 +16,10 @@
     }
   ],
   "sources": [
-    { label: "The 1819 Battle of Kuamoʻo from Aloha Kuamoʻo ʻĀina", 
-      url: "https://www.kuamoo.org/the-1819-battle-of-kuamoo/"},
-    { label: "Image by Brook Kapūkuniahi Parker, Hawaiian at Art", 
-      url: "https://hawaiianatart.org/" }
+    { "label": "The 1819 Battle of Kuamoʻo from Aloha Kuamoʻo ʻĀina", 
+      "url": "https://www.kuamoo.org/the-1819-battle-of-kuamoo/"},
+    { "label": "Image by Brook Kapūkuniahi Parker, Hawaiian at Art", 
+      "url": "https://hawaiianatart.org/" }
   ]
 }
 ---
