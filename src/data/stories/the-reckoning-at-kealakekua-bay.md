@@ -3,7 +3,7 @@
   "slug": "the-reckoning-at-kealakekua-bay",
   "title": "The Reckoning at Kealakekua Bay",
   "eventDate": "14 February 1779",
-  "abstract": "'Hubris before the fall: Captain James Cook'",
+  "abstract": "Hubris before the fall: The Death of Captain James Cook",
   "heroMedia": [
     {
       "type": "image",
@@ -21,12 +21,24 @@
 }
 ---
 
+After nearly three weeks in Kealakekua Bay during the Makahiki season, the British ships Resolution and Discovery finally departed Hawaiʻi Island. During their stay, the Hawaiian people had generously fed and supplied the visitors with enormous quantities of pigs, kalo, and ʻuala, drawing heavily upon stores intended to sustain local communities through the winter months. What began as a sacred welcome rooted in religious devotion had gradually become an increasing burden on the people of Kona.
 
+Shortly after leaving, disaster struck the expedition when Resolution suffered a broken foremast in rough seas. Forced to return to Kealakekua Bay for repairs, Cook arrived to find a very different reception. The Makahiki season had ended. The spiritual atmosphere that had surrounded his arrival was gone, and Hawaiians had returned to the work of rebuilding food supplies and resuming ordinary life.
 
-After overstaying his welcome during the Makahiki season and exhausting local resources, the British navigator James Cook—famous in the West for 'discovering' lands Pacific islanders had inhabited for centuries—made a fatal miscalculation. Having just departed, his ships were forced to return to Hawaiʻi Island to repair a broken mast.
+Tensions rose further when one of the Discovery's small boats was stolen. Determined to recover it, Cook turned to a tactic he had successfully employed elsewhere in the Pacific: he would take the aliʻi nui, Kalaniʻōpuʻu, hostage and hold him aboard ship until the boat was returned.
 
-To the Hawaiian people, who were busy reclaiming their normal lives and resetting their food supplies, this uninvited return was exhausting and thoughtless. Tensions quickly snapped. When Cook arrogantly marched armed marines into the village of Kaʻawaloa to kidnap the sacred aliʻi nui Kalaniʻōpuʻu over a stolen boat, the community rushed to protect their leader. Cook’s entitlement caught up with him, and he was killed in the chaotic skirmish on the shoreline.
+It was a catastrophic misjudgment.
 
-In the days that followed, Cook's bitter crew unleashed a vengeful, disproportionate assault, firing ship cannons into the coastal villages and burning homes near the sacred heiau. Out of respect for his status as a leader, Hawaiian priests granted Cook's body traditional royal funerary rites, preserving his bones for their mana. His remains were later returned to his crew and buried at sea. Though a submerged plaque at the bay marks the site of his death, he remains a symbol of Western intrusion rather than heroism.
+Cook appears to have believed that a display of armed force would compel compliance, as it had before. What he failed to understand was the political and spiritual significance of Kalaniʻōpuʻu within Hawaiian society. As Cook and a small party of marines attempted to escort the high chief toward the shoreline, word spread rapidly through the community. Hawaiians gathered in growing numbers, determined to protect their aliʻi.
 
-This clash unfolded during the dark, fading energy of the Mauli moon—a deeply spiritual time of transition and strict kapu. Cook’s aggressive, self-serving actions completely violated the sanctity of these nights, pushing the patience of the Hawaiian people past its absolute limit.
+The situation quickly spiralled beyond anyone's control. Amid the confusion, gunfire erupted. Several Hawaiians were shot. The crowd surged forward. On 14 February 1779, Captain James Cook was struck down and killed on the shoreline at Kaʻawaloa, along with four marines. Many more Hawaiians lost their lives defending their chief and community.
+
+The violence did not end with Cook's death. In the days that followed, British ships retaliated by firing muskets and cannon into coastal settlements around the bay, burning homes and causing further casualties among the Hawaiian population. More Hawaiians died in the aftermath than during the confrontation that claimed Cook's life.
+
+Yet even in the midst of conflict, Hawaiian customs prevailed. Recognising Cook as a high-ranking leader, priests and chiefs treated his body according to funerary traditions normally reserved for aliʻi. His remains were carefully prepared and preserved in accordance with Hawaiian protocol, an honour that reflected his status rather than the circumstances of his death. Portions of his remains were later returned to the British, who buried them at sea.
+
+For generations, Western histories portrayed Cook's death as the tragic fall of a great explorer at the hands of hostile islanders. Yet from a Hawaiian perspective, the story tells a different lesson. Cook was not killed because Hawaiians were savage or irrational. He died because he attempted to seize a ruling chief in a society where the protection of aliʻi was a sacred obligation. The tactic had worked elsewhere. In Hawaiʻi, it failed.
+
+His death stands as a cautionary tale about the limits of power, the dangers of cultural misunderstanding, and the consequences of believing that success in one place guarantees obedience in another.
+
+In the end, the lesson is simple: hubris before the fall.

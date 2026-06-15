@@ -9,7 +9,7 @@
       "type": "image",
       "url": "https://dietrichvarez.com/cdn/shop/products/L31_P_Hina_1024x1024@2x.jpg?v=1535065726",
       "align": "center",
-      "aspect": "portrait",
+      "aspect": "landscape",
       "alt": "Pu`ino Kolu O Hina by Dietrich Varez",
       "caption": "Pu`ino Kolu O Hina (Three Winds of Hina)."
     },
@@ -17,6 +17,7 @@
       "type": "image",
       "url": "https://dietrichvarez.com/cdn/shop/products/L105_King_Kamehameha_1024x1024@2x.jpg?v=1536013413",
       "align": "center",
+      "aspect": "landscape",
       "alt": "King Kamehameha by Dietrich Varez",
       "caption": "King Kamehameha by Dietrich Varez"
     },
@@ -40,7 +41,7 @@
       "type": "image",
       "url": "https://dietrichvarez.com/cdn/shop/products/L64_Self_Portrait_1024x1024@2x.jpg?v=15355005698",
       "align": "center",
-      "aspect": "square",
+      "aspect": "portrait",
       "alt": "Self Portrait of himself by Dietrich Varez.",
       "caption": "Self Portrait of himself."
     },
@@ -48,6 +49,7 @@
       "type": "image",
       "url": "https://dietrichvarez.com/cdn/shop/products/1_Maui_Slowing_the_Sun_1024x1024@2x.jpg?v=15375521126",
       "align": "center",
+      "aspect": "landscape",
       "alt": "Mau'i slowing the sun by Dietrich Varez.",
       "caption": "Mau'i slowing the sun. "
     },
@@ -55,6 +57,7 @@
       "type": "image",
       "url": "https://dietrichvarez.com/cdn/shop/products/20_Maui_the_Fisherman_1024x1024@2x.jpg?v=15375597926",
       "align": "center",
+      "aspect": "landscape",
       "alt": "Mau'i the Fisherman by Dietrich Varez.",
       "caption": "Mau'i the Fisherman. "
     },
@@ -62,6 +65,7 @@
       "type": "image",
       "url": "https://dietrichvarez.com/cdn/shop/products/26_Crater_Hula_1024x1024@2x.jpg?v=1537560112",
       "align": "center",
+      "aspect": "landscape",
       "alt": "Crater Hula by Dietrich Varez.",
       "caption": "Crater Hula "
     }

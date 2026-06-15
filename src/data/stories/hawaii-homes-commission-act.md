@@ -14,7 +14,7 @@
   ],
   "sources": [
     {
-      "label": "Source",
+      "label": "How Captain James Cook Got Away with Murder",
       "url": "'https:'"
     }
   ]

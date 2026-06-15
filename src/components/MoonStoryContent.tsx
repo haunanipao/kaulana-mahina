@@ -24,7 +24,7 @@ export const MoonStoryContent = ({ history }: MoonStoryContentProps) => {
           </div>
 
           <p className="text-white/90 text-xl md:text-2xl font-body font-light leading-relaxed italic border-l-2 border-white/20 pl-[25px] my-[20px]">
-            {history.abstract || "A research journey through the nights of the Hawaiian lunar cycle."}
+            {history.abstract || "A journey through the nights of the Hawaiian lunar cycle."}
           </p>
       </div>
 
@@ -71,7 +71,7 @@ export const MoonStoryContent = ({ history }: MoonStoryContentProps) => {
                   ) : (
                     <div className="h-[250px] rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center relative overflow-hidden">
                        <div className="absolute inset-0 tapa-dots opacity-20" />
-                       <span className="text-[10px] text-white/20 uppercase tracking-[0.5em] text-center px-[40px] font-body leading-relaxed">
+                       <span className="text-[20px] text-white/20 uppercase tracking-[0.5em] text-center px-[40px] font-body leading-relaxed">
                           Further <br/> Research
                        </span>
                     </div>

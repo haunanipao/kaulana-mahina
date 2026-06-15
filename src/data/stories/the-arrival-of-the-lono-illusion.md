@@ -8,14 +8,14 @@
     {
       "type": "image",
       "url": "https://www.herbkanehawaii.com/wp-content/uploads/2020/02/Herb-Kane_Cook-Entering-Kealakekua-Bay.jpg",
-      "alt": "Cook entering Kealakekua Bay, 17 January 1779 by Herb Kawainui Kane",
-      "caption": "Cook entering Kealakekua Bay, 17 January 1779 by Herb Kawainui Kane"
+      "alt": "Cook entering Kealakekua Bay and greeted by Hawaiians, 17 January 1779 by Herb Kawainui Kane",
+      "caption": "Cook entering Kealakekua Bay and greeted by Hawaiians, 17 January 1779 by Herb Kawainui Kane"
     },
     {
       "type": "image",
       "url": "https://www.herbkanehawaii.com/wp-content/uploads/2020/02/Herb-Kane_King-Kalaniopuu-Welcomes-Cook.jpg",
-      "alt": "Cook entering Kealakekua Bay, 17 January 1779 by Herb Kawainui Kane",
-      "caption": "Cook entering Kealakekua Bay, 17 January 1779 by Herb Kawainui Kane"
+      "alt": "Kalaniʻōpuʻu visit Cook in Kealakekua Bay, 25 January 1779 by Herb Kawainui Kane",
+      "caption": "Kalaniʻōpuʻu visit Cook in Kealakekua Bay, 25 January 1779 by Herb Kawainui Kane"
     }
   ],
   "sources": [
@@ -27,6 +27,7 @@
   ]
 }
 ---
+This monumental welcome wasn't a sudden surprise, nor was it a "discovery." Cook had landed on Kauaʻi a year earlier, and the highly efficient Hawaiian communication network (pūkane) had been buzzing ever since with news of the floating islands filled with iron. When the ships finally sailed into Kona, the people were ready.
 
 When the British ships Resolution and Discovery entered Kealakekua Bay in January 1779, they were met by an extraordinary sight. An estimated 10,000 Hawaiians lined the shoreline or paddled into the bay in more than 3,000 canoes. The arrival coincided with Makahiki, the annual season of peace, abundance, and ceremony dedicated to the akua Lono.
 
