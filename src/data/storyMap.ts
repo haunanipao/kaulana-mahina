@@ -7,10 +7,10 @@
  */
 
 export const STORY_MAP: Record<number, string> = {
-  1: "",
-  2: "",
-  3: "",
-  4: "",
+  1: "kaahumanu",
+  2: "kamehameha-the-great",
+  3: "duke-kahanamoku",
+  4: "tourist-loses-his-damn-mind",
   5: "",
   6: "",
   7: "",
@@ -38,7 +38,7 @@ export const STORY_MAP: Record<number, string> = {
   29: "",
   30: "",
   // Add more mappings as needed
-  
+
 };
 
 /**

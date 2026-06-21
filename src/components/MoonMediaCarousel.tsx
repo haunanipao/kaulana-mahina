@@ -134,7 +134,7 @@ export const MoonMediaCarousel = ({ mediaItems }: MoonMediaCarouselProps) => {
       </div>
 
       {mediaItems[selectedIndex] && mediaItems[selectedIndex].caption && (
-         <div className="bg-white/5 p-[25px] text-white/70 font-body font-light italic text-sm md:text-base border-b border-white/10">
+         <div className="bg-white/5 p-[25px] text-white/70 font-sans font-light italic text-sm md:text-base border-b border-white/10">
             {mediaItems[selectedIndex].caption}
          </div>
       )}

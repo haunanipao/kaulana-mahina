@@ -31,19 +31,14 @@
     },
     {
       "type": "video",
-      "url": "https://www.youtube.com/watch?v=FWtcLOBs-zw","thumbnail":"",
+      "url": "https://www.youtube.com/watch?v=FWtcLOBs-zw",
+      "thumbnail": "",
       "align": "top",
       "alt": "Alt Text",
       "caption": "video example"
-      
     }
   ],
-  "sources": [
-    {
-      "label": "Source",
-      "url": "https://www.herbkanehawaii.com"
-    }
-  ]
+  "sources": []
 }
 ---
 

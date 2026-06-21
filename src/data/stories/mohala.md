@@ -12,12 +12,7 @@
       "caption": ""
     }
   ],
-  "sources": [
-    {
-      "label": "Source",
-      "url": ""
-    }
-  ]
+  "sources": []
 }
 ---
 

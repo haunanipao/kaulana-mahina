@@ -23,6 +23,13 @@ export const Footer = () => {
           />
           
        
+        {/* 
+        <div className="flex gap-8 text-xs uppercase tracking-[0.2em] text-white/50 mb-4">
+          <a href="/sources" className="hover:text-white transition-colors">Sources</a>
+          <a href="/case-study" className="hover:text-white transition-colors">Case Study</a>
+        </div>
+        */}
+       
         <p className="text-white/70 text-center text-sm md:text-base font-light max-w-2xl px-4 leading-relaxed">
           Kaulana Mahina is rooted in my love for the Moon and
           her role in shaping time, <br className="hidden md:block" /> the natural world,

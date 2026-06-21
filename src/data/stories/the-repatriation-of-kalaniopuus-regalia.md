@@ -14,12 +14,7 @@
       "aspect": "landscape"
     }
   ],
-  "sources": [
-    {
-      "label": "Source",
-      "url": "'https:'"
-    }
-  ]
+  "sources": []
 }
 ---
 

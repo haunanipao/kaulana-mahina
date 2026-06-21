@@ -9,14 +9,17 @@
       "type": "image",
       "url": "https://preview.redd.it/death-of-captain-cook-february-14th-1779-v0-2qpzzc4v1nje1.png?width=1080&crop=smart&auto=webp&s=52667e918d28cf349a2f4fdebb6087b37d0f650d",
       "alt": "The Death of Captain James Cook, 14 February, 1779 by artist Herb Kawainui Kāne",
-      "caption": "The Death of Captain James Cook, 14 February, 1779 by artist Herb Kawainui Kāne"
+      "caption": "The Death of Captain James Cook, 14 February, 1779 by artist Herb Kawainui Kāne",
+      "align": "center",
+      "aspect": "landscape"
     }
   ],
   "sources": [
-    { "label": "Kamakau, S. M. (1961). 'Ruling Chiefs of Hawaii'. Kamehameha Schools Press, chapter 17 XVII." },
-    { "label": "ʻIʻi, J. P. (1959). 'Fragments of Hawaiian History'. Bishop Museum Press." },
-    { "label": "Image by Herb Kawainui Kāne", "url": "https://www.herbkanehawaii.com" }
-
+    {
+      "label": "Image by Herb Kawainui Kāne",
+      "url": "https://www.herbkanehawaii.com",
+      "category": "Native Hawaiian Art & Media"
+    }
   ]
 }
 ---

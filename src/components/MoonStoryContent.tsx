@@ -24,7 +24,7 @@ export const MoonStoryContent = ({ history }: MoonStoryContentProps) => {
           </div>
 
           <p className="text-white/90 text-xl md:text-2xl font-body font-light leading-relaxed italic border-l-2 border-white/20 pl-[25px] my-[20px]">
-            {history.abstract || "A journey through the nights of the Hawaiian lunar cycle."}
+            {history.abstract || "A journey through the historic nights of the Hawaiian lunar cycle."}
           </p>
       </div>
 
@@ -53,26 +53,42 @@ export const MoonStoryContent = ({ history }: MoonStoryContentProps) => {
                       <h4 className="text-[12px] font-bold uppercase tracking-[0.4em] text-white/40 border-b border-white/10 pb-[15px]">
                         References & Archives
                       </h4>
-                      <ul className="flex flex-col gap-[15px]">
-                        {history.sources.map((source, i) => (
-                          <li key={i}>
-                            {source.url ? (
-                              <a href={source.url} target="_blank" rel="noopener noreferrer" className="flex items-start justify-between gap-[10px] group/link text-sm text-white/70 hover:text-white transition-colors">
-                                <span className="font-body font-light underline decoration-white/20 underline-offset-4">{source.label}</span>
-                                <ExternalLink size={14} className="mt-1 opacity-40 group-hover/link:opacity-100" />
-                              </a>
-                            ) : (
-                              <div className="text-sm text-white/50 font-body font-light leading-snug">{source.label}</div>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
+                      
+                      {/* Group sources by category if available */}
+                      {Object.entries(
+                        history.sources.reduce((acc: any, source: any) => {
+                          const cat = source.category || "General Resources";
+                          if (!acc[cat]) acc[cat] = [];
+                          acc[cat].push(source);
+                          return acc;
+                        }, {})
+                      ).map(([category, sources]: [string, any]) => (
+                        <div key={category} className="flex flex-col gap-[12px]">
+                          <h5 className="text-[10px] font-bold uppercase tracking-widest text-white/30">
+                            {category}
+                          </h5>
+                          <ul className="flex flex-col gap-[10px]">
+                            {sources.map((source: any, i: number) => (
+                              <li key={i}>
+                                {source.url ? (
+                                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="flex items-start justify-between gap-[10px] group/link text-sm text-white/70 hover:text-white transition-colors">
+                                    <span className="font-body font-light underline decoration-white/20 underline-offset-4">{source.label}</span>
+                                    <ExternalLink size={14} className="mt-1 opacity-40 group-hover/link:opacity-100" />
+                                  </a>
+                                ) : (
+                                  <div className="text-sm text-white/50 font-body font-light leading-snug">{source.label}</div>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
                     </div>
                   ) : (
                     <div className="h-[250px] rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center relative overflow-hidden">
                        <div className="absolute inset-0 tapa-dots opacity-20" />
                        <span className="text-[20px] text-white/20 uppercase tracking-[0.5em] text-center px-[40px] font-body leading-relaxed">
-                          Further <br/> Research
+                           Research Citations
                        </span>
                     </div>
                   )}

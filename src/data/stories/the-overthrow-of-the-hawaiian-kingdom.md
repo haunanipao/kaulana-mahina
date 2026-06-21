@@ -36,19 +36,23 @@
   "sources": [
     {
       "label": "The Illegal Overthrow of the Hawaiian Kingdom Government, By: Keanu Sai Ph.D., NeaToday ",
-      "url": "https://www.nea.org/nea-today/all-news-articles/illegal-overthrow-hawaiian-kingdom-government"
+      "url": "https://www.nea.org/nea-today/all-news-articles/illegal-overthrow-hawaiian-kingdom-government",
+      "category": "Contemporary Analysis & News"
     },
     {
-    "label": "The U.S. Occupation of the Hawaiian Kingdom, By: Keanu Sai Ph.D. NeaToday ",
-      "url": "https://www.nea.org/nea-today/all-news-articles/us-occupation-hawaiian-kingdom"
+      "label": "The U.S. Occupation of the Hawaiian Kingdom, By: Keanu Sai Ph.D. NeaToday ",
+      "url": "https://www.nea.org/nea-today/all-news-articles/us-occupation-hawaiian-kingdom",
+      "category": "Contemporary Analysis & News"
     },
-     {
+    {
       "label": "Book - Betrayal of Liliʻuokalani: Last Queen of Hawaiʻi 1838-1917",
-      "url": "https://www.nativebookshawaii.org/products/betrayal-of-liliuokalani-last-queen-of-hawaii-1838-1917"
+      "url": "https://www.nativebookshawaii.org/products/betrayal-of-liliuokalani-last-queen-of-hawaii-1838-1917",
+      "category": "Indigenous Histories & Literature"
     },
-   {
+    {
       "label": "Wikipedia Page",
-      "url": "https://en.wikipedia.org/wiki/Overthrow_of_the_Hawaiian_Kingdom"
+      "url": "https://en.wikipedia.org/wiki/Overthrow_of_the_Hawaiian_Kingdom",
+      "category": "Digital Archives & Records"
     }
   ]
 }

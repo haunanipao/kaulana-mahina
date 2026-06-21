@@ -13,12 +13,7 @@
       "caption": "Image by Dietrich Varez"
     }
   ],
-  "sources": [
-    {
-      "label": "Source",
-      "url": "'https:'"
-    }
-  ]
+  "sources": []
 }
 ---
 

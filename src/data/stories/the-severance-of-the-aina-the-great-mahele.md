@@ -9,19 +9,14 @@
       "type": "",
       "url": "",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "align": "center",
+      "aspect": "square"
     }
   ],
-  "sources": [
-    {
-      "label": "Source",
-      "url": "'https:'"
-    }
-  ]
+  "sources": []
 }
 ---
-
-
 
 Before the Māhele, land was organised through a communal feudal system known as the ahupuaʻa, stretching from mauna (mountain) to makai (ocean). These self-sufficient land divisions were managed by the aliʻi (chiefs) of the area and stewarded collectively by the people, who used their labor to support Hawaiian life. While the chiefs extracted labor and resources, everyone held an inherent right of access to the land and sea, sustained by a deep cultural tradition of sharing and common use.
 

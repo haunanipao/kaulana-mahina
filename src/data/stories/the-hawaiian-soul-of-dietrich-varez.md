@@ -73,11 +73,13 @@
   "sources": [
     {
       "label": "Dietrich Varez Website",
-      "url": "https://dietrichvarez.com"
+      "url": "https://dietrichvarez.com",
+      "category": "Native Hawaiian Art & Media"
     },
     {
       "label": "About Dietrich Varez",
-      "url": "https://dietrichvarez.com/pages/about-dietrich-varez"
+      "url": "https://dietrichvarez.com/pages/about-dietrich-varez",
+      "category": "Native Hawaiian Art & Media"
     }
   ]
 }

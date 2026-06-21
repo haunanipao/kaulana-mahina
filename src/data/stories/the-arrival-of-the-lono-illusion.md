@@ -9,20 +9,24 @@
       "type": "image",
       "url": "https://www.herbkanehawaii.com/wp-content/uploads/2020/02/Herb-Kane_Cook-Entering-Kealakekua-Bay.jpg",
       "alt": "Cook entering Kealakekua Bay and greeted by Hawaiians, 17 January 1779 by Herb Kawainui Kane",
-      "caption": "Cook entering Kealakekua Bay and greeted by Hawaiians, 17 January 1779 by Herb Kawainui Kane"
+      "caption": "Cook entering Kealakekua Bay and greeted by Hawaiians, 17 January 1779 by Herb Kawainui Kane",
+      "align": "center",
+      "aspect": "landscape"
     },
     {
       "type": "image",
       "url": "https://www.herbkanehawaii.com/wp-content/uploads/2020/02/Herb-Kane_King-Kalaniopuu-Welcomes-Cook.jpg",
       "alt": "Kalaniʻōpuʻu visit Cook in Kealakekua Bay, 25 January 1779 by Herb Kawainui Kane",
-      "caption": "Kalaniʻōpuʻu visit Cook in Kealakekua Bay, 25 January 1779 by Herb Kawainui Kane"
+      "caption": "Kalaniʻōpuʻu visit Cook in Kealakekua Bay, 25 January 1779 by Herb Kawainui Kane",
+      "align": "bottom",
+      "aspect": "landscape"
     }
   ],
   "sources": [
-    { "label": "Kamakau, S. M. (1961). 'Ruling Chiefs of Hawaii'. Kamehameha Schools Press, chapter 17 XVII." },
-    { "label": "ʻIʻi, J. P. (1959). 'Fragments of Hawaiian History'. Bishop Museum Press." },
     {
-      "label": "Herb Kawainui Kane", "url": "https://www.herbkanehawaii.com"
+      "label": "Herb Kawainui Kane",
+      "url": "https://www.herbkanehawaii.com",
+      "category": "Native Hawaiian Art & Media"
     }
   ]
 }

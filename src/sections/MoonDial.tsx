@@ -136,7 +136,7 @@ export const MoonDial = () => {
       </div>
 
       {/* Moon Info Cards */}
-      <div className="flex justify-center w-full mt-10 md:mt-20">
+      {/* <div className="flex justify-center w-full mt-10 md:mt-20">
         <MoonInfoCards 
           moon={activeMoon} 
           moonriseTime={moonriseTime}
@@ -144,7 +144,7 @@ export const MoonDial = () => {
           location={location}
           onNavigate={handleMoonClick}
         />
-      </div>
+      </div> */}
     </section>
   );
 };

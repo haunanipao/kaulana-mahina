@@ -5,6 +5,7 @@ import { Navigation } from './components/Navigation';
 import { Background } from './components/Background';
 import { MoonDial } from './sections/MoonDial'; 
 import { About } from './sections/About';
+// import { Sources } from './sections/Sources';
 import { Contact } from './sections/Contact';
 import { Footer } from './sections/Footer';
 import { TooltipProvider } from './components/ui/tooltip';
@@ -21,6 +22,7 @@ export default function App() {
 
           <MoonDial />
           <About />
+          {/* <Sources /> */}
           <Contact />
 
         </main>
