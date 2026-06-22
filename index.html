@@ -1,58 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-  <!DOCTYPE html>
-  <html lang="en">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Kaulana Mahina | Hawaiian Lunar Calendar & Moon Phases</title>
+    <meta name="title" content="Kaulana Mahina | Hawaiian Lunar Calendar & Moon Phases" />
+    <meta name="description" content="Track traditional Hawaiian moon phases (Kaulana Mahina) by hemisphere. An interactive tool explaining lunar cycles, history, and seasonal astronomy." />
+    <meta name="keywords" content="Hawaiian Lunar Calendar, Kaulana Mahina, Positions of the Moon, Moon Phases, Astronomy, Natural World, Lunar Cycle" />
+    <meta name="author" content="Haunani Pao" />
 
-      <!-- Primary Meta Tags -->
-      <title>Kaulana Mahina | Hawaiian Lunar Calendar</title>
-      <meta name="title" content="Kaulana Mahina | Hawaiian Lunar Calendar" />
-      <meta name="description" content="Discover the Hawaiian lunar calendar called Kaulana Mahina. Track moon phases by hemisphere and view historical moments of time." />
-      <meta name="keywords" content="Hawaiian Lunar Calendar, Kaulana Mahina, Positions of the Moon, Moon Phases, Astronomy, Natural World, Lunar Cycle" />
-      <meta name="author" content="Haunani Pao" />
+    <link rel="canonical" href="https://kaulana-mahina.vercel.app/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
-      <!-- Open Graph / Facebook -->
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://kaulana-mahina.vercel.app/" />
-      <meta property="og:title" content="Kaulana Mahina | Hawaiian Lunar Calendar" />
-      <meta property="og:description" content="Discover the Hawaiian lunar calendar called Kaulana Mahina. Track moon phases by hemisphere and view historical moments of time." />
-      <meta property="og:image" content="https://kaulana-mahina.vercel.app/og-image.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kaulana-mahina.vercel.app/" />
+    <meta property="og:title" content="Kaulana Mahina | Hawaiian Lunar Calendar" />
+    <meta property="og:description" content="Discover the Hawaiian lunar calendar called Kaulana Mahina. Track moon phases by hemisphere and view historical moments of time." />
+    <meta property="og:image" content="https://kaulana-mahina.vercel.app/og-image.png" />
 
-      <!-- Bluesky -->
-      <meta property="bluesky:card" content="summary_large_image" />
-      <meta property="bluesky:url" content="https://kaulana-mahina.vercel.app/" />
-      <meta property="bluesky:title" content="Kaulana Mahina | Hawaiian Lunar Calendar" />
-      <meta property="bluesky:description" content="Discover the Hawaiian lunar calendar called Kaulana Mahina. Track moon phases by hemisphere and view historical moments of time." />
-      <meta property="bluesky:image" content="https://kaulana-mahina.vercel.app/og-image.png" />
+    <meta property="bluesky:card" content="summary_large_image" />
+    <meta property="bluesky:url" content="https://kaulana-mahina.vercel.app/" />
+    <meta property="bluesky:title" content="Kaulana Mahina | Hawaiian Lunar Calendar" />
+    <meta property="bluesky:description" content="Discover the Hawaiian lunar calendar called Kaulana Mahina. Track moon phases by hemisphere and view historical moments of time." />
+    <meta property="bluesky:image" content="https://kaulana-mahina.vercel.app/og-image.png" />
 
-      <!-- Twitter -->
-      <meta property="twitter:card" content="summary_large_image" />
-      <meta property="twitter:url" content="https://kaulana-mahina.vercel.app/" />
-      <meta property="twitter:title" content="Kaulana Mahina | Hawaiian Lunar Calendar" />
-      <meta property="twitter:description" content="Discover the Hawaiian lunar calendar called Kaulana Mahina. Track moon phases by hemisphere and view historical moments of time." />
-      <meta property="twitter:image" content="https://kaulana-mahina.vercel.app/og-image.png" />
+    <meta property="instagram:card" content="summary_large_image" />
+    <meta property="instagram:url" content="https://kaulana-mahina.vercel.app/" />
+    <meta property="instagram:title" content="Kaulana Mahina | Hawaiian Lunar Calendar" />
+    <meta property="instagram:description" content="Discover the Hawaiian lunar calendar called Kaulana Mahina. Track moon phases by hemisphere and view historical moments of time." />
+    <meta property="instagram:image" content="https://kaulana-mahina.vercel.app/og-image.png" />
 
-      <!-- Structured Data (JSON-LD) -->
-      <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          "name": "Kaulana Mahina",
-          "operatingSystem": "Web",
-          "applicationCategory": "EducationalApplication",
-          "description": "An interactive Hawaiian lunar calendar providing traditional moon phase information and historical context.",
-          "author": {
-            "@type": "Person",
-            "name": "Haunani Pao"
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://kaulana-mahina.vercel.app/#webapp",
+            "name": "Kaulana Mahina | Hawaiian Lunar Calendar & Moon Phases",
+            "operatingSystem": "Web",
+            "applicationCategory": "EducationalApplication",
+            "description": "An interactive Hawaiian lunar calendar providing traditional moon phase information, seasonal context, and historical tracking.",
+            "url": "https://kaulana-mahina.vercel.app/",
+            "author": {
+              "@type": "Person",
+              "name": "Haunani Pao",
+              "jobTitle": "Designer, Developer & Cultural Researcher 🦄",
+              "url": "https://haunanipao.vercel.app/",
+              "sameAs": [
+                "https://github.com/haunanipao",
+                "https://bsky.app/profile/haunani.bsky.social",
+                "https://www.linkedin.com/in/haunani/"
+              ]
+            },
+            "about": [
+              {
+                "@type": "Thing",
+                "name": "Lunar Calendar",
+                "sameAs": "https://www.timeanddate.com/moon/phases/"
+              },
+              {
+                "@type": "Thing",
+                "name": "Moon Phases",
+                "sameAs": "https://en.wikipedia.org/wiki/Lunar_phase"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://kaulana-mahina.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Kaulana Mahina?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Kaulana Mahina is the traditional Hawaiian lunar calendar used to track moon phase and in this website, connect Hawaiian historical moments of time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many moon phases are in the Hawaiian lunar calendar?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The Hawaiian lunar calendar tracks 30 distinct moon phases (days) divided into three 10-day periods known as 'anahulu: Ho'onui (growing bigger), Poepoe (round), and Hoʻēmi (decreasing)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the Hawaiian lunar calendar change by hemisphere?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "While the cultural naming conventions remain aligned, the visual orientation of moon phases flips between the Northern and Southern hemispheres. This application allows users to view lunar cycles from their respective hemispheres and local time zones for accurate local tracking."
+                }
+              }
+            ]
           }
-        }
-      </script>
-    </head>
-    <body>
-      <div id="root"></div>
-      <script type="module" src="/src/main.tsx"></script>
-    </body>
-  </html>
-  
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <header>
+        <h1><span lang="haw">Kaulana Mahina</span>: The Hawaiian Lunar Calendar</h1>
+      </header>
+      <main>
+        <section>
+          <h2>About the Hawaiian Lunar Calendar</h2>
+          <p>
+            <span lang="haw">Kaulana Mahina</span> tracks traditional Hawaiian moon phases by hemisphere. This application allows users to visually follow the lunar cycle, and stories of historical moments of time.
+          </p>
+        </section>
+        <noscript>
+          <p>Please enable JavaScript to interact with the full live moon tracking data features of this web application.</p>
+        </noscript>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

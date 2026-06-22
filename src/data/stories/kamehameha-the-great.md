@@ -88,7 +88,7 @@
 }
 ---
 
-In the winter months of 1758, in North Kohala on the island of Hawaii, an astronomical event happened.  It’s the Kokoiki, the “little blood” of light floating in the night sky over the Kapa’akai birthing stones. It’s on these stones where the main event happened for all to witness, a chiefess birthing of an infant. It is said, he who is born under the Kokoiki, is destined to rule all the islands as he will defeat all the chiefs of the islands. 
+In the winter months of 1758**, in North Kohala on the island of Hawaii, an astronomical event happened.  It’s the Kokoiki, the “little blood” of light floating in the night sky over the Kapa’akai birthing stones. It’s on these stones where the main event happened for all to witness, a chiefess birthing of an infant. It is said, he who is born under the Kokoiki, is destined to rule all the islands as he will defeat all the chiefs of the islands. 
 
 Kamehameha I was spirited away at birth and raised in secret due to a death decree by his great-uncle, Alapaʻi. The exile was short-lived, however; as he was protected by everyone, he was eventually brought into Alapaʻi’s court to live with his parents until his father, Keōua, passed away. Following a period of political tension between Alapaʻi and his paternal uncle, Kalaniʻōpuʻu, the young chief spent his youth under Kalaniʻōpuʻu's patronage. There, Kamehameha mastered traditional chiefly skills through a rigorous regimen of sports, games, and mock battles, honing the leadership and martial skills that would define his future.
 

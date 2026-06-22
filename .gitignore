@@ -18,7 +18,6 @@ data/contentData.tsx
 data/moonsInfo.ts
 src/sections/MoonJournal.tsx
 src/services/lunarSource.ts
-src/data/stories/*
 
 
 
