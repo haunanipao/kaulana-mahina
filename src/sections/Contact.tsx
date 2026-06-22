@@ -57,7 +57,7 @@ export const Contact = () => {
             Get in Touch
           </h2>
           <p className="text-white/70 font-body text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-            Have questions about the lunar cycles or want to collaborate?
+            What's on your mind?
           </p>
         </div>
 
