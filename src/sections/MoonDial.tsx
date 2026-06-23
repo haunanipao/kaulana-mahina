@@ -1,8 +1,16 @@
+/* ======================================================== */
+// MoonDial.tsx - the main section of the app that renders the interactive moon dial and related information. It integrates:
+// - MoonHeader: for date navigation and hemisphere toggling
+// - MoonLei: the circular arrangement of moon phases that users can interact with
+// - MoonHeart: the central display showing detailed info about the selected moon phase
+// - MoonInfoCards: Stories
+/* ======================================================== */
+
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react"; 
 import { MOON_DATA } from "../data/moons";
 import { calculateLunarIndex, getNearestDateForIndex } from "../utils/lunarMath";
-import { MoonHeader } from "../components/MoonHeader";
+import { MoonHeader } from "../components/MoonHeader2";
 import { MoonLei } from "../components/MoonLei";
 import { MoonHeart } from "../components/MoonHeart";
 import { MoonInfoCards } from '../components/MoonInfoCards';
