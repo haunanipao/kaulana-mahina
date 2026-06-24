@@ -88,7 +88,7 @@ export const MoonHeader = ({
             {isEditing ? (
               <div className="flex items-center gap-2">
                 <input
-                  type="text"
+                  type="url"
                   inputMode="numeric"
                   value={typeableDate}
                   onChange={(e) => setTypeableDate(e.target.value)}
