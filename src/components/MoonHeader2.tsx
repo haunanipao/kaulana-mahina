@@ -89,8 +89,6 @@ export const MoonHeader = ({
               <div className="flex items-center gap-2">
                 <input
                   type="text"
-                  inputMode="decimal"
-                  pattern="[0-9]*"
                   value={typeableDate}
                   onChange={(e) => setTypeableDate(e.target.value)}
                   onFocus={(e) => e.currentTarget.select()} // <-- INSTANTLY HIGHLIGHTS EVERYTHING
