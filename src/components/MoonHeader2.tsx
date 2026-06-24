@@ -89,14 +89,19 @@ export const MoonHeader = ({
               <div className="flex items-center gap-2">
                 <input
                   type="text"
+                  inputMode="decimal"
                   value={typeableDate}
                   onChange={(e) => setTypeableDate(e.target.value)}
                   onFocus={(e) => e.currentTarget.select()} // <-- INSTANTLY HIGHLIGHTS EVERYTHING
                   onKeyDown={(e) => e.key === 'Enter' && handleTypedSubmit()}
                   onBlur={handleTypedSubmit} // Saves automatically if they click away
                   autoFocus
+                  placeholder="MM/DD/YYYY" // Clear placeholder hints to match their typed style
                   className="bg-white/10 border border-white/20 text-white rounded-lg px-2 py-0.5 text-center text-sm md:text-base font-semibold focus:outline-none focus:border-[var(--color-accent-soft)]"
                 />
+                <button onClick={handleTypedSubmit} className="text-emerald-400 hover:scale-110 transition-transform">
+                  <Check size={20} />
+                </button>
               </div>
             ) : (
               <div 
@@ -104,7 +109,7 @@ export const MoonHeader = ({
                 onClick={() => setIsEditing(true)}
               >
                 {format(selectedDate, "d MMMM yyyy")}
-                <Edit3 size={14} className="opacity-40 group-hover:opacity-100 transition-opacity" />
+                <Edit3 size={20} className="opacity-60 group-hover:opacity-100 transition-opacity" />
               </div>
             )}
 
