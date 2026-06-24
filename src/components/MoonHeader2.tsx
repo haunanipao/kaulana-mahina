@@ -91,14 +91,12 @@ export const MoonHeader = ({
                   type="text"
                   value={typeableDate}
                   onChange={(e) => setTypeableDate(e.target.value)}
+                  onFocus={(e) => e.currentTarget.select()} // <-- INSTANTLY HIGHLIGHTS EVERYTHING
                   onKeyDown={(e) => e.key === 'Enter' && handleTypedSubmit()}
+                  onBlur={handleTypedSubmit} // Saves automatically if they click away
                   autoFocus
                   className="bg-white/10 border border-white/20 text-white rounded-lg px-2 py-0.5 text-center text-sm md:text-base font-semibold focus:outline-none focus:border-[var(--color-accent-soft)]"
-                  placeholder="e.g., 1 December 1758"
                 />
-                <button onClick={handleTypedSubmit} className="text-emerald-400 hover:scale-110 transition-transform">
-                  <Check size={18} />
-                </button>
               </div>
             ) : (
               <div 
