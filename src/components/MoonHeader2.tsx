@@ -56,7 +56,7 @@ export const MoonHeader = ({
   };
 
   return (
-    <div className="relative z-30 flex flex-col items-center w-full max-w-7xl mb-8 px-6 pt-10 md:pt-10 gap-4 md:gap-6 transition-all">
+    <div className="relative z-30 flex flex-col items-center w-full max-w-7xl mb-0 px-6 pt-10 md:pt-10 gap-4 md:gap-6 transition-all">
 
       <div className="flex flex-col md:flex-row items-stretch w-full max-w-4xl gap-4 md:gap-6">
         
@@ -91,7 +91,7 @@ export const MoonHeader = ({
                   type="text"
                   value={typeableDate}
                   onChange={(e) => setTypeableDate(e.target.value)}
-                  onFocus={(e) => e.currentTarget.select()} // <-- INSTANTLY HIGHLIGHTS EVERYTHING
+                  onFocus={(e) => e.currentTarget.select()} // <-- HIGHLIGHTS EVERYTHING
                   onKeyDown={(e) => e.key === 'Enter' && handleTypedSubmit()}
                   onBlur={handleTypedSubmit} // Saves automatically if they click away
                   autoFocus

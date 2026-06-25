@@ -42,6 +42,13 @@
 }
 ---
 
+The Hawaiians discovered Hawaii, a place that mostly had birds and fish and turtles and plants.  They came in a group of canoes filled with people following where the navigator tells them, seeking out a new life with room to grow.  They would have brought everything they needed to plant roots, like the food and animals that they use in daily life.
 
-Who discovered Hawai'i is pretty simple, it was the Hawaiians.  The landed in Waipio valley.  But let's step back that like people from the Pacific region, the migration started in 
+The Navigator made the journey by following the celestial pathway of stars, supported by other natural things such as ocean currents, wave patterns and storytelling to remember the sign posts.  The navigator would know the season and the month, and the day of the month though the moon calendar. 
+
+The community that came with the Navigator would be artisans that build and make things, with families, with food and water.  The landed in Waipio valley and began human beginnings in a place after, exploring other islands.  
+
+And this wasn't as singular event. Most likely there was many migratory journeys between the island south of the equator, marquesas and tahiti. 
+
+I don't think society would make actions that could reduce their survival, so I am not sure the strict kapu system would be 
 
