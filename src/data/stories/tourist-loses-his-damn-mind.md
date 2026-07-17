@@ -7,14 +7,46 @@
   "heroMedia": [
     {
       "type": "image",
-      "url": "https://dietrichvarez.com/cdn/shop/files/MA21_Honu_ea_1024x1024@2x.jpg?v=17226367070",
+      "url": "https://www.marinemammalcenter.org/storage/app/uploads/public/6ad/d70/1ad/thumb__1600_0_0_0_crop.jpg",
+      "alt": "2 Hawaiian Monk Seals laying the beach.",
+      "caption": "2 Hawaiian Monk Seals laying the beach.  Cute AF.",
+      "align": "center",
+      "aspect": "landscape"
+    },
+    {
+      "type": "image",
+      "url": "https://cdn.hawaiiguide.io/cdn-cgi/image/width=1600,quality=85,format=auto/all-stock/honu-nesting-turtle-hawaii.jpg",
       "alt": "Alt Text",
-      "caption": "landscape example",
+      "caption": "The Hawaiian Green Turtle by Shane Myers Photography/Shutterstock",
+      "align": "center",
+      "aspect": "landscape"
+    },
+    {
+      "type": "image",
+      "url": "https://www.allaboutbirds.org/news/wp-content/uploads/2018/06/Iiwi-Denny-1280x1036.jpg",
+      "alt": "Alt Text",
+      "caption": "An Iiwi on an ohia tree that is a major food source for this bird. Photo by Jim Denny. ",
       "align": "center",
       "aspect": "landscape"
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "label": "Monk Seal",
+      "url": "https://www.marinemammalcenter.org/science-conservation/conservation/hawaiian-monk-seal-conservation/",
+      "category": "Native Species"
+    },
+    {
+      "label": "Green Sea Turtle (Honu)",
+      "url": "https://reptilesmagazine.com/man-on-vacation-in-hawaii-fined-1500-for-harassing-sea-turtle-and-touching-monk-seal/?srsltid=AfmBOopo8n9kra09T_DsbEct0XOCShLXC3GUpjDMR3IZMv8TujOwYfQa",
+      "category": "Native Species"
+    },
+    {
+      "label": "Iiwi",
+      "url": "https://www.allaboutbirds.org/news/keeping-hope-alive-for-hawaiis-iiwi/",
+      "category": "Native Species"
+    }
+  ]
 }
 ---
 

@@ -7,6 +7,14 @@
   "heroMedia": [
     {
       "type": "image",
+      "url": "https://www.herbkanehawaii.com/wp-content/uploads/2020/02/Herb-Kane_Young-King-Kamehameha-300x300.jpg",
+      "alt": "A painting of a Young Kamehameha the Great by Brook Kapūkuniahi Parker from Hawaiian at Art dot org",
+      "caption": "Young Kamehameha the Great by Brook Kapūkuniahi Parker",
+      "align": "center",
+      "aspect": "square"
+    },
+    {
+      "type": "image",
       "url": "https://eknb7fhjwcs.exactdn.com/wp-content/uploads/2023/04/King-Kamehameha-I-Young.png",
       "alt": "A painting of a Young Kamehameha the Great by Brook Kapūkuniahi Parker from Hawaiian at Art dot org",
       "caption": "Young Kamehameha the Great by Brook Kapūkuniahi Parker",
@@ -29,6 +37,15 @@
       "align": "center",
       "aspect": "landscape"
     },
+    
+    {
+      "type": "image",
+      "url": "https://www.herbkanehawaii.com/wp-content/uploads/2020/02/Herb-Kane_Council-of-Chiefs.jpg",
+      "alt": "Elder Kamehameha at Kamakahonu by Herb Kawainui Kāng",
+      "caption": "Council of Chiefs by Herb Kawainui Kāne",
+      "align": "center",
+      "aspect": "landscape"
+    },
     {
       "type": "image",
       "url": "https://www.herbkanehawaii.com/wp-content/uploads/2020/02/Herb-Kane_Kamehameha-at-Kamakahonu.jpg",
@@ -40,7 +57,7 @@
   ],
   "sources": [
     {
-      "label": "Kūāhewa, Images of Old Hawaiʻi.",
+      "label": "Kūāhewa, Images of Old Hawaiʻi by Peter T Young, October 15, 2025",
       "url": "https://imagesofoldhawaii.com/kuahewa/",
       "category": "Digital Archives & Records"
     },
@@ -61,12 +78,12 @@
     },
     {
       "label": "Ruling Chiefs of Hawaii, S.M. Kamakau, Kamehameha Schools Press, 1961",
-      "url": "",
+      "url": "https://www.nativebookshawaii.org/products/ruling-chiefs-of-hawaii-hc",
       "category": "Books"
     },
     {
       "label": "Hawaiian Antiquities, David Malo, Bishop Museum, 1951",
-      "url": "",
+      "url": "https://www.nativebookshawaii.org/products/hawaiian-antiquities?_pos=1&_sid=00393b8d8&_ss=r",
       "category": "Books"
     },
     {

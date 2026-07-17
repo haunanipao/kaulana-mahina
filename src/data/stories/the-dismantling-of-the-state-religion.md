@@ -12,11 +12,15 @@
       "caption": ""
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "label": "50 years ago, in 1976, these Hawaiian activists landed on Kahoʻolawe to end military bombing",
+      "url": "https://www.hawaiipublicradio.org/local-news/2026-01-09/50-years-ago-hawaiian-activists-landed-kahoolawe-end-military-bombing",
+      "category": "Contemporary Analysis & News"
+    }
+  ]
 }
 ---
-
-
 
 Months after Kamehameha's death, the temporary mourning period had ended, and the kingdom moved back into strict Kapu protocols. Kaʻahumanu, having solidified her allies—including the Liholiho's mother, Keōpūolani and High Priest Hewahewa—chose this moment to strike permanently. Because the Kapu had been reinstated, breaking it now was a deliberate, revolutionary act to dismantle the state's religion.
 

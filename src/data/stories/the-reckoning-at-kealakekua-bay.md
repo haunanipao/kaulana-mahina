@@ -12,11 +12,29 @@
       "caption": "The Death of Captain James Cook, 14 February, 1779 by artist Herb Kawainui Kāne",
       "align": "center",
       "aspect": "landscape"
+    },
+    {
+      "type": "image",
+      "url": "https://media.newyorker.com/photos/66034cf79870470e94d08550/master/w_2240,c_limit/r44047.jpg",
+      "alt": "How Captain James Cook Got Away with Murder, New Yorker, April 2024",
+      "caption": "How Captain James Cook Got Away with Murder, New Yorker, April 2024",
+      "align": "center",
+      "aspect": "square"
     }
   ],
   "sources": [
     {
-      "label": "Image by Herb Kawainui Kāne",
+      "label": "How to kill a god: the myth of Captain Cook shows how the heroes of empire will fall",
+      "url": "https://www.theguardian.com/news/2022/jan/18/how-to-kill-a-god-captain-cook-myth-shows-how-heroes-of-empire-will-fall",
+      "category": "Contemporary Analysis & News"
+    },
+    {
+      "label": "How Captain James Cook Got Away with Murder",
+      "url": "https://www.newyorker.com/magazine/2024/04/08/how-captain-james-cook-got-away-with-murder",
+      "category": "Contemporary Analysis & News"
+    },
+    {
+      "label": "Herb Kawainui Kāne",
       "url": "https://www.herbkanehawaii.com",
       "category": "Native Hawaiian Art & Media"
     }

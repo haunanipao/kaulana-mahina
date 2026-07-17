@@ -1,7 +1,7 @@
 ---
 {
   "slug": "the-repatriation-of-kalaniopuus-regalia",
-  "title": "TThe Repatriation of Kalaniʻōpuʻu’s Regalia",
+  "title": "The Repatriation of Kalaniʻōpuʻu’s Regalia",
   "eventDate": "26 January 1779",
   "abstract": "Kalaniʻōpuʻu made a historic gesture of diplomacy by gifting his feathered cloak and helmet to Captain Cook. Now Aotearoa made a historic gesture of Aloha to Hawai'i",
   "heroMedia": [
@@ -12,9 +12,28 @@
       "caption": "Kalaniʻōpuʻu’s Regalia, repatriated to Hawaiʻi in 2020.",
       "align": "center",
       "aspect": "landscape"
+    },
+    {
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=RdrTisWU6_Y",
+      "thumbnail": "",
+      "align": "top",
+      "alt": "Alt Text",
+      "caption": "The return of Kalaniʻōpuʻuʻs treasured cloak & helmet is a historic event that captured the attention of millions of people around the world. The Office of Hawaiian Affairs shares this inspirational story in a 25-minute documentary film called Nā Hulu Lehua The Royal Cloak & Helmet of Kalaniʻōpuʻu."
     }
   ],
-  "sources": []
+  "sources": [
+   {
+      "label": "Kalani‘ōpu‘u’s gift to Captain Cook repatriated: a sacred cloak returns home",
+      "url": "https://blog.tepapa.govt.nz/2020/07/10/kalaniopuus-gift-to-cook-a-sacred-cloak-and-its-history-of-display/",
+      "category": ""
+    },
+    {
+      "label": "Kalani‘ōpu‘u from Old Hawai'i",
+      "url": "https://imagesofoldhawaii.com/kalani%CA%BBopu%CA%BBu/",
+      "category": ""
+    }  
+  ]
 }
 ---
 

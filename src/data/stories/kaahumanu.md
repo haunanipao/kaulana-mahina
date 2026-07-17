@@ -40,7 +40,7 @@
   ],
   "sources": [
     {
-      "label": "Art by Herb Kawainui Kāne",
+      "label": "Herb Kawainui Kāne",
       "url": "https://www.herbkanehawaii.com/",
       "category": "Native Hawaiian Art & Media"
     },
@@ -50,14 +50,13 @@
       "category": "Contemporary Analysis & News"
     },
     {
-      "label": "Wikipedia",
+      "label": "Kaʻahumanu",
       "url": "https://en.wikipedia.org/wiki/Ka%CA%BBahumanu",
-      "category": "Digital Archives & Records"
+      "category": "Wikipedia"
     }
   ]
 }
 ---
-
 
 The Architect of a New Kingdom: The Long Game of Queen Kaʻahumanu
 History often remembers Queen Kaʻahumanu for what she did after the death of King Kamehameha the Great. Yet, her rise to absolute power was not a sudden stroke of luck; it was a decades-long masterclass in political patience, acute observation, and calculated survival.

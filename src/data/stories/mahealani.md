@@ -12,10 +12,16 @@
       "caption": ""
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "label": "50 years ago, in 1976, these Hawaiian activists landed on Kahoʻolawe to end military bombing",
+      "url": "https://www.hawaiipublicradio.org/local-news/2026-01-09/50-years-ago-hawaiian-activists-landed-kahoolawe-end-military-bombing",
+      "category": "Contemporary Analysis & News"
+    }
+  ]
 }
 ---
 
+‘o nā hōkū nō nā kiu o ka lani. 
 
-
-TBD
+—“The stars are the eyes of heaven.”

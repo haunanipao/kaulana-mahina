@@ -64,7 +64,10 @@ export const MoonDial = () => {
   const activeMoon = MOON_DATA.find((m) => m.id === activeMoonId) || MOON_DATA[0];
 
   const handleMoonClick = (id: number) => {
-    // Synchronize the date when a moon is clicked on the dial
+    // Set the active moon ID directly so PREV/NEXT always lands on the correct story,
+    // regardless of what the lunar engine computes for the synced date.
+    setActiveMoonId(id);
+    // Also synchronize the date so the rest of the UI (dial, times) stays in sync.
     const newDate = getNearestDateForIndex(id, selectedDate);
     setSelectedDate(newDate);
   };

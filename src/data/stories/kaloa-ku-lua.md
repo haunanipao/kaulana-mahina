@@ -1,7 +1,7 @@
 ---
 {
   "slug": "kaloa-ku-lua",
-  "title": "K\\u0101loa K\\u016B Lua",
+  "title": "Kuloa Ku Lua",
   "eventDate": "''",
   "abstract": "''",
   "heroMedia": [
@@ -12,7 +12,13 @@
       "caption": ""
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "label": "50 years ago, in 1976, these Hawaiian activists landed on Kahoʻolawe to end military bombing",
+      "url": "https://www.hawaiipublicradio.org/local-news/2026-01-09/50-years-ago-hawaiian-activists-landed-kahoolawe-end-military-bombing",
+      "category": "Contemporary Analysis & News"
+    }
+  ]
 }
 ---
 

@@ -10,7 +10,7 @@
       "url": "https://img.olympics.com/images/image/private/t_16-9_760/f_auto/primary/uqgvixsw3ngx7cfzsebe",
       "alt": "Duke Kahanamoku smiling at the olympics while two men smile at him.",
       "caption": "1920 Antwerp,Belgium 100-meter freestyle gold medalist - Duke Kahanamoku won medals at 4 olympics.",
-      "align": "center",
+      "align": "top",
       "aspect": "landscape"
     },
     {
@@ -18,15 +18,15 @@
       "url": "https://static01.nyt.com/images/2015/08/25/sports/duke-web3/duke-web3-superJumbo-v2.jpg",
       "alt": "Duke Kahanamoku",
       "caption": "Handsome Duke Kananamoku",
-      "align": "center",
+      "align": "top",
       "aspect": "landscape"
     },
     {
       "type": "image",
       "url": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2024/07/1200/675/MTAW-duke-statue-fire-7-24-GettyImages-625224352.jpg?ve=1&tl=1",
       "alt": " Duke Kahanamoku Statue located on Kūhiō Beach in Waikīkī..",
-      "caption": " Duke Kahanamoku Statue located on Kūhiō Beach in Waikīkī.",
-      "align": "center",
+      "caption": "See how much people love the Duke Kahanamoku Statue located on Kūhiō Beach in Waikīkī.",
+      "align": "top",
       "aspect": "landscape"
     },
     {
@@ -42,7 +42,7 @@
       "url": "https://cdn.artcld.com/img/w_1920,h_1920,c_fit/9a6twft6u2gsf7tq936v.jpg",
       "alt": "Surfrider, Duke Kahanamoku by Charles W. Bartlet ",
       "caption": "Surfrider, Duke Kahanamoku by Charles W. Bartlett",
-      "align": "center",
+      "align": "top",
       "aspect": "landscape"
     },
     {
@@ -71,9 +71,9 @@
       "category": "Contemporary Analysis & News"
     },
     {
-      "label": "Wikipedia",
+      "label": "Duke Kahanamoku",
       "url": "https://en.wikipedia.org/wiki/Duke_Kahanamoku",
-      "category": "Digital Archives & Records"
+      "category": "Wikipedia"
     }
   ]
 }

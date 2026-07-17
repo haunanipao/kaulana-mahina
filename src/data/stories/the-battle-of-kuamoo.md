@@ -1,7 +1,7 @@
 ---
 {
   "slug": "the-battle-of-kuamoo",
-  "title": "The Battle of Kuamoʻoo",
+  "title": "The Battle of Kuamoʻo",
   "eventDate": "20 December 1819",
   "abstract": "A defining conflict between traditionalists and forces loyal to Liholiho, Kamehameha II, over the abandonment of the kapu societal system and traditional Hawaiian religion.",
   "heroMedia": [

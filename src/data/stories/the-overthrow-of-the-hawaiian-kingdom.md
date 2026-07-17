@@ -27,6 +27,13 @@
       "caption": "The Kūʻē Petitions of 1897 with 21,269 signatures to protest against annexation of Hawai'i to the USA."
     },
     {
+      "type": "image",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Map_PMNM_2016.jpg",
+      "align": "center",
+      "alt": "The Hawaiian Archipelago",
+      "caption": "This is the Hawaiian Archipelago that the US took over from the Kingdom of Hawaii in 1893."
+    },
+    {
       "type": "video",
       "url": "https://www.youtube.com/watch?v=C2bjjwv4134",
       "align": "top",
@@ -50,9 +57,9 @@
       "category": "Indigenous Histories & Literature"
     },
     {
-      "label": "Wikipedia Page",
+      "label": "Overthrow of the Hawaiian Kingdom",
       "url": "https://en.wikipedia.org/wiki/Overthrow_of_the_Hawaiian_Kingdom",
-      "category": "Digital Archives & Records"
+      "category": "Wikipedia"
     }
   ]
 }

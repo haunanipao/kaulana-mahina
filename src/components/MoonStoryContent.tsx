@@ -24,7 +24,7 @@ export const MoonStoryContent = ({ history }: MoonStoryContentProps) => {
           </div>
 
           <p className="text-white/90 text-xl md:text-2xl font-body font-light leading-relaxed italic border-l-2 border-white/20 pl-[25px] my-[20px]">
-            {history.abstract || "A journey through the historic nights of the Hawaiian lunar cycle."}
+            {history.abstract || "A journey through the historic nights of the Hawaiian lunar cycle. ‘O nā hōkū nō nā kiu o ka lani. —“The stars are the eyes of heaven.”"}
           </p>
       </div>
 
@@ -47,6 +47,7 @@ export const MoonStoryContent = ({ history }: MoonStoryContentProps) => {
               </div>
 
               <aside className="lg:w-[35%] flex flex-col gap-[40px]">
+                
                 <div className="sticky top-[100px] flex flex-col gap-[30px]">
                   {history.sources && history.sources.length > 0 ? (
                     <div className="flex flex-col gap-[25px] p-[30px] rounded-2xl bg-white/5 border border-white/5 backdrop-blur-sm">
@@ -85,14 +86,20 @@ export const MoonStoryContent = ({ history }: MoonStoryContentProps) => {
                       ))}
                     </div>
                   ) : (
-                    <div className="h-[250px] rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center relative overflow-hidden">
-                       <div className="absolute inset-0 tapa-dots opacity-20" />
+                    <div className="h-[250px] rounded-2xl border border-white/10 bg-white/[0.02] flex items-center justify-center relative overflow-hidden">
+                       <div className="absolute inset-0 opacity-20" />
                        <span className="text-[20px] text-white/20 uppercase tracking-[0.5em] text-center px-[40px] font-body leading-relaxed">
-                           Research Citations
+                           Source Citations
                        </span>
                     </div>
                   )}
                 </div>
+                <div className="h-[250px] rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center relative overflow-hidden mt-15 padding-[30px]">
+                       <div className="absolute inset-0 opacity-20"/>
+                       <span className="text-[12px] uppercase tracking-[0.5em] text-left px-[40px] font-body text-primary leading-relaxed">
+                           Mo'olelo are told with care and respect. Based on facts, history, scholarship, and opinion with the goal of sharing perspectives and insights.💜
+                       </span>
+                    </div>
               </aside>
             </div>
           </motion.div>
