@@ -1,7 +1,8 @@
 // MoonHeart.tsx
 // This component displays the heart of the moon dial, showing the active moon's image and details.
 
-import React from "react";
+import React, { useState } from "react";
+import { Link as LinkIcon } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { HawaiianTerm } from "./HawaiianTerm";
 import { formatTime } from "../utils/timeUtils";
@@ -33,6 +34,14 @@ export const MoonHeart = ({
 }: MoonHeartProps) => {
   const displayRise = formatTime(moonriseTime);
   const displaySet = formatTime(moonsetTime);
+
+  const [copied, setCopied] = useState(false);
+
+  const handleShare = () => {
+    navigator.clipboard.writeText(window.location.href);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   // Strip redundant moon name from the start of the description
   const cleanTraditional = activeMoon.traditional
@@ -160,6 +169,19 @@ export const MoonHeart = ({
                 {displaySet}
               </motion.span>
             </div>
+          </div>
+
+          <div className="flex justify-center w-full pb-2">
+            <button
+              onClick={handleShare}
+              className="flex items-center gap-2 px-3 py-1.5 rounded-full text-[var(--color-accent-soft)] hover:bg-white/10 transition-colors active:scale-95 border border-transparent hover:border-white/10 cursor-pointer"
+              title="Copy share link"
+            >
+              <LinkIcon size={14} />
+              <span className="text-[10px] uppercase tracking-[0.2em] font-bold mt-0.5">
+                {copied ? "Copied!" : "Share"}
+              </span>
+            </button>
           </div>
         </div>
       </div>

@@ -17,9 +17,21 @@ import { MoonInfoCards } from '../components/MoonInfoCards';
 import { useLunarEngine } from "../hooks/useLunarEngine";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { addDays, subDays } from "date-fns";
+import { useSearchParams } from "react-router";
 
 export const MoonDial = () => {
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [selectedDate, setSelectedDate] = useState<Date>(() => {
+    const dateParam = searchParams.get("date");
+    if (dateParam) {
+      const [year, month, day] = dateParam.split("-").map(Number);
+      if (year && month && day) {
+        return new Date(year, month - 1, day);
+      }
+    }
+    return new Date();
+  });
+  
   const { index, isDetectedSouthern, location, moonriseTime, moonsetTime } = useLunarEngine(selectedDate);
   const [isSouthernHemisphere, setIsSouthernHemisphere] = useState(false);
   const [activeMoonId, setActiveMoonId] = useState<number>(1);
@@ -37,6 +49,18 @@ export const MoonDial = () => {
       setIsSouthernHemisphere(isDetectedSouthern);
     }
   }, [isDetectedSouthern]);
+
+  // Sync selectedDate to URL
+  useEffect(() => {
+    const year = selectedDate.getFullYear();
+    const month = String(selectedDate.getMonth() + 1).padStart(2, '0');
+    const day = String(selectedDate.getDate()).padStart(2, '0');
+    const formattedDate = `${year}-${month}-${day}`;
+    
+    if (searchParams.get("date") !== formattedDate) {
+      setSearchParams({ date: formattedDate }, { replace: true });
+    }
+  }, [selectedDate, searchParams, setSearchParams]);
 
   const [windowWidth, setWindowWidth] = useState(
     typeof window !== "undefined" ? window.innerWidth : 1200
