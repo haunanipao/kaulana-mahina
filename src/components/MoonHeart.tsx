@@ -62,10 +62,10 @@ export const MoonHeart = ({
   );
 
   return (
-    <div className="absolute z-5 flex flex-col items-center justify-center text-center w-[340px] h-[340px] sm:w-[380px] sm:h-[380px] md:w-[450px] md:h-[450px] p-6 md:p-10 rounded-full border border-white/10 bg-black/30 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
+    <div className="absolute z-5 flex flex-col items-center justify-center text-center w-[360px] h-[360px] sm:w-[380px] sm:h-[380px] md:w-[450px] md:h-[450px] p-6 md:p-10 rounded-full border border-white/10 bg-black/30 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
       
       {/* 1. ANIMATED MOON & NAME (INSTANT UPDATE) */}
-      <div className="relative h-[240px] sm:h-[280px] md:h-[300px] flex items-center justify-center">
+      <div className="relative flex-1 w-full flex items-center justify-center pt-[10px]">
         <AnimatePresence mode="wait">
           <motion.div
             key={`${activeMoon.id}-${isSouthernHemisphere}`}
@@ -85,11 +85,11 @@ export const MoonHeart = ({
                 <img
                   src={activeMoon.image}
                   alt={activeMoon.name}
-                  className={`w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 object-cover transition-transform duration-300 group-hover:scale-105
+                  className={`w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] md:w-[240px] md:h-[240px] object-cover transition-transform duration-300 group-hover:scale-105
                     ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`} 
                 />
                 
-                <div className="flex flex-col mt-8 gap-2 md:gap-3">
+                <div className="flex flex-col mt-[20px] gap-[10px]">
                   <span className="text-[var(--color-accent-soft)] text-xs sm:text-sm md:text-base font-body font-bold uppercase tracking-[0.5em]">
                     Moon {activeMoon.id} of 30 <br /> 
                     {activeMoon.anahulu}
@@ -106,16 +106,16 @@ export const MoonHeart = ({
         
       {/* 2. STABLE CELESTIAL TIMING (ASYNC UPDATE) */}
       <div className="flex flex-col items-center pointer-events-auto w-full">
-        <div className="mt-8 md:mt-10 flex flex-col items-center border-t border-white/10 pt-8 gap-8 w-full">
+        <div className="mt-[20px] flex flex-col items-center border-t border-white/10 pt-[20px] gap-[20px] w-full">
           {location && (
             <div className="text-[11px] md:text-xs uppercase tracking-[0.6em] text-white/60 font-body font-bold text-center px-4 leading-loose whitespace-nowrap">
               {location.city}{location.country ? `, ${location.country}` : ""}
             </div>
           )}
 
-          <div className="flex items-center justify-center gap-6 md:gap-16 w-full">
-            <div className="flex flex-col items-center gap-3">
-              <div className="flex items-center gap-3">
+          <div className="flex items-center justify-center gap-[30px] md:gap-[50px] w-full">
+            <div className="flex flex-col items-center gap-[10px]">
+              <div className="flex items-center gap-[10px]">
                 <div 
                   className="w-5 h-5 md:w-6 md:h-6 bg-[var(--color-accent-soft)]/80"
                   style={{ 
@@ -141,10 +141,10 @@ export const MoonHeart = ({
               </motion.span>
             </div>
             
-            <div className="w-px h-16 bg-white/10" />
+            <div className="w-px h-[50px] bg-white/10" />
 
-            <div className="flex flex-col items-center gap-3">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-col items-center gap-[10px]">
+              <div className="flex items-center gap-[10px]">
                 <span className="text-[11px] uppercase tracking-[0.3em] text-white/40 font-bold">Set</span>
                 <div 
                   className="w-5 h-5 md:w-6 md:h-6 bg-[var(--color-accent-soft)]/80"
@@ -171,7 +171,7 @@ export const MoonHeart = ({
             </div>
           </div>
 
-          <div className="flex justify-center w-full pb-2">
+          <div className="flex justify-center w-full pt-[5px] pb-[10px]">
             <button
               onClick={handleShare}
               className="flex items-center gap-2 px-3 py-1.5 rounded-full text-[var(--color-accent-soft)] hover:bg-white/10 transition-colors active:scale-95 border border-transparent hover:border-white/10 cursor-pointer"

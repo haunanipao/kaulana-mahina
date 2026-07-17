@@ -113,14 +113,14 @@ export const MoonDial = () => {
       </div>
 
       {/* Main Content Area */}
-      <div className={`relative flex flex-col items-center w-full ${isMobile ? 'gap-12 mt-12' : 'justify-center'}`}>
+      <div className={`relative flex flex-col items-center w-full ${isMobile ? 'gap-[50px] mt-[80px]' : 'justify-center'}`}>
         
         {/* The Heart of the Moon (Always centered/visible) */}
         <motion.div 
           className="relative flex items-center justify-center" 
           style={{ 
             width: isMobile ? '100%' : dynamicRadius * 2.2, 
-            height: isMobile ? 340 : dynamicRadius * 2.2 
+            height: isMobile ? 360 : dynamicRadius * 2.2 
           }}
           // Swipe Gestures for Mobile
           drag={isMobile ? "x" : false}
