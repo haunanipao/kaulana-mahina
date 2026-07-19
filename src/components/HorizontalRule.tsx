@@ -55,7 +55,7 @@ export const HorizontalRule: React.FC<HorizontalRuleProps> = ({
   height = 'h-10 md:h-16',
   my = 'my-10 md:my-20',
 }) => {
-  const isLineVariant = ['stars', 'stars2'].includes(variant) && !customSrc;
+  const isLineVariant = ['stars', 'stars2','diamond'].includes(variant) && !customSrc;
   const imgSrc = customSrc || variantMap[variant];
 
   // This filter turns the white SVG into the project's soft pink accent color
