@@ -2,7 +2,7 @@
 // This component displays the heart of the moon dial, showing the active moon's image and details.
 
 import React, { useState } from "react";
-import { Link as LinkIcon } from "lucide-react";
+import { Share2 } from "lucide-react"; // Swapped out generic Link icon for modern system share indicator
 import { motion, AnimatePresence } from "motion/react";
 import { HawaiianTerm } from "./HawaiianTerm";
 import { formatTime } from "../utils/timeUtils";
@@ -15,6 +15,7 @@ interface MoonHeartProps {
     name: string;
     image: string;
     anahulu: string;
+    traditional: string; // Added to interface to satisfy cleanTraditional typing context safely
   };
   isSouthernHemisphere: boolean;
   location: {
@@ -37,10 +38,32 @@ export const MoonHeart = ({
 
   const [copied, setCopied] = useState(false);
 
-  const handleShare = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleShare = async () => {
+    const shareData = {
+      title: "Kaulana Mahina",
+      text: `Check out tonight's Hawaiian Moon Phase: ${activeMoon.name}! 🌑`,
+      url: window.location.href,
+    };
+
+    // 1. Mobile & Supported Systems Sheet Layer 
+    if (typeof window !== "undefined" && navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (error) {
+        // Soft catch: execution returns safely if the user manually dismisses or cancels the platform window
+        console.log("Native web share cancelled or failed:", error);
+      }
+    } 
+    // 2. Desktop Universal Fallback
+    else {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      } catch (error) {
+        console.error("Desktop clipboard action fallback failure:", error);
+      }
+    }
   };
 
   // Strip redundant moon name from the start of the description
@@ -175,9 +198,9 @@ export const MoonHeart = ({
             <button
               onClick={handleShare}
               className="flex items-center gap-2 px-3 py-1.5 rounded-full text-[var(--color-accent-soft)] hover:bg-white/10 transition-colors active:scale-95 border border-transparent hover:border-white/10 cursor-pointer"
-              title="Copy share link"
+              title="Share current moon phase"
             >
-              <LinkIcon size={14} />
+              <Share2 size={14} />
               <span className="text-[10px] uppercase tracking-[0.2em] font-bold mt-0.5">
                 {copied ? "Copied!" : "Share"}
               </span>
