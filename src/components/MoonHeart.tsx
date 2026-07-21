@@ -113,7 +113,7 @@ export const MoonHeart = ({
                 />
                 
                 <div className="flex flex-col mt-[20px] gap-[10px]">
-                  <span className="text-[var(--color-accent-soft)] text-xs sm:text-sm md:text-base font-body font-bold uppercase tracking-[0.5em]">
+                  <span className="text-[var(--color-accent-soft)] text-xs sm:text-sm md:text-xs font-body font-bold uppercase tracking-[0.5em]">
                     Moon {activeMoon.id} of 30 <br /> 
                     {activeMoon.anahulu}
                   </span>
