@@ -26,7 +26,8 @@ export const MoonDial = () => {
     if (dateParam) {
       const [year, month, day] = dateParam.split("-").map(Number);
       if (year && month && day) {
-        return new Date(year, month - 1, day);
+        // Initialize at Noon (12:00 PM) so we don't accidentally trigger the 12 AM - 6 AM Midnight Shield.
+        return new Date(year, month - 1, day, 12, 0, 0);
       }
     }
     return new Date();
