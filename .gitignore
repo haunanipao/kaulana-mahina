@@ -20,4 +20,6 @@ src/sections/MoonJournal.tsx
 src/services/lunarSource.ts
 
 
-
+# Temp and scratch files
+scratch.js
+scratch/

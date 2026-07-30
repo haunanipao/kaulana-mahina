@@ -16,7 +16,9 @@ export interface LunarLocationData {
 
 export const fetchMoonData = async (date?: Date): Promise<LunarLocationData> => {
   const apiKey = import.meta.env.VITE_IPGEOLOCATION_API_KEY;
-  const dateStr = date ? date.toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
+  const targetDate = date || new Date();
+  const pad = (n: number) => n.toString().padStart(2, '0');
+  const dateStr = `${targetDate.getFullYear()}-${pad(targetDate.getMonth() + 1)}-${pad(targetDate.getDate())}`;
   const CACHE_KEY = `lunar_data_${dateStr}`;
   const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours
 
