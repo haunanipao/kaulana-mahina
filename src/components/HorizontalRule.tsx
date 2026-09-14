@@ -30,12 +30,9 @@ interface HorizontalRuleProps {
 
 const variantMap: Record<HRVariant, string> = {
   arrows: hrArrows,
-  stars: hrStars,
-  stars2: hrStars2,
-  sparkle: hrSparkle,
   diamond: hrDiamond,
   starburst: hrStarburst,
-  moons: hrMoons,
+
 };
 
 /**
