@@ -2,17 +2,14 @@ import React from 'react';
 
 // Import assets
 import hrArrows from '../assets/hr-arrows-space.svg';
-import hrStars from '../assets/hr-stars.svg';
-import hrStars2 from '../assets/hr-stars2.svg';
-import hrSparkle from '../assets/hr-sparkle.svg';
 import hrDiamond from '../assets/hr-diamond.svg';
 import hrStarburst from '../assets/hr-starburst.svg';
-import hrMoons from '../assets/hr-moons.svg';
+
 
 /**
  * Available variants for the HorizontalRule component.
  */
-export type HRVariant = 'arrows' | 'stars' | 'stars2' | 'sparkle' | 'diamond' | 'starburst' | 'moons';
+export type HRVariant = 'arrows' | 'diamond' | 'starburst';
 
 interface HorizontalRuleProps {
   /** The decorative style variant to use */
