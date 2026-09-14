@@ -104,6 +104,11 @@ export const MoonDial = () => {
     <section id="moondial" className="relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-4 md:gap-8 overflow-hidden">
       <h1 className="sr-only">Kaulana Mahina: Hawaiian Lunar Calendar</h1>
       
+      {/* SCREEN READER ANNOUNCER FOR DYNAMIC UPDATES */}
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {`Current selected moon phase: ${activeMoon.name || activeMoon.englishName}. Selected date: ${selectedDate.toLocaleDateString()}`}
+      </div>
+      
       <div className="z-30 scale-95 md:scale-100 w-full flex justify-center">
         <MoonHeader 
           selectedDate={selectedDate}
