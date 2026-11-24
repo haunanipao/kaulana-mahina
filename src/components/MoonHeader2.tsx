@@ -21,7 +21,8 @@ export const MoonHeader = ({
   isSouthernHemisphere,
   setIsSouthernHemisphere,
 }: MoonHeaderProps) => {
-  const dateInputRef = useRef<HTMLInputElement>(null);
+  const editDateButtonRef = useRef<HTMLButtonElement>(null);
+  const restoreDateFocus = useRef(false);
   const [isEditing, setIsEditing] = useState(false);
   const [typeableDate, setTypeableDate] = useState("");
 
@@ -30,14 +31,16 @@ export const MoonHeader = ({
     setTypeableDate(format(selectedDate, "d MMMM yyyy"));
   }, [selectedDate]);
 
-  const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newDate = new Date(e.target.value);
-    const cleanDate = new Date(newDate.getTime() + newDate.getTimezoneOffset() * 60000);
-    if (isValid(cleanDate)) setSelectedDate(cleanDate);
-  };
+  useEffect(() => {
+    if (!isEditing && restoreDateFocus.current) {
+      restoreDateFocus.current = false;
+      editDateButtonRef.current?.focus();
+    }
+  }, [isEditing]);
 
   // Parses typed string inputs like "1 December 1758" or "01/12/1758"
-  const handleTypedSubmit = () => {
+  const handleTypedSubmit = (returnFocus: boolean) => {
+    restoreDateFocus.current = returnFocus;
     setIsEditing(false);
     
     // Try explicit formats (e.g., "1 December 1758" or standard short formats)
@@ -86,40 +89,57 @@ export const MoonHeader = ({
             </span>
 
             {isEditing ? (
-              <div className="flex items-center gap-2">
+              <form
+                className="flex min-w-0 items-center gap-2"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  handleTypedSubmit(true);
+                }}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    handleTypedSubmit(false);
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    event.preventDefault();
+                    setTypeableDate(format(selectedDate, "d MMMM yyyy"));
+                    restoreDateFocus.current = true;
+                    setIsEditing(false);
+                  }
+                }}
+              >
                 <input
                   type="text"
+                  aria-label="Date"
                   value={typeableDate}
                   onChange={(e) => setTypeableDate(e.target.value)}
                   onFocus={(e) => e.currentTarget.select()} // <-- HIGHLIGHTS EVERYTHING
-                  onKeyDown={(e) => e.key === 'Enter' && handleTypedSubmit()}
-                  onBlur={handleTypedSubmit} // Saves automatically if they click away
                   autoFocus
                   placeholder="MM/DD/YYYY" // Clear placeholder hints to match their typed style
-                  className="bg-white/10 border border-white/20 text-white rounded-lg px-2 py-0.5 text-center text-sm md:text-base font-semibold focus:outline-none focus:border-[var(--color-accent-soft)]"
+                  className="w-full min-w-0 bg-white/10 border border-white/20 text-white rounded-lg px-2 py-0.5 text-center text-sm md:text-base font-semibold focus:outline-none focus:border-[var(--color-accent-soft)]"
                 />
-                <button onClick={handleTypedSubmit} className="text-emerald-400 hover:scale-110 transition-transform">
-                  <Check size={20} />
+                <button
+                  type="submit"
+                  aria-label="Save date"
+                  onMouseDown={(event) => event.preventDefault()}
+                  className="shrink-0 text-emerald-400 hover:scale-110 transition-transform"
+                >
+                  <Check size={20} aria-hidden="true" />
                 </button>
-              </div>
+              </form>
             ) : (
-              <div 
-                className="flex items-center text-lg md:text-xl font-semibold text-white gap-2 whitespace-nowrap cursor-pointer hover:text-white/80"
+              <button
+                ref={editDateButtonRef}
+                type="button"
+                aria-label={`Edit date, ${format(selectedDate, "d MMMM yyyy")}`}
+                className="flex items-center rounded text-lg md:text-xl font-semibold text-white gap-2 whitespace-nowrap cursor-pointer hover:text-white/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-soft)]"
                 onClick={() => setIsEditing(true)}
               >
                 {format(selectedDate, "d MMMM yyyy")}
                 <Edit3 size={20} className="opacity-60 group-hover:opacity-100 transition-opacity" />
-              </div>
+              </button>
             )}
-
-            {/* Hidden native picker fallback remains active if needed elsewhere */}
-            <input
-              ref={dateInputRef}
-              type="date"
-              className="absolute pointer-events-none opacity-0"
-              value={format(selectedDate, "yyyy-MM-dd")}
-              onChange={handleDateChange}
-            />
           </div>
 
           <button
