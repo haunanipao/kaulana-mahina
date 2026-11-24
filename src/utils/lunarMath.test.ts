@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alignFullMoonDate, estimateLunarIndex, getLunarIndexFromAngle, getNearestDateForIndex } from './lunarMath';
+import { alignFullMoonDate, estimateLunarIndex, getLunarIndexFromAngle, getMajorMoonPhase, getNearestDateForIndex } from './lunarMath';
 
 describe('getLunarIndexFromAngle', () => {
   it.each([
@@ -68,5 +68,18 @@ describe('getNearestDateForIndex', () => {
     const date = new Date(2026, 4, 17, 12);
     expect(getNearestDateForIndex(1, date, 30)).toEqual(new Date(2026, 4, 18, 12));
     expect(getNearestDateForIndex(29, date, 1)).toEqual(new Date(2026, 4, 15, 12));
+  });
+});
+
+describe('getMajorMoonPhase', () => {
+  it.each([
+    ['2026-11-06T12:00:00Z', 'New moon', '2026-11-09T07:02:00Z'],
+    ['2026-11-15T12:00:00Z', 'First quarter', '2026-11-17T11:48:00Z'],
+    ['2026-11-23T12:00:00Z', 'Full moon', '2026-11-24T14:53:00Z'],
+    ['2026-11-28T12:00:00Z', 'Last quarter', '2026-12-01T06:08:00Z'],
+  ])('finds %s’s upcoming %s', (date, name, publishedTime) => {
+    const phase = getMajorMoonPhase(new Date(date));
+    expect(phase.name).toBe(name);
+    expect(Math.abs(phase.date.getTime() - Date.parse(publishedTime))).toBeLessThan(3 * 60_000);
   });
 });

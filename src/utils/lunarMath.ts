@@ -1,4 +1,5 @@
-import { MoonPhase, SearchMoonPhase } from 'astronomy-engine';
+import { MoonPhase, SearchMoonPhase, SearchMoonQuarter } from 'astronomy-engine';
+import { startOfDay } from 'date-fns';
 
 const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
 // Calibrating: April 18, 2026 is Hilo (Index 1). 
@@ -43,8 +44,7 @@ export const getLunarIndexFromAngle = (angle: unknown): number | null => {
 
 /** Reserve the full-moon entry for the local calendar date of the event. */
 export const alignFullMoonDate = (date: Date, index: number): number => {
-  const start = new Date(date);
-  start.setHours(0, 0, 0, 0);
+  const start = startOfDay(date);
   const end = new Date(start);
   end.setDate(end.getDate() + 1);
 
@@ -53,6 +53,13 @@ export const alignFullMoonDate = (date: Date, index: number): number => {
 
   if (index === 15) return MoonPhase(start) < 180 ? 14 : 16;
   return index;
+};
+
+const MAJOR_PHASE_NAMES = ['New moon', 'First quarter', 'Full moon', 'Last quarter'];
+
+export const getMajorMoonPhase = (date: Date) => {
+  const { quarter, time } = SearchMoonQuarter(startOfDay(date));
+  return { name: MAJOR_PHASE_NAMES[quarter], date: time.date };
 };
 
 /** Estimates a date to look up when a visitor selects a slot on the ring. */
