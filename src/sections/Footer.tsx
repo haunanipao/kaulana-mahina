@@ -16,6 +16,8 @@ export const Footer = () => {
         <Button    
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}         
             icon="moon"
+            label="Back to top"
+            aria-label="Back to top"
             isCircle 
             variant="ghost" 
             size="md" 

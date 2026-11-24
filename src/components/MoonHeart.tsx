@@ -196,15 +196,18 @@ export const MoonHeart = ({
 
           <div className="flex justify-center w-full pt-[5px] pb-[10px]">
             <button
+              type="button"
               onClick={handleShare}
               className="flex items-center gap-2 px-3 py-1.5 rounded-full text-[var(--color-accent-soft)] hover:bg-white/10 transition-colors active:scale-95 border border-transparent hover:border-white/10 cursor-pointer"
               title="Share current moon phase"
             >
-              <Share2 size={14} />
-              <span className="text-[10px] uppercase tracking-[0.2em] font-bold mt-0.5">
+              <Share2 size={14} aria-hidden="true" />
+              <span className="sr-only">Share</span>
+              <span aria-hidden="true" className="text-[10px] uppercase tracking-[0.2em] font-bold mt-0.5">
                 {copied ? "Copied!" : "Share"}
               </span>
             </button>
+            <span role="status" className="sr-only">{copied ? "Link copied" : ""}</span>
           </div>
         </div>
       </div>
