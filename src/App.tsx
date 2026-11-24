@@ -15,7 +15,7 @@ export default function App() {
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="min-h-screen overflow-x-hidden">
+      <div className="min-h-screen overflow-x-hidden bg-[#06040d]">
         <Background />
         <Navigation />
         <main>
