@@ -140,16 +140,20 @@ export const MoonDial = () => {
           {isMobile && (
             <>
               <button 
+                type="button"
+                aria-label="Previous day"
                 onClick={prevDay}
                 className="absolute left-[-15px] z-40 p-3 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90"
               >
-                <ChevronLeft size={32} />
+                <ChevronLeft size={32} aria-hidden="true" />
               </button>
               <button 
+                type="button"
+                aria-label="Next day"
                 onClick={nextDay}
                 className="absolute right-[-15px] z-40 p-3 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90"
               >
-                <ChevronRight size={32} />
+                <ChevronRight size={32} aria-hidden="true" />
               </button>
             </>
           )}

@@ -78,9 +78,11 @@ export const MoonHeader = ({
         {/* 2. DATE NAVIGATION (Center - Primary Focus) */}
         <div className="relative flex-[1.5] md:flex-[1.5] flex items-center justify-between w-full rounded-2xl px-4 py-3 md:px-6 md:py-2 gap-4 transition-all ui-glass-base text-highlight order-1 md:order-2">
           <button
+            type="button"
+            aria-label="Previous day"
             onClick={() => setSelectedDate(subDays(selectedDate, 1))}
             className="p-2 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90">
-            <ChevronLeft size={28} />
+            <ChevronLeft size={28} aria-hidden="true" />
           </button>
         
           <div className="relative flex flex-col items-center group min-w-[180px]">
@@ -143,9 +145,11 @@ export const MoonHeader = ({
           </div>
 
           <button
+            type="button"
+            aria-label="Next day"
             onClick={() => setSelectedDate(addDays(selectedDate, 1))}
             className="p-2 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90">
-            <ChevronRight size={28} />
+            <ChevronRight size={28} aria-hidden="true" />
           </button>
         </div>
 
