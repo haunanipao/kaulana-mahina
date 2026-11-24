@@ -24,6 +24,8 @@ const ProximityMoon = ({
   slotSize
 }: any) => {
   const [isHovered, setIsHovered] = useState(false);
+  const [hasVisibleFocus, setHasVisibleFocus] = useState(false);
+  const showLabel = isHovered || hasVisibleFocus;
   
   // Calculate distance from this specific moon to the mouse
   const distance = useTransform([mouseX, mouseY], ([x, y]: any) => {
@@ -56,7 +58,7 @@ const ProximityMoon = ({
         height: `${slotSize}px`,
         x: "-50%",
         y: "-50%",
-        zIndex: isHovered ? 100 : isActive ? 50 : 10,
+        zIndex: showLabel ? 100 : isActive ? 50 : 10,
         scale: isActive ? 1.25 : scale,
       }}
     >
@@ -85,10 +87,15 @@ const ProximityMoon = ({
       )}
 
       <button
+        type="button"
+        aria-label={`${moon.id}. ${moon.name || moon.englishName}`}
+        aria-current={isActive ? "true" : undefined}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
+        onFocus={(event) => setHasVisibleFocus(event.currentTarget.matches(":focus-visible"))}
+        onBlur={() => setHasVisibleFocus(false)}
         onClick={() => onMoonClick(moon.id)}
-        className={`relative flex items-center justify-center rounded-full group focus:outline-none transition-all duration-500 ease-in-out
+        className={`relative flex items-center justify-center rounded-full group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white focus-visible:grayscale-0 transition-all duration-500 ease-in-out
           ${isActive 
             ? "shadow-orb" 
             : `grayscale-[40%] hover:grayscale-0 ${isHovered ? "shadow-orb-hover" : ""}`
@@ -111,8 +118,9 @@ const ProximityMoon = ({
         />
 
         <AnimatePresence>
-          {isHovered && !isActive && (
+          {showLabel && (!isActive || hasVisibleFocus) && (
             <motion.div
+              aria-hidden="true"
               initial={{ opacity: 0, y: tooltipInward ? -5 : 5 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
