@@ -6,18 +6,25 @@
 // - MoonInfoCards: Stories
 /* ======================================================== */
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react"; 
 import { MOON_DATA } from "../data/moons";
-import { calculateLunarIndex, getNearestDateForIndex } from "../utils/lunarMath";
+import { getMajorMoonPhase, getNearestDateForIndex } from "../utils/lunarMath";
 import { MoonHeader } from "../components/MoonHeader2";
 import { MoonLei } from "../components/MoonLei";
 import { MoonHeart } from "../components/MoonHeart";
 import { MoonInfoCards } from '../components/MoonInfoCards';
 import { useLunarEngine } from "../hooks/useLunarEngine";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { addDays, subDays } from "date-fns";
+import { addDays, isSameDay, subDays } from "date-fns";
 import { useSearchParams } from "react-router";
+
+const phaseDateFormat = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
+const phaseTimeFormat = new Intl.DateTimeFormat(undefined, {
+  hour: "numeric",
+  minute: "2-digit",
+  timeZoneName: "short",
+});
 
 export const MoonDial = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -35,14 +42,6 @@ export const MoonDial = () => {
   
   const { index, isDetectedSouthern, location, moonriseTime, moonsetTime } = useLunarEngine(selectedDate);
   const [isSouthernHemisphere, setIsSouthernHemisphere] = useState(false);
-  const [activeMoonId, setActiveMoonId] = useState<number>(1);
-
-  // Update activeMoonId when the engine's index changes
-  useEffect(() => {
-    if (index !== null) {
-      setActiveMoonId(index);
-    }
-  }, [index]);
 
   // Auto-detect hemisphere on initial load
   useEffect(() => {
@@ -86,14 +85,15 @@ export const MoonDial = () => {
   const dynamicRadius = isMobile 
   ? Math.min(windowWidth / 2 - 60, windowHeight / 3.5) // Mobile constraint
   : Math.min(360, windowHeight / 2.8);
-  const activeMoon = MOON_DATA.find((m) => m.id === activeMoonId) || MOON_DATA[0];
+  const activeMoon = MOON_DATA.find((moon) => moon.id === index) || MOON_DATA[0];
+  const majorPhase = useMemo(() => getMajorMoonPhase(selectedDate), [selectedDate]);
+  const phaseDate = isSameDay(selectedDate, majorPhase.date)
+    ? ""
+    : `on ${phaseDateFormat.format(majorPhase.date)} `;
 
   const handleMoonClick = (id: number) => {
-    // Set the active moon ID directly so PREV/NEXT always lands on the correct story,
-    // regardless of what the lunar engine computes for the synced date.
-    setActiveMoonId(id);
-    // Also synchronize the date so the rest of the UI (dial, times) stays in sync.
-    const newDate = getNearestDateForIndex(id, selectedDate);
+    if (id === index) return;
+    const newDate = getNearestDateForIndex(id, selectedDate, index);
     setSelectedDate(newDate);
   };
 
@@ -109,13 +109,19 @@ export const MoonDial = () => {
         {`Current selected moon phase: ${activeMoon.name || activeMoon.englishName}. Selected date: ${selectedDate.toLocaleDateString()}`}
       </div>
       
-      <div className="z-30 scale-95 md:scale-100 w-full flex justify-center">
+      <div className="z-30 flex w-full scale-95 flex-col items-center gap-3 md:scale-100">
         <MoonHeader 
           selectedDate={selectedDate}
           setSelectedDate={setSelectedDate}
           isSouthernHemisphere={isSouthernHemisphere}
           setIsSouthernHemisphere={setIsSouthernHemisphere}
         />
+        <p className="max-w-full rounded-2xl border border-white/15 bg-[#0a0514] px-4 py-2 text-center font-body text-xs leading-relaxed text-white/85 sm:text-sm">
+          <span className="font-semibold">{majorPhase.name}</span>{" "}
+          <time dateTime={majorPhase.date.toISOString()}>
+            {phaseDate}around {phaseTimeFormat.format(majorPhase.date)}
+          </time>
+        </p>
       </div>
 
       {/* Main Content Area */}
@@ -160,7 +166,7 @@ export const MoonDial = () => {
 
           {!isMobile && (
             <MoonLei 
-              activeMoonId={activeMoonId}
+              activeMoonId={activeMoon.id}
               isSouthernHemisphere={isSouthernHemisphere}
               onMoonClick={handleMoonClick}
               radius={dynamicRadius} 

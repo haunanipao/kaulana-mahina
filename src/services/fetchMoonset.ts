@@ -5,6 +5,7 @@
 export interface LunarLocationData {
   moonrise: string | null;
   moonset: string | null;
+  moonAngle: unknown;
   isSouthern: boolean;
   location: {
     city: string;
@@ -30,7 +31,7 @@ export const fetchMoonData = async (date?: Date): Promise<LunarLocationData> => 
       const isFresh = Date.now() - timestamp < CACHE_DURATION;
       const hasValidLocation = data && data.location && data.location.city && data.location.city !== "undefined";
       
-      if (isFresh && hasValidLocation) {
+      if (isFresh && hasValidLocation && data.moonAngle !== undefined) {
         console.log("Using cached lunar data for:", dateStr, data.location.city);
         return data;
       }
@@ -43,11 +44,13 @@ export const fetchMoonData = async (date?: Date): Promise<LunarLocationData> => 
     // Calling with date parameter
     const url = `https://api.ipgeolocation.io/astronomy?apiKey=${apiKey}&date=${dateStr}`;
     const response = await fetch(url);
+    if (!response.ok) throw new Error(`Astronomy API returned HTTP ${response.status}`);
     const data = await response.json();
 
     const result: LunarLocationData = {
       moonrise: data.moonrise && data.moonrise !== "-:-" ? data.moonrise : null,
       moonset: data.moonset && data.moonset !== "-:-" ? data.moonset : null,
+      moonAngle: data.moon_angle ?? null,
       isSouthern: data.location ? parseFloat(data.location.latitude) < 0 : false,
       location: data.location ? {
         city: data.location.city || "your city",
@@ -60,10 +63,14 @@ export const fetchMoonData = async (date?: Date): Promise<LunarLocationData> => 
     console.log("New lunar data fetched for:", dateStr, result.location?.city);
 
     // 2. Save to Cache
-    localStorage.setItem(CACHE_KEY, JSON.stringify({
-      data: result,
-      timestamp: Date.now()
-    }));
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({
+        data: result,
+        timestamp: Date.now()
+      }));
+    } catch (error) {
+      console.warn("Cache write failed:", error);
+    }
 
     return result;
   } catch (error) {
@@ -71,6 +78,7 @@ export const fetchMoonData = async (date?: Date): Promise<LunarLocationData> => 
     return {
       moonrise: null,
       moonset: null,
+      moonAngle: null,
       isSouthern: false,
       location: null
     };
