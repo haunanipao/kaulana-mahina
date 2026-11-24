@@ -168,6 +168,7 @@ export const MoonHeader = ({
             <Button
               variant="toggle"
               label="North"
+              aria-pressed={!isSouthernHemisphere}
               icon="moon"
               onClick={() => setIsSouthernHemisphere(false)}
               iconClassName={`rotate-90 scale-x-[-1] transition-transform ${!isSouthernHemisphere ? "drop-shadow-[0_0_15px_rgba(212,80,150,0.8)]" : ""}`}
@@ -178,6 +179,7 @@ export const MoonHeader = ({
             <Button
               variant="toggle"
               label="South"
+              aria-pressed={isSouthernHemisphere}
               icon="moon"
               onClick={() => setIsSouthernHemisphere(true)}
               iconClassName={`-rotate-90 transition-transform ${isSouthernHemisphere ? "drop-shadow-[0_0_15px_rgba(212,80,150,0.8)]" : ""}`}
