@@ -105,10 +105,14 @@ export const Navigation = () => {
 
         <div className="md:hidden">
           <button
+            type="button"
+            aria-label="Navigation menu"
+            aria-expanded={mobileOpen}
+            aria-controls={mobileOpen ? "mobile-navigation" : undefined}
             className="text-white"
-            onClick={() => setMobileOpen(!mobileOpen)}
+            onClick={() => setMobileOpen((open) => !open)}
           >
-            {mobileOpen ? <X size={28} /> : <Menu size={28} />}
+            {mobileOpen ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -117,6 +121,7 @@ export const Navigation = () => {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
