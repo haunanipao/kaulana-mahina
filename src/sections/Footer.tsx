@@ -16,6 +16,8 @@ export const Footer = () => {
         <Button    
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}         
             icon="moon"
+            label="Back to top"
+            aria-label="Back to top"
             isCircle 
             variant="ghost" 
             size="md" 
@@ -37,14 +39,14 @@ export const Footer = () => {
           This Hawaiian Lunar Calendar is something I express through my designer-coder lens.
         </p>
 
-        <div className="text-xs text-white/40 text-center uppercase tracking-[0.2em] mt-4">
+        <div className="text-xs text-white/60 text-center uppercase tracking-[0.2em] mt-4">
           <span>
             © {new Date().getFullYear()} Kaulana Mahina is a "work in progress" by
             <a
               href="https://haunanipao.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--color-accent-soft)] ml-2 hover:text-white/80"
+              className="text-[var(--color-accent-soft)] ml-2 underline underline-offset-2 hover:text-white/80"
             >
               Haunani Pao
             </a>
