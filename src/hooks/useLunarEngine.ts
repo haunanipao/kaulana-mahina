@@ -2,40 +2,43 @@
 // This is how the App behaves with the data
 import { useState, useEffect } from 'react';
 import { fetchMoonData, LunarLocationData } from '../services/fetchMoonset';
-import { calculateLunarIndex } from '../utils/lunarMath';
+import { alignFullMoonDate, estimateLunarIndex, getLunarIndexFromAngle } from '../utils/lunarMath';
 
-export const useLunarEngine = (selectedDate: Date = new Date()) => {
-  const [index, setIndex] = useState<number | null>(null);
-  const [lunarData, setLunarData] = useState<LunarLocationData | null>(null);
+export const useLunarEngine = (selectedDate: Date) => {
+  const [estimate, setEstimate] = useState(() => estimateLunarIndex(selectedDate));
+  const dateKey = selectedDate.toDateString();
+  const [result, setResult] = useState<{ dateKey: string; data: LunarLocationData } | null>(null);
+  const lunarData = result?.data;
+  const phaseData = result?.dateKey === dateKey ? lunarData : null;
+  const apiIndex = getLunarIndexFromAngle(phaseData?.moonAngle);
 
   // Fetch data when date changes
   useEffect(() => {
+    let ignore = false;
     const loadData = async () => {
       const data = await fetchMoonData(selectedDate);
-      setLunarData(data);
+      if (!ignore) setResult({ dateKey, data });
     };
     loadData();
-  }, [selectedDate.toDateString()]);
+    return () => { ignore = true; };
+  }, [dateKey]);
 
-  // Update index based on selectedDate and moonset
+  // Keep the fallback current when viewing today.
   useEffect(() => {
-    setIndex(calculateLunarIndex(selectedDate));
+    setEstimate(estimateLunarIndex(selectedDate));
     
-    // Only set up a timer if we are looking at "Today"
-    const isToday = selectedDate.toDateString() === new Date().toDateString();
-    
-    if (isToday) {
+    if (apiIndex === null && dateKey === new Date().toDateString()) {
       const timer = setInterval(() => {
-        setIndex(calculateLunarIndex(new Date()));
+        setEstimate(estimateLunarIndex(new Date()));
       }, 60000);
       return () => clearInterval(timer);
     }
-  }, [selectedDate.toDateString(), lunarData?.moonset]);
+  }, [apiIndex, dateKey, selectedDate]);
 
   return { 
-    index, 
-    moonriseTime: lunarData?.moonrise || null,
-    moonsetTime: lunarData?.moonset || null,
+    index: alignFullMoonDate(selectedDate, apiIndex ?? estimate),
+    moonriseTime: phaseData?.moonrise || null,
+    moonsetTime: phaseData?.moonset || null,
     isDetectedSouthern: lunarData?.isSouthern || false,
     location: lunarData?.location || null
   };

@@ -1,54 +1,72 @@
-import { describe, it, expect } from 'vitest';
-import { calculateLunarIndex } from './lunarMath';
+import { describe, expect, it } from 'vitest';
+import { alignFullMoonDate, estimateLunarIndex, getLunarIndexFromAngle, getNearestDateForIndex } from './lunarMath';
 
-describe('calculateLunarIndex', () => {
-  // Global REFERENCE_DATE in lunarMath.ts is April 18, 2026, 00:00:00.
-  // The function also sets calculation time to noon internally.
-
-  // Recalculated dates for accuracy based on REFERENCE_DATE = April 18, 2026, 00:00:00:
-  // Hilo (1): April 18, 2026, 00:00:00
-  // Hoku (15): May 1, 2026, 18:45:31
-  // Mahealani (16): May 2, 2026, 18:16:54
-  // Muku (30): May 16, 2026, 18:16:54 (approx)
-  // Next Hilo (1): May 17, 2026, 17:48:41 (approx)
-
-  it('calculates Hilo (Index 1) correctly for the reference date', () => {
-    const referenceDate = new Date(2026, 3, 18, 12, 0, 0); // April 18, 2026, 12:00:00
-    expect(calculateLunarIndex(referenceDate)).toBe(1); // Hilo
+describe('getLunarIndexFromAngle', () => {
+  it.each([
+    [0, 30],
+    [90, 8],
+    [180, 15],
+    [270, 23],
+    [360, 30],
+    [5.99, 30],
+    [6, 1],
+    [354, 30],
+  ])('maps a phase angle of %s° to calendar slot %s', (angle, slot) => {
+    expect(getLunarIndexFromAngle(angle)).toBe(slot);
   });
 
-  it('applies the Midnight Shield: 2:00 AM counts as the previous day', () => {
-    // April 19, 2:00 AM (which becomes April 18, 12:00 PM for calculation) should still be Hilo (Index 1)
-    const earlyMorning = new Date(2026, 3, 19, 2, 0, 0);
-    expect(calculateLunarIndex(earlyMorning)).toBe(1);
+  it.each([null, undefined, NaN, Infinity, -1, 361, '180'])(
+    'ignores an unavailable or invalid angle (%s)',
+    (angle) => {
+      expect(getLunarIndexFromAngle(angle)).toBeNull();
+    },
+  );
+});
+
+describe('estimateLunarIndex', () => {
+  it('returns slot 1 at the noon reference', () => {
+    expect(estimateLunarIndex(new Date(2026, 3, 18, 12))).toBe(1);
   });
 
-  it('transitions to the next moon after 6:00 AM', () => {
-    // April 19, 7:00 AM (which becomes April 19, 12:00 PM for calculation) should be Hoaka (Index 2)
-    const afterShield = new Date(2026, 3, 19, 7, 0, 0);
-    expect(calculateLunarIndex(afterShield)).toBe(2);
+  it('counts the hours before 6 a.m. as part of the previous night', () => {
+    expect(estimateLunarIndex(new Date(2026, 3, 19, 2))).toBe(1);
   });
 
-  it('calculates Hoku (Index 15) correctly', () => {
-    const dateForHoku = new Date(2026, 4, 1, 18, 45, 31); // May 1, 2026, 18:45:31
-    expect(calculateLunarIndex(dateForHoku)).toBe(15); // Hoku
+  it('advances to the next slot at 6 a.m.', () => {
+    expect(estimateLunarIndex(new Date(2026, 3, 19, 6))).toBe(2);
+  });
+});
+
+describe('alignFullMoonDate', () => {
+  // US Naval Observatory lists the full moon at 14:53 UTC on November 24.
+  const fullMoon = new Date('2026-11-24T14:53:00Z');
+  const previousDay = new Date(fullMoon);
+  previousDay.setDate(previousDay.getDate() - 1);
+  const followingDay = new Date(fullMoon);
+  followingDay.setDate(followingDay.getDate() + 1);
+
+  it('keeps the nearly full Moon in slot 14 on the previous local date', () => {
+    const roundedSlot = getLunarIndexFromAngle(174.087) ?? 30;
+    expect(alignFullMoonDate(previousDay, roundedSlot)).toBe(14);
   });
 
-  it('calculates Māhealani (Index 16) accurately', () => {
-    const dateForMahealani = new Date(2026, 4, 2, 18, 16, 54); // May 2, 2026, 18:16:54
-    expect(calculateLunarIndex(dateForMahealani)).toBe(16); // Mahealani
+  it('uses slot 15 on the full-moon date even if the sampled angle has moved on', () => {
+    expect(alignFullMoonDate(fullMoon, 16)).toBe(15);
   });
 
-  it('calculates Muku (Index 30) correctly', () => {
-    // Muku is the last day (Index 30).
-    // Calculated to be around May 16, 2026, 18:16:54
-    const mukuDate = new Date(2026, 4, 16, 18, 16, 54); 
-    expect(calculateLunarIndex(mukuDate)).toBe(30);
+  it('uses slot 16 if the angle still rounds to full on the following date', () => {
+    expect(alignFullMoonDate(followingDay, 15)).toBe(16);
   });
 
-  it('wraps around to Hilo (Index 1) after a full cycle', () => {
-    // Calculated to be around May 17, 2026, 17:48:41
-    const nextHiloDate = new Date(2026, 4, 17, 17, 48, 41); 
-    expect(calculateLunarIndex(nextHiloDate)).toBe(1);
+  it('leaves a quarter-moon slot alone', () => {
+    expect(alignFullMoonDate(new Date('2026-11-17T11:48:00Z'), 8)).toBe(8);
+  });
+});
+
+describe('getNearestDateForIndex', () => {
+  it('estimates the date from the displayed slot across the end of the ring', () => {
+    const date = new Date(2026, 4, 17, 12);
+    expect(getNearestDateForIndex(1, date, 30)).toEqual(new Date(2026, 4, 18, 12));
+    expect(getNearestDateForIndex(29, date, 1)).toEqual(new Date(2026, 4, 15, 12));
   });
 });

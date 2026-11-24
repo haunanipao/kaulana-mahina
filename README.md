@@ -3,7 +3,9 @@
 
 
 ## The Concept
-Unlike standard lunar calendars that flip at midnight, this app follows the traditional Hawaiian logic where the day transitions at **moonset**. Using the IPGeolocation Astronomy API, it calculates the precise moment the moon dips below the horizon to transition to the next lunar night.
+The calendar uses the Moon’s angle from the IPGeolocation Astronomy API to select the closest of 30 entries. The selected entry supplies the image, name, and description. The full-moon entry is reserved for the date when full moon occurs in the browser’s time zone. The API also provides moonrise and moonset for the detected location.
+
+When the angle is unavailable, the app uses its original average-cycle estimate. That fallback treats local times before 6 a.m. as part of the previous night.
 
 ## Tech Stack
 - **React + Vite** (Frontend)
