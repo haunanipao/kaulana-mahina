@@ -64,17 +64,8 @@ const ProximityMoon = ({
     >
       {/* ACTIVE GLOW */}
       {isActive && (
-        <motion.div
-          animate={{ 
-            opacity: [0.2, 0.5, 0.2], 
-            scale: [1, 1.2, 1] 
-          }}
-          transition={{ 
-            duration: 4, 
-            repeat: Infinity, 
-            ease: "easeInOut" 
-          }}
-          className="absolute inset-0 rounded-full bg-[var(--color-accent-soft)] blur-2xl mix-blend-screen"
+        <div
+          className="moon-ring-active-glow absolute inset-0 rounded-full bg-[var(--color-accent-soft)] blur-2xl mix-blend-screen"
         />
       )}
 

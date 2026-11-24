@@ -182,6 +182,21 @@
     50% { opacity: 1; transform: scale(1.1); }
   }
 
+  .moon-ring-active-glow {
+    opacity: 0.2;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .moon-ring-active-glow {
+      animation: moon-ring-glow 4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes moon-ring-glow {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+  }
+
   .liquid-glass {
     background: rgba(5, 5, 5, 0.75);
     backdrop-filter: blur(25px) saturate(180%);
@@ -195,4 +210,3 @@
     background-position: 0 0, 20px 20px;
   }
 }
-  
