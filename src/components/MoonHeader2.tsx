@@ -21,7 +21,8 @@ export const MoonHeader = ({
   isSouthernHemisphere,
   setIsSouthernHemisphere,
 }: MoonHeaderProps) => {
-  const dateInputRef = useRef<HTMLInputElement>(null);
+  const editDateButtonRef = useRef<HTMLButtonElement>(null);
+  const restoreDateFocus = useRef(false);
   const [isEditing, setIsEditing] = useState(false);
   const [typeableDate, setTypeableDate] = useState("");
 
@@ -30,14 +31,16 @@ export const MoonHeader = ({
     setTypeableDate(format(selectedDate, "d MMMM yyyy"));
   }, [selectedDate]);
 
-  const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newDate = new Date(e.target.value);
-    const cleanDate = new Date(newDate.getTime() + newDate.getTimezoneOffset() * 60000);
-    if (isValid(cleanDate)) setSelectedDate(cleanDate);
-  };
+  useEffect(() => {
+    if (!isEditing && restoreDateFocus.current) {
+      restoreDateFocus.current = false;
+      editDateButtonRef.current?.focus();
+    }
+  }, [isEditing]);
 
   // Parses typed string inputs like "1 December 1758" or "01/12/1758"
-  const handleTypedSubmit = () => {
+  const handleTypedSubmit = (returnFocus: boolean) => {
+    restoreDateFocus.current = returnFocus;
     setIsEditing(false);
     
     // Try explicit formats (e.g., "1 December 1758" or standard short formats)
@@ -75,9 +78,11 @@ export const MoonHeader = ({
         {/* 2. DATE NAVIGATION (Center - Primary Focus) */}
         <div className="relative flex-[1.5] md:flex-[1.5] flex items-center justify-between w-full rounded-2xl px-4 py-3 md:px-6 md:py-2 gap-4 transition-all ui-glass-base text-highlight order-1 md:order-2">
           <button
+            type="button"
+            aria-label="Previous day"
             onClick={() => setSelectedDate(subDays(selectedDate, 1))}
             className="p-2 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90">
-            <ChevronLeft size={28} />
+            <ChevronLeft size={28} aria-hidden="true" />
           </button>
         
           <div className="relative flex flex-col items-center group min-w-[180px]">
@@ -86,46 +91,65 @@ export const MoonHeader = ({
             </span>
 
             {isEditing ? (
-              <div className="flex items-center gap-2">
+              <form
+                className="flex min-w-0 items-center gap-2"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  handleTypedSubmit(true);
+                }}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    handleTypedSubmit(false);
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    event.preventDefault();
+                    setTypeableDate(format(selectedDate, "d MMMM yyyy"));
+                    restoreDateFocus.current = true;
+                    setIsEditing(false);
+                  }
+                }}
+              >
                 <input
                   type="text"
+                  aria-label="Date"
                   value={typeableDate}
                   onChange={(e) => setTypeableDate(e.target.value)}
                   onFocus={(e) => e.currentTarget.select()} // <-- HIGHLIGHTS EVERYTHING
-                  onKeyDown={(e) => e.key === 'Enter' && handleTypedSubmit()}
-                  onBlur={handleTypedSubmit} // Saves automatically if they click away
                   autoFocus
                   placeholder="MM/DD/YYYY" // Clear placeholder hints to match their typed style
-                  className="bg-white/10 border border-white/20 text-white rounded-lg px-2 py-0.5 text-center text-sm md:text-base font-semibold focus:outline-none focus:border-[var(--color-accent-soft)]"
+                  className="w-full min-w-0 bg-white/10 border border-white/20 text-white rounded-lg px-2 py-0.5 text-center text-sm md:text-base font-semibold focus:outline-none focus:border-[var(--color-accent-soft)]"
                 />
-                <button onClick={handleTypedSubmit} className="text-emerald-400 hover:scale-110 transition-transform">
-                  <Check size={20} />
+                <button
+                  type="submit"
+                  aria-label="Save date"
+                  onMouseDown={(event) => event.preventDefault()}
+                  className="shrink-0 text-emerald-400 hover:scale-110 transition-transform"
+                >
+                  <Check size={20} aria-hidden="true" />
                 </button>
-              </div>
+              </form>
             ) : (
-              <div 
-                className="flex items-center text-lg md:text-xl font-semibold text-white gap-2 whitespace-nowrap cursor-pointer hover:text-white/80"
+              <button
+                ref={editDateButtonRef}
+                type="button"
+                aria-label={`Edit date, ${format(selectedDate, "d MMMM yyyy")}`}
+                className="flex items-center rounded text-lg md:text-xl font-semibold text-white gap-2 whitespace-nowrap cursor-pointer hover:text-white/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-soft)]"
                 onClick={() => setIsEditing(true)}
               >
                 {format(selectedDate, "d MMMM yyyy")}
                 <Edit3 size={20} className="opacity-60 group-hover:opacity-100 transition-opacity" />
-              </div>
+              </button>
             )}
-
-            {/* Hidden native picker fallback remains active if needed elsewhere */}
-            <input
-              ref={dateInputRef}
-              type="date"
-              className="absolute pointer-events-none opacity-0"
-              value={format(selectedDate, "yyyy-MM-dd")}
-              onChange={handleDateChange}
-            />
           </div>
 
           <button
+            type="button"
+            aria-label="Next day"
             onClick={() => setSelectedDate(addDays(selectedDate, 1))}
             className="p-2 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90">
-            <ChevronRight size={28} />
+            <ChevronRight size={28} aria-hidden="true" />
           </button>
         </div>
 
@@ -144,6 +168,7 @@ export const MoonHeader = ({
             <Button
               variant="toggle"
               label="North"
+              aria-pressed={!isSouthernHemisphere}
               icon="moon"
               onClick={() => setIsSouthernHemisphere(false)}
               iconClassName={`rotate-90 scale-x-[-1] transition-transform ${!isSouthernHemisphere ? "drop-shadow-[0_0_15px_rgba(212,80,150,0.8)]" : ""}`}
@@ -154,6 +179,7 @@ export const MoonHeader = ({
             <Button
               variant="toggle"
               label="South"
+              aria-pressed={isSouthernHemisphere}
               icon="moon"
               onClick={() => setIsSouthernHemisphere(true)}
               iconClassName={`-rotate-90 transition-transform ${isSouthernHemisphere ? "drop-shadow-[0_0_15px_rgba(212,80,150,0.8)]" : ""}`}
