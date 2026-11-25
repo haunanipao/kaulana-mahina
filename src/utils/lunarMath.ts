@@ -1,5 +1,5 @@
 import { Body, MoonPhase, Observer, SearchMoonPhase, SearchMoonQuarter, SearchRiseSet } from 'astronomy-engine';
-import { addDays, startOfDay } from 'date-fns';
+import { addDays, format, isValid, parseISO, startOfDay } from 'date-fns';
 
 const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
 // Calibrating: April 18, 2026 is Hilo (Index 1). 
@@ -61,6 +61,17 @@ export const getLunarIndexFromAngle = (angle: unknown): number | null => {
   return Math.round(angle / 12) % 30 || 30;
 };
 
+export const parseCalendarDate = (value: string | null): Date | null => {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const date = parseISO(value);
+  if (!isValid(date) || date.getFullYear() < 100 || format(date, 'yyyy-MM-dd') !== value) return null;
+  date.setHours(12, 0, 0, 0);
+  return date;
+};
+
+export const parseSharedMoonIndex = (value: string | null): number | null =>
+  value && /^(?:[1-9]|[12][0-9]|30)$/.test(value) ? Number(value) : null;
+
 /** Reserve the full-moon entry for the local calendar date of the event. */
 export const alignFullMoonDate = (date: Date, index: number): number => {
   const start = startOfDay(date);
@@ -74,6 +85,13 @@ export const alignFullMoonDate = (date: Date, index: number): number => {
   return index;
 };
 
+export const getPinnedLunarIndex = (date: Date): number => {
+  const noon = new Date(date);
+  noon.setHours(12, 0, 0, 0);
+  const index = getLunarIndexFromAngle(MoonPhase(noon)) ?? estimateLunarIndex(noon);
+  return alignFullMoonDate(noon, index);
+};
+
 const MAJOR_PHASE_NAMES = ['New moon', 'First quarter', 'Full moon', 'Last quarter'];
 
 export const getMajorMoonPhase = (date: Date) => {
@@ -81,31 +99,15 @@ export const getMajorMoonPhase = (date: Date) => {
   return { name: MAJOR_PHASE_NAMES[quarter], date: time.date };
 };
 
-/** Find the nearest date expected to show the selected slot without extra API requests. */
-export const getNearestDateForIndex = (
-  targetIndex: number,
-  relativeDate: Date,
-  apiAngle: unknown,
-  observationTime = new Date(),
-): Date | null => {
-  const sampleDate = new Date(relativeDate);
-  sampleDate.setHours(observationTime.getHours(), observationTime.getMinutes(), observationTime.getSeconds());
-  const angleOffset = typeof apiAngle === 'number' && getLunarIndexFromAngle(apiAngle) !== null
-    ? apiAngle - MoonPhase(sampleDate)
-    : null;
-
-  const matches = (days: number) => {
-    const date = addDays(relativeDate, days);
-    const index = angleOffset === null
-      ? estimateLunarIndex(date)
-      : getLunarIndexFromAngle((MoonPhase(addDays(sampleDate, days)) + angleOffset + 360) % 360);
-    return index !== null && alignFullMoonDate(date, index) === targetIndex;
-  };
-
+/** Find the nearest date that shows the selected slot in the date view. */
+export const getNearestDateForIndex = (targetIndex: number, relativeDate: Date): Date | null => {
+  if (getPinnedLunarIndex(relativeDate) === targetIndex) return relativeDate;
   // A slot can be skipped at the sampled time, so look past the nearest cycle.
   for (let distance = 1; distance <= 60; distance++) {
-    if (matches(distance)) return addDays(relativeDate, distance);
-    if (matches(-distance)) return addDays(relativeDate, -distance);
+    const later = addDays(relativeDate, distance);
+    if (getPinnedLunarIndex(later) === targetIndex) return later;
+    const earlier = addDays(relativeDate, -distance);
+    if (getPinnedLunarIndex(earlier) === targetIndex) return earlier;
   }
 
   return null;
