@@ -1,10 +1,29 @@
-import { MoonPhase, SearchMoonPhase, SearchMoonQuarter } from 'astronomy-engine';
-import { startOfDay } from 'date-fns';
+import { Body, MoonPhase, Observer, SearchMoonPhase, SearchMoonQuarter, SearchRiseSet } from 'astronomy-engine';
+import { addDays, startOfDay } from 'date-fns';
 
 const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
 // Calibrating: April 18, 2026 is Hilo (Index 1). 
 // Using 12:00 PM as the anchor prevents "boundary hop" errors.
 const REFERENCE_DATE = new Date(2026, 3, 18, 12, 0, 0).getTime();
+
+/** Return the date of the most recent sunset, using 6 p.m. if sunset is unavailable. */
+export const getCurrentNightDate = (now: Date, location?: { lat: number; lon: number } | null): Date => {
+  const start = startOfDay(now);
+  const end = addDays(start, 1);
+  const fallback = new Date(start);
+  fallback.setHours(18);
+  let sunset = fallback;
+  if (location && Number.isFinite(location.lat) && Math.abs(location.lat) <= 90
+    && Number.isFinite(location.lon) && Math.abs(location.lon) <= 180) {
+    const observer = new Observer(location.lat, location.lon, 0);
+    const event = SearchRiseSet(Body.Sun, observer, -1, start, (end.getTime() - start.getTime()) / 86_400_000);
+    if (event && event.date < end) sunset = event.date;
+  }
+
+  const date = addDays(now, now < sunset ? -1 : 0);
+  date.setHours(12, 0, 0, 0);
+  return date;
+};
 
 // Original average-cycle model, retained for dates without astronomy data.
 export const estimateLunarIndex = (date: Date): number => {
@@ -62,17 +81,32 @@ export const getMajorMoonPhase = (date: Date) => {
   return { name: MAJOR_PHASE_NAMES[quarter], date: time.date };
 };
 
-/** Estimates a date to look up when a visitor selects a slot on the ring. */
-export const getNearestDateForIndex = (targetIndex: number, relativeDate: Date, currentIndex: number): Date => {
-  let diff = targetIndex - currentIndex;
-  
-  // The Hawaiian calendar has 30 nights.
-  // We want to find the closest occurrence of the targetIndex.
-  // If diff is 28, it's closer to go back 2 days (-2) than forward 28.
-  if (diff > 15) diff -= 30;
-  if (diff < -15) diff += 30;
-  
-  const newDate = new Date(relativeDate);
-  newDate.setDate(newDate.getDate() + diff);
-  return newDate;
+/** Find the nearest date expected to show the selected slot without extra API requests. */
+export const getNearestDateForIndex = (
+  targetIndex: number,
+  relativeDate: Date,
+  apiAngle: unknown,
+  observationTime = new Date(),
+): Date | null => {
+  const sampleDate = new Date(relativeDate);
+  sampleDate.setHours(observationTime.getHours(), observationTime.getMinutes(), observationTime.getSeconds());
+  const angleOffset = typeof apiAngle === 'number' && getLunarIndexFromAngle(apiAngle) !== null
+    ? apiAngle - MoonPhase(sampleDate)
+    : null;
+
+  const matches = (days: number) => {
+    const date = addDays(relativeDate, days);
+    const index = angleOffset === null
+      ? estimateLunarIndex(date)
+      : getLunarIndexFromAngle((MoonPhase(addDays(sampleDate, days)) + angleOffset + 360) % 360);
+    return index !== null && alignFullMoonDate(date, index) === targetIndex;
+  };
+
+  // A slot can be skipped at the sampled time, so look past the nearest cycle.
+  for (let distance = 1; distance <= 60; distance++) {
+    if (matches(distance)) return addDays(relativeDate, distance);
+    if (matches(-distance)) return addDays(relativeDate, -distance);
+  }
+
+  return null;
 };

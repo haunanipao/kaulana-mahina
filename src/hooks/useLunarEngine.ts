@@ -5,7 +5,6 @@ import { fetchMoonData, LunarLocationData } from '../services/fetchMoonset';
 import { alignFullMoonDate, estimateLunarIndex, getLunarIndexFromAngle } from '../utils/lunarMath';
 
 export const useLunarEngine = (selectedDate: Date) => {
-  const [estimate, setEstimate] = useState(() => estimateLunarIndex(selectedDate));
   const dateKey = selectedDate.toDateString();
   const [result, setResult] = useState<{ dateKey: string; data: LunarLocationData } | null>(null);
   const lunarData = result?.data;
@@ -23,20 +22,9 @@ export const useLunarEngine = (selectedDate: Date) => {
     return () => { ignore = true; };
   }, [dateKey]);
 
-  // Keep the fallback current when viewing today.
-  useEffect(() => {
-    setEstimate(estimateLunarIndex(selectedDate));
-    
-    if (apiIndex === null && dateKey === new Date().toDateString()) {
-      const timer = setInterval(() => {
-        setEstimate(estimateLunarIndex(new Date()));
-      }, 60000);
-      return () => clearInterval(timer);
-    }
-  }, [apiIndex, dateKey, selectedDate]);
-
   return { 
-    index: alignFullMoonDate(selectedDate, apiIndex ?? estimate),
+    index: alignFullMoonDate(selectedDate, apiIndex ?? estimateLunarIndex(selectedDate)),
+    moonAngle: phaseData?.moonAngle,
     moonriseTime: phaseData?.moonrise || null,
     moonsetTime: phaseData?.moonset || null,
     isDetectedSouthern: lunarData?.isSouthern || false,

@@ -11,6 +11,7 @@ import { Button } from './Button';
 interface MoonHeaderProps {
   selectedDate: Date;
   setSelectedDate: (date: Date) => void;
+  onTonight: () => void;
   isSouthernHemisphere: boolean;
   setIsSouthernHemisphere: (val: boolean) => void;
 }
@@ -18,6 +19,7 @@ interface MoonHeaderProps {
 export const MoonHeader = ({
   selectedDate,
   setSelectedDate,
+  onTonight,
   isSouthernHemisphere,
   setIsSouthernHemisphere,
 }: MoonHeaderProps) => {
@@ -51,6 +53,7 @@ export const MoonHeader = ({
     }
 
     if (isValid(parsed) && parsed.getFullYear() >= 100) {
+      parsed.setHours(12, 0, 0, 0);
       setSelectedDate(parsed);
     } else {
       // Revert if completely invalid
@@ -67,7 +70,7 @@ export const MoonHeader = ({
         <div className="flex-1 flex order-2 md:order-1">
           <Button 
             label="Tonight" 
-            onClick={() => setSelectedDate(new Date())} 
+            onClick={onTonight}
             icon="target" 
             variant="ghost" 
             size="md"
@@ -87,7 +90,7 @@ export const MoonHeader = ({
         
           <div className="relative flex flex-col items-center group min-w-[180px]">
             <span className="day-name-glow text-xs font-bold uppercase tracking-[0.4em] mb-1">
-              {format(selectedDate, "EEEE")}
+              Night of {format(selectedDate, "EEEE")}
             </span>
 
             {isEditing ? (
