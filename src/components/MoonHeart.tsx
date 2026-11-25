@@ -17,6 +17,7 @@ interface MoonHeartProps {
     anahulu: string;
     traditional: string; // Added to interface to satisfy cleanTraditional typing context safely
   };
+  dateParam: string;
   isSouthernHemisphere: boolean;
   location: {
     city: string;
@@ -28,6 +29,7 @@ interface MoonHeartProps {
 
 export const MoonHeart = ({ 
   activeMoon, 
+  dateParam,
   isSouthernHemisphere, 
   location,
   moonriseTime,
@@ -39,10 +41,12 @@ export const MoonHeart = ({
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("date", dateParam);
     const shareData = {
       title: "Kaulana Mahina",
       text: `Check out tonight's Hawaiian Moon Phase: ${activeMoon.name}! 🌑`,
-      url: window.location.href,
+      url: url.href,
     };
 
     // 1. Mobile & Supported Systems Sheet Layer 
@@ -57,7 +61,7 @@ export const MoonHeart = ({
     // 2. Desktop Universal Fallback
     else {
       try {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(shareData.url);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
       } catch (error) {

@@ -9,14 +9,14 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react"; 
 import { MOON_DATA } from "../data/moons";
-import { getMajorMoonPhase, getNearestDateForIndex } from "../utils/lunarMath";
+import { getCurrentNightDate, getMajorMoonPhase, getNearestDateForIndex } from "../utils/lunarMath";
 import { MoonHeader } from "../components/MoonHeader2";
 import { MoonLei } from "../components/MoonLei";
 import { MoonHeart } from "../components/MoonHeart";
 import { MoonInfoCards } from '../components/MoonInfoCards';
 import { useLunarEngine } from "../hooks/useLunarEngine";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { addDays, isSameDay, subDays } from "date-fns";
+import { addDays, format, isSameDay, startOfDay, subDays } from "date-fns";
 import { useSearchParams } from "react-router";
 
 const phaseDateFormat = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
@@ -26,9 +26,14 @@ const phaseTimeFormat = new Intl.DateTimeFormat(undefined, {
   timeZoneName: "short",
 });
 
+const getLiveDates = (location?: { lat: number; lon: number } | null) => {
+  const now = new Date();
+  return { civil: startOfDay(now), night: getCurrentNightDate(now, location) };
+};
+
 export const MoonDial = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [selectedDate, setSelectedDate] = useState<Date>(() => {
+  const [browsedDate, setSelectedDate] = useState<Date | null>(() => {
     const dateParam = searchParams.get("date");
     if (dateParam) {
       const [year, month, day] = dateParam.split("-").map(Number);
@@ -37,10 +42,38 @@ export const MoonDial = () => {
         return new Date(year, month - 1, day, 12, 0, 0);
       }
     }
-    return new Date();
+    return null;
   });
+  const [liveDates, setLiveDates] = useState(() => getLiveDates());
+  const selectedDate = browsedDate ?? liveDates.night;
+  const differentCivilDate = browsedDate === null && !isSameDay(liveDates.civil, liveDates.night);
+  const year = selectedDate.getFullYear();
+  const month = String(selectedDate.getMonth() + 1).padStart(2, "0");
+  const day = String(selectedDate.getDate()).padStart(2, "0");
+  const formattedDate = `${year}-${month}-${day}`;
+
+  const { index, moonAngle, isDetectedSouthern, location, moonriseTime, moonsetTime } = useLunarEngine(selectedDate);
+
+  useEffect(() => {
+    if (browsedDate) return;
+    const refresh = () => {
+      const dates = getLiveDates(location);
+      setLiveDates((previous) =>
+        isSameDay(previous.civil, dates.civil) && isSameDay(previous.night, dates.night)
+          ? previous
+          : dates,
+      );
+    };
+    refresh();
+    const timer = window.setInterval(refresh, 15_000);
+    return () => window.clearInterval(timer);
+  }, [browsedDate, location]);
+
+  const goToTonight = () => {
+    setLiveDates(getLiveDates(location));
+    setSelectedDate(null);
+  };
   
-  const { index, isDetectedSouthern, location, moonriseTime, moonsetTime } = useLunarEngine(selectedDate);
   const [isSouthernHemisphere, setIsSouthernHemisphere] = useState(false);
 
   // Auto-detect hemisphere on initial load
@@ -50,17 +83,16 @@ export const MoonDial = () => {
     }
   }, [isDetectedSouthern]);
 
-  // Sync selectedDate to URL
+  // Keep the live view live on reload. A date in the URL pins the calendar.
   useEffect(() => {
-    const year = selectedDate.getFullYear();
-    const month = String(selectedDate.getMonth() + 1).padStart(2, '0');
-    const day = String(selectedDate.getDate()).padStart(2, '0');
-    const formattedDate = `${year}-${month}-${day}`;
-    
-    if (searchParams.get("date") !== formattedDate) {
-      setSearchParams({ date: formattedDate }, { replace: true });
-    }
-  }, [selectedDate, searchParams, setSearchParams]);
+    const dateParam = browsedDate ? formattedDate : null;
+    if (searchParams.get("date") === dateParam) return;
+
+    const params = new URLSearchParams(searchParams);
+    if (dateParam) params.set("date", dateParam);
+    else params.delete("date");
+    setSearchParams(params, { replace: true });
+  }, [browsedDate, formattedDate, searchParams, setSearchParams]);
 
   const [windowWidth, setWindowWidth] = useState(
     typeof window !== "undefined" ? window.innerWidth : 1200
@@ -87,14 +119,14 @@ export const MoonDial = () => {
   : Math.min(360, windowHeight / 2.8);
   const activeMoon = MOON_DATA.find((moon) => moon.id === index) || MOON_DATA[0];
   const majorPhase = useMemo(() => getMajorMoonPhase(selectedDate), [selectedDate]);
-  const phaseDate = isSameDay(selectedDate, majorPhase.date)
+  const phaseDate = !differentCivilDate && isSameDay(selectedDate, majorPhase.date)
     ? ""
     : `on ${phaseDateFormat.format(majorPhase.date)} `;
 
   const handleMoonClick = (id: number) => {
     if (id === index) return;
-    const newDate = getNearestDateForIndex(id, selectedDate, index);
-    setSelectedDate(newDate);
+    const newDate = getNearestDateForIndex(id, selectedDate, moonAngle);
+    if (newDate) setSelectedDate(newDate);
   };
 
   const nextDay = () => setSelectedDate(addDays(selectedDate, 1));
@@ -106,13 +138,14 @@ export const MoonDial = () => {
       
       {/* SCREEN READER ANNOUNCER FOR DYNAMIC UPDATES */}
       <div className="sr-only" aria-live="polite" aria-atomic="true">
-        {`Current selected moon phase: ${activeMoon.name || activeMoon.englishName}. Selected date: ${selectedDate.toLocaleDateString()}`}
+        {`Current selected moon phase: ${activeMoon.name || activeMoon.englishName}. Night of ${format(selectedDate, "d MMMM yyyy")}.`}
       </div>
       
       <div className="z-30 flex w-full scale-95 flex-col items-center gap-3 md:scale-100">
         <MoonHeader 
           selectedDate={selectedDate}
           setSelectedDate={setSelectedDate}
+          onTonight={goToTonight}
           isSouthernHemisphere={isSouthernHemisphere}
           setIsSouthernHemisphere={setIsSouthernHemisphere}
         />
@@ -175,6 +208,7 @@ export const MoonDial = () => {
 
           <MoonHeart 
             activeMoon={activeMoon}
+            dateParam={formattedDate}
             isSouthernHemisphere={isSouthernHemisphere}
             location={location}
             moonriseTime={moonriseTime}

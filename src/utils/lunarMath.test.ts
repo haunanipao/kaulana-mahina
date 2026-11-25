@@ -1,5 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import { alignFullMoonDate, estimateLunarIndex, getLunarIndexFromAngle, getMajorMoonPhase, getNearestDateForIndex } from './lunarMath';
+import { MoonPhase } from 'astronomy-engine';
+import { alignFullMoonDate, estimateLunarIndex, getCurrentNightDate, getLunarIndexFromAngle, getMajorMoonPhase, getNearestDateForIndex } from './lunarMath';
+
+describe('getCurrentNightDate', () => {
+  it('keeps November 25 selected just after midnight on November 26', () => {
+    expect(getCurrentNightDate(new Date(2026, 10, 26, 0, 25))).toEqual(new Date(2026, 10, 25, 12));
+  });
+
+  it('keeps the previous night through daylight and falls back to 6 p.m. without a location', () => {
+    expect(getCurrentNightDate(new Date(2026, 10, 26, 12))).toEqual(new Date(2026, 10, 25, 12));
+    expect(getCurrentNightDate(new Date(2026, 10, 26, 18))).toEqual(new Date(2026, 10, 26, 12));
+  });
+
+  it('uses the actual sunset when Auckland coordinates are available', () => {
+    const auckland = { lat: -36.85, lon: 174.76 };
+    const beforeSunset = new Date('2026-11-26T07:00:00Z');
+    const afterSunset = new Date('2026-11-26T08:00:00Z');
+    const civilDate = afterSunset.getDate();
+    expect(getCurrentNightDate(beforeSunset, auckland).getDate()).toBe(civilDate - 1);
+    expect(getCurrentNightDate(afterSunset, auckland).getDate()).toBe(civilDate);
+  });
+});
 
 describe('getLunarIndexFromAngle', () => {
   it.each([
@@ -64,10 +85,18 @@ describe('alignFullMoonDate', () => {
 });
 
 describe('getNearestDateForIndex', () => {
-  it('estimates the date from the displayed slot across the end of the ring', () => {
-    const date = new Date(2026, 4, 17, 12);
-    expect(getNearestDateForIndex(1, date, 30)).toEqual(new Date(2026, 4, 18, 12));
-    expect(getNearestDateForIndex(29, date, 1)).toEqual(new Date(2026, 4, 15, 12));
+  it.each(['2026-11-12T07:00:00Z', '2026-11-24T07:00:00Z'])(
+    'finds slot 8 from %s even when one slot per day would pick slot 7',
+    (start) => {
+      const date = new Date(start);
+      expect(getNearestDateForIndex(8, date, MoonPhase(date), date))
+        .toEqual(new Date('2026-11-18T07:00:00Z'));
+    },
+  );
+
+  it('looks at earlier dates as well as later ones when using the fallback', () => {
+    const date = new Date(2026, 3, 19, 12);
+    expect(getNearestDateForIndex(1, date, null)).toEqual(new Date(2026, 3, 18, 12));
   });
 });
 
