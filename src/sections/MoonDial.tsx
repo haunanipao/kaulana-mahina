@@ -9,7 +9,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react"; 
 import { MOON_DATA } from "../data/moons";
-import { getCurrentNightDate, getMajorMoonPhase, getNearestDateForIndex } from "../utils/lunarMath";
+import { getCurrentNightDate, getMajorMoonPhase, getNearestDateForIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
 import { MoonHeader } from "../components/MoonHeader2";
 import { MoonLei } from "../components/MoonLei";
 import { MoonHeart } from "../components/MoonHeart";
@@ -33,26 +33,20 @@ const getLiveDates = (location?: { lat: number; lon: number } | null) => {
 
 export const MoonDial = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [browsedDate, setSelectedDate] = useState<Date | null>(() => {
-    const dateParam = searchParams.get("date");
-    if (dateParam) {
-      const [year, month, day] = dateParam.split("-").map(Number);
-      if (year && month && day) {
-        // Initialize at Noon (12:00 PM) so we don't accidentally trigger the 12 AM - 6 AM Midnight Shield.
-        return new Date(year, month - 1, day, 12, 0, 0);
-      }
-    }
-    return null;
-  });
+  const dateParam = searchParams.get("date");
+  const browsedDate = useMemo(() => parseCalendarDate(dateParam), [dateParam]);
   const [liveDates, setLiveDates] = useState(() => getLiveDates());
   const selectedDate = browsedDate ?? liveDates.night;
   const differentCivilDate = browsedDate === null && !isSameDay(liveDates.civil, liveDates.night);
-  const year = selectedDate.getFullYear();
-  const month = String(selectedDate.getMonth() + 1).padStart(2, "0");
-  const day = String(selectedDate.getDate()).padStart(2, "0");
-  const formattedDate = `${year}-${month}-${day}`;
+  const formattedDate = format(selectedDate, "yyyy-MM-dd");
 
-  const { index, moonAngle, isDetectedSouthern, location, moonriseTime, moonsetTime } = useLunarEngine(selectedDate);
+  const {
+    index: liveIndex, isDetectedSouthern, location, moonriseTime, moonsetTime,
+    hasObservationData, observationsLoading, observationsFailed, requestObservations,
+  } = useLunarEngine(selectedDate, browsedDate === null);
+  const index = browsedDate
+    ? parseSharedMoonIndex(searchParams.get("moon")) ?? getPinnedLunarIndex(browsedDate)
+    : liveIndex;
 
   useEffect(() => {
     if (browsedDate) return;
@@ -71,7 +65,11 @@ export const MoonDial = () => {
 
   const goToTonight = () => {
     setLiveDates(getLiveDates(location));
-    setSelectedDate(null);
+    if (!searchParams.has("date") && !searchParams.has("moon")) return;
+    const params = new URLSearchParams(searchParams);
+    params.delete("date");
+    params.delete("moon");
+    setSearchParams(params);
   };
   
   const [isSouthernHemisphere, setIsSouthernHemisphere] = useState(false);
@@ -83,16 +81,15 @@ export const MoonDial = () => {
     }
   }, [isDetectedSouthern]);
 
-  // Keep the live view live on reload. A date in the URL pins the calendar.
-  useEffect(() => {
-    const dateParam = browsedDate ? formattedDate : null;
-    if (searchParams.get("date") === dateParam) return;
-
+  const setSelectedDate = (date: Date) => {
+    const nextDate = format(date, "yyyy-MM-dd");
+    if (!parseCalendarDate(nextDate)) return;
+    if (nextDate === dateParam && !searchParams.has("moon")) return;
     const params = new URLSearchParams(searchParams);
-    if (dateParam) params.set("date", dateParam);
-    else params.delete("date");
-    setSearchParams(params, { replace: true });
-  }, [browsedDate, formattedDate, searchParams, setSearchParams]);
+    params.set("date", nextDate);
+    params.delete("moon");
+    setSearchParams(params);
+  };
 
   const [windowWidth, setWindowWidth] = useState(
     typeof window !== "undefined" ? window.innerWidth : 1200
@@ -125,7 +122,7 @@ export const MoonDial = () => {
 
   const handleMoonClick = (id: number) => {
     if (id === index) return;
-    const newDate = getNearestDateForIndex(id, selectedDate, moonAngle);
+    const newDate = getNearestDateForIndex(id, selectedDate);
     if (newDate) setSelectedDate(newDate);
   };
 
@@ -213,6 +210,10 @@ export const MoonDial = () => {
             location={location}
             moonriseTime={moonriseTime}
             moonsetTime={moonsetTime}
+            showObservationTimes={browsedDate === null || hasObservationData}
+            observationsLoading={observationsLoading}
+            observationsFailed={observationsFailed}
+            onRequestObservations={requestObservations}
           />
           
           {/* BACKGROUND GLOW */}

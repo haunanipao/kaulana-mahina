@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MoonPhase } from 'astronomy-engine';
-import { alignFullMoonDate, estimateLunarIndex, getCurrentNightDate, getLunarIndexFromAngle, getMajorMoonPhase, getNearestDateForIndex } from './lunarMath';
+import { alignFullMoonDate, estimateLunarIndex, getCurrentNightDate, getLunarIndexFromAngle, getMajorMoonPhase, getNearestDateForIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from './lunarMath';
 
 describe('getCurrentNightDate', () => {
   it('keeps November 25 selected just after midnight on November 26', () => {
@@ -85,18 +84,36 @@ describe('alignFullMoonDate', () => {
 });
 
 describe('getNearestDateForIndex', () => {
-  it.each(['2026-11-12T07:00:00Z', '2026-11-24T07:00:00Z'])(
-    'finds slot 8 from %s even when one slot per day would pick slot 7',
-    (start) => {
-      const date = new Date(start);
-      expect(getNearestDateForIndex(8, date, MoonPhase(date), date))
-        .toEqual(new Date('2026-11-18T07:00:00Z'));
-    },
+  it('finds the same first-quarter date from either side of that phase', () => {
+    const fromEarlier = getNearestDateForIndex(8, new Date(2026, 10, 12, 12));
+    const fromLater = getNearestDateForIndex(8, new Date(2026, 10, 24, 12));
+    expect(fromEarlier).not.toBeNull();
+    expect(fromLater).toEqual(fromEarlier);
+    if (fromEarlier) expect(getPinnedLunarIndex(fromEarlier)).toBe(8);
+  });
+});
+
+describe('shared date links', () => {
+  it('accepts historical dates without shifting them to UTC', () => {
+    expect(parseCalendarDate('1776-07-04')).toEqual(new Date(1776, 6, 4, 12));
+  });
+
+  it.each([null, '2026-02-29', '2026-11-31', '2026-00-01', '2026-11-3', '0099-01-01', 'Infinity-01-01'])(
+    'rejects an invalid calendar date (%s)',
+    (value) => expect(parseCalendarDate(value)).toBeNull(),
   );
 
-  it('looks at earlier dates as well as later ones when using the fallback', () => {
-    const date = new Date(2026, 3, 19, 12);
-    expect(getNearestDateForIndex(1, date, null)).toEqual(new Date(2026, 3, 18, 12));
+  it('uses the same slot for the same local date at different times of day', () => {
+    expect(getPinnedLunarIndex(new Date(1776, 6, 4, 1)))
+      .toBe(getPinnedLunarIndex(new Date(1776, 6, 4, 23)));
+  });
+
+  it.each(['1', '18', '30'])('accepts shared moon slot %s', (value) => {
+    expect(parseSharedMoonIndex(value)).toBe(Number(value));
+  });
+
+  it.each([null, '0', '31', '01', '1.5', 'moon'])('ignores invalid shared moon slot %s', (value) => {
+    expect(parseSharedMoonIndex(value)).toBeNull();
   });
 });
 

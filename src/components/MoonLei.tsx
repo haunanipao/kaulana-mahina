@@ -18,6 +18,7 @@ const ProximityMoon = ({
   mouseX, 
   mouseY, 
   isActive, 
+  isTabStop,
   isSouthernHemisphere, 
   onMoonClick, 
   moonImgSize,
@@ -79,6 +80,8 @@ const ProximityMoon = ({
 
       <button
         type="button"
+        data-moon-id={moon.id}
+        tabIndex={isTabStop ? 0 : -1}
         aria-label={`${moon.id}. ${moon.name || moon.englishName}`}
         aria-current={isActive ? "true" : undefined}
         onMouseEnter={() => setIsHovered(true)}
@@ -131,6 +134,21 @@ const ProximityMoon = ({
 
 export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radius }: MoonLeiProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [focusedMoonId, setFocusedMoonId] = useState<number | null>(null);
+  const tabStopId = focusedMoonId ?? activeMoonId;
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const previous = event.key === "ArrowLeft" || event.key === "ArrowUp";
+    const next = event.key === "ArrowRight" || event.key === "ArrowDown";
+    if ((!previous && !next) || !(event.target instanceof HTMLButtonElement)) return;
+
+    const id = Number(event.target.dataset.moonId);
+    if (!id) return;
+    event.preventDefault();
+    const count = MOON_DATA.length;
+    const targetId = (id - 1 + (previous ? -1 : 1) + count) % count + 1;
+    containerRef.current?.querySelector<HTMLButtonElement>(`[data-moon-id="${targetId}"]`)?.focus();
+  };
   
   // Design Engineering: Proximity Values
   const mouseX = useMotionValue(9999);
@@ -168,10 +186,25 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
   return (
     <div 
       ref={containerRef}
+      role="group"
+      aria-label="Moon ring"
+      aria-describedby="moon-ring-keyboard-help"
+      onKeyDown={handleKeyDown}
+      onFocus={(event) => {
+        if (event.target instanceof HTMLButtonElement) {
+          setFocusedMoonId(Number(event.target.dataset.moonId));
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocusedMoonId(null);
+      }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="absolute inset-0 mt-5 pointer-events-auto"
     >
+      <span id="moon-ring-keyboard-help" className="sr-only">
+        Use the arrow keys to move around the ring and Enter to select a moon.
+      </span>
       <AnimatePresence mode="wait">
         <motion.div
           key={isSouthernHemisphere ? "south" : "north"}
@@ -188,6 +221,7 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
               mouseX={mouseX}
               mouseY={mouseY}
               isActive={moon.id === activeMoonId}
+              isTabStop={moon.id === tabStopId}
               isSouthernHemisphere={isSouthernHemisphere}
               onMoonClick={onMoonClick}
               moonImgSize={moonImgSize}

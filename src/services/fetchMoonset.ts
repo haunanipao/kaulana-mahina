@@ -1,12 +1,12 @@
 // src/services/fetchMoonset.ts
 // This is an api call to ipgeolocation.io for moon data
 // The location data is cached for 24 hours to be kind to the API credits from IPGeolocation
+import { format } from 'date-fns';
 
 export interface LunarLocationData {
   moonrise: string | null;
   moonset: string | null;
   moonAngle: unknown;
-  isSouthern: boolean;
   location: {
     city: string;
     country: string;
@@ -15,31 +15,34 @@ export interface LunarLocationData {
   } | null;
 }
 
-export const fetchMoonData = async (date?: Date): Promise<LunarLocationData> => {
-  const apiKey = import.meta.env.VITE_IPGEOLOCATION_API_KEY;
-  const targetDate = date || new Date();
-  const pad = (n: number) => n.toString().padStart(2, '0');
-  const dateStr = `${targetDate.getFullYear()}-${pad(targetDate.getMonth() + 1)}-${pad(targetDate.getDate())}`;
-  const CACHE_KEY = `lunar_data_${dateStr}`;
-  const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours
+const CACHE_DURATION = 24 * 60 * 60 * 1000;
+const LOCATION_CACHE_KEY = 'lunar_last_location';
+const inFlight = new Map<string, Promise<LunarLocationData | null>>();
 
-  // 1. Check Cache First
+const readCache = <T>(key: string): T | null => {
   try {
-    const cached = localStorage.getItem(CACHE_KEY);
+    const cached = localStorage.getItem(key);
     if (cached) {
       const { data, timestamp } = JSON.parse(cached);
-      const isFresh = Date.now() - timestamp < CACHE_DURATION;
-      const hasValidLocation = data && data.location && data.location.city && data.location.city !== "undefined";
-      
-      if (isFresh && hasValidLocation && data.moonAngle !== undefined) {
-        console.log("Using cached lunar data for:", dateStr, data.location.city);
-        return data;
-      }
+      if (Date.now() - timestamp < CACHE_DURATION) return data;
     }
   } catch (e) {
     console.warn("Cache read failed:", e);
   }
+  return null;
+};
 
+export const readCachedMoonData = (date: Date): LunarLocationData | null => {
+  const data = readCache<LunarLocationData>(`lunar_data_${format(date, 'yyyy-MM-dd')}`);
+  return data?.location?.city && data.location.city !== "undefined" && data.moonAngle !== undefined
+    ? data
+    : null;
+};
+
+export const readCachedMoonLocation = () => readCache<LunarLocationData['location']>(LOCATION_CACHE_KEY);
+
+const requestMoonData = async (dateStr: string): Promise<LunarLocationData | null> => {
+  const apiKey = import.meta.env.VITE_IPGEOLOCATION_API_KEY;
   try {
     // Calling with date parameter
     const url = `https://api.ipgeolocation.io/astronomy?apiKey=${apiKey}&date=${dateStr}`;
@@ -51,7 +54,6 @@ export const fetchMoonData = async (date?: Date): Promise<LunarLocationData> => 
       moonrise: data.moonrise && data.moonrise !== "-:-" ? data.moonrise : null,
       moonset: data.moonset && data.moonset !== "-:-" ? data.moonset : null,
       moonAngle: data.moon_angle ?? null,
-      isSouthern: data.location ? parseFloat(data.location.latitude) < 0 : false,
       location: data.location ? {
         city: data.location.city || "your city",
         country: data.location.country_name || "",
@@ -64,10 +66,13 @@ export const fetchMoonData = async (date?: Date): Promise<LunarLocationData> => 
 
     // 2. Save to Cache
     try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify({
+      localStorage.setItem(`lunar_data_${dateStr}`, JSON.stringify({
         data: result,
         timestamp: Date.now()
       }));
+      if (result.location) {
+        localStorage.setItem(LOCATION_CACHE_KEY, JSON.stringify({ data: result.location, timestamp: Date.now() }));
+      }
     } catch (error) {
       console.warn("Cache write failed:", error);
     }
@@ -75,12 +80,19 @@ export const fetchMoonData = async (date?: Date): Promise<LunarLocationData> => 
     return result;
   } catch (error) {
     console.error("Fetch failed:", error);
-    return {
-      moonrise: null,
-      moonset: null,
-      moonAngle: null,
-      isSouthern: false,
-      location: null
-    };
+    return null;
   }
+};
+
+export const fetchMoonData = (date: Date): Promise<LunarLocationData | null> => {
+  const cached = readCachedMoonData(date);
+  if (cached) return Promise.resolve(cached);
+
+  const dateStr = format(date, 'yyyy-MM-dd');
+  const pending = inFlight.get(dateStr);
+  if (pending) return pending;
+
+  const request = requestMoonData(dateStr).finally(() => inFlight.delete(dateStr));
+  inFlight.set(dateStr, request);
+  return request;
 };

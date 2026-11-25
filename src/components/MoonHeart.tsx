@@ -25,6 +25,10 @@ interface MoonHeartProps {
   } | null;
   moonriseTime?: string | null;
   moonsetTime?: string | null;
+  showObservationTimes: boolean;
+  observationsLoading: boolean;
+  observationsFailed: boolean;
+  onRequestObservations: () => void;
 }
 
 export const MoonHeart = ({ 
@@ -33,7 +37,11 @@ export const MoonHeart = ({
   isSouthernHemisphere, 
   location,
   moonriseTime,
-  moonsetTime 
+  moonsetTime,
+  showObservationTimes,
+  observationsLoading,
+  observationsFailed,
+  onRequestObservations,
 }: MoonHeartProps) => {
   const displayRise = formatTime(moonriseTime);
   const displaySet = formatTime(moonsetTime);
@@ -43,6 +51,7 @@ export const MoonHeart = ({
   const handleShare = async () => {
     const url = new URL(window.location.href);
     url.searchParams.set("date", dateParam);
+    url.searchParams.set("moon", String(activeMoon.id));
     const shareData = {
       title: "Kaulana Mahina",
       text: `Check out tonight's Hawaiian Moon Phase: ${activeMoon.name}! 🌑`,
@@ -102,31 +111,37 @@ export const MoonHeart = ({
             transition={{ duration: 0.3, ease: "easeOut" }}
             className="flex flex-col items-center pointer-events-auto"
           >
-            <HawaiianTerm 
-              term={activeMoon.name}
-              definition={consolidatedDescription as any}
-              source="David Malo, Hawaiian Antiquities"
-              showHighlight={false}
-            >
-              <div className="flex flex-col items-center cursor-pointer group">
-                <img
-                  src={activeMoon.image}
-                  alt={activeMoon.name}
-                  className={`w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] md:w-[240px] md:h-[240px] object-cover transition-transform duration-300 group-hover:scale-105
-                    ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`} 
-                />
-                
-                <div className="flex flex-col mt-[20px] gap-[10px]">
-                  <span className="text-[var(--color-accent-soft)] text-xs sm:text-sm md:text-xs font-body font-bold uppercase tracking-[0.5em]">
-                    Moon {activeMoon.id} of 30 <br /> 
-                    {activeMoon.anahulu}
-                  </span>
-                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-body font-bold text-white tracking-tight group-hover:text-[var(--color-accent-soft)] transition-colors leading-tight">
-                    {activeMoon.name}
-                  </h2>
-                </div>
+            <div className="relative flex flex-col items-center group">
+              <img
+                src={activeMoon.image}
+                alt={activeMoon.name}
+                className={`w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] md:w-[240px] md:h-[240px] object-cover transition-transform duration-300 group-hover:scale-105
+                  ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`}
+              />
+
+              <div className="flex flex-col mt-[20px] gap-[10px]">
+                <span className="text-[var(--color-accent-soft)] text-xs sm:text-sm md:text-xs font-body font-bold uppercase tracking-[0.5em]">
+                  Moon {activeMoon.id} of 30 <br />
+                  {activeMoon.anahulu}
+                </span>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-body font-bold text-white tracking-tight group-hover:text-[var(--color-accent-soft)] transition-colors leading-tight">
+                  {activeMoon.name}
+                </h2>
               </div>
-            </HawaiianTerm>
+              <HawaiianTerm
+                term={activeMoon.name}
+                definition={consolidatedDescription}
+                source="David Malo, Hawaiian Antiquities"
+                showHighlight={false}
+                triggerAsChild
+              >
+                <button
+                  type="button"
+                  aria-label={`About ${activeMoon.name}`}
+                  className="absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                />
+              </HawaiianTerm>
+            </div>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -140,6 +155,7 @@ export const MoonHeart = ({
             </div>
           )}
 
+          {showObservationTimes ? (
           <div className="flex items-center justify-center gap-[30px] md:gap-[50px] w-full">
             <div className="flex flex-col items-center gap-[10px]">
               <div className="flex items-center gap-[10px]">
@@ -197,6 +213,19 @@ export const MoonHeart = ({
               </motion.span>
             </div>
           </div>
+          ) : (
+            <div className="flex min-h-[70px] flex-col items-center justify-center gap-2 font-body">
+              <button
+                type="button"
+                aria-disabled={observationsLoading}
+                onClick={observationsLoading ? undefined : onRequestObservations}
+                className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/90 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                {observationsLoading ? "Loading local times…" : "Show local rise and set times"}
+              </button>
+              {observationsFailed && <p role="status" className="text-xs text-white/80">Local times unavailable. Try again.</p>}
+            </div>
+          )}
 
           <div className="flex justify-center w-full pt-[5px] pb-[10px]">
             <button

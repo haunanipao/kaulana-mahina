@@ -9,9 +9,10 @@ import { hawaiianDictionary, DICTIONARY_SOURCE, DICTIONARY_CREDIT } from "../dat
 interface HawaiianTermProps {
   term?: string;
   children: React.ReactNode;
-  definition?: string;
+  definition?: React.ReactNode;
   source?: string;
   showHighlight?: boolean;
+  triggerAsChild?: boolean;
 }
 
 export const HawaiianTerm = ({ 
@@ -19,7 +20,8 @@ export const HawaiianTerm = ({
   children,
   definition: customDefinition,
   source: customSource,
-  showHighlight = true
+  showHighlight = true,
+  triggerAsChild = false,
 }: HawaiianTermProps) => {
   const lookupKey = (term || (typeof children === "string" ? children : "")).toLowerCase();
   const definition = customDefinition || hawaiianDictionary[lookupKey];
@@ -33,12 +35,14 @@ export const HawaiianTerm = ({
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <span className={showHighlight ? "hawaiian-highlight cursor-help underline decoration-dotted decoration-white/20 underline-offset-4 hover:decoration-white/50 transition-colors" : "cursor-pointer"}>
-          {children}
-        </span>
+      <PopoverTrigger
+        asChild={triggerAsChild}
+        className={showHighlight ? "hawaiian-highlight cursor-help underline decoration-dotted decoration-white/20 underline-offset-4 hover:decoration-white/50 transition-colors" : "cursor-pointer"}
+      >
+        {children}
       </PopoverTrigger>
       <PopoverContent 
+        aria-label={term ? `About ${term}` : "Glossary definition"}
         sideOffset={8}
         className="!bg-black border border-white/30 text-white p-6 max-w-sm rounded-[2rem] shadow-[0_25px_60px_rgba(0,0,0,1)] z-[9999]"
       >
@@ -48,14 +52,14 @@ export const HawaiianTerm = ({
               {lookupKey}
             </p>
           </div>
-          <p className="font-body font-light text-base leading-relaxed text-white/90">
+          <div className="font-body font-light text-base leading-relaxed text-white/90">
             {definition}
-          </p>
+          </div>
           <div className="pt-2 flex flex-col gap-1">
             <div className="h-px w-full bg-gradient-to-r from-[var(--color-accent-soft)]/50 to-transparent" />
-            <div className="flex justify-between items-center text-[9px] text-white/40 uppercase tracking-[0.08em] font-medium italic">
+            <div className="flex justify-between items-center text-[9px] text-white/70 uppercase tracking-[0.08em] font-medium italic">
               <span>{displayCredit}</span>
-              <span className="opacity-70">{displaySource}</span>
+              <span>{displaySource}</span>
             </div>
           </div>
         </div>
