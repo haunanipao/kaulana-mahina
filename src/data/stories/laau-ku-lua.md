@@ -3,7 +3,7 @@
   "slug": "laau-ku-lua",
   "title": "Laau Ku Lua",
   "eventDate": "''",
-  "abstract": "‘o nā hōkū nō nā kiu o ka lani. —“The stars are the eyes of heaven.”",
+  "abstract": "***‘o nā hōkū nō nā kiu o ka lani***. —“The stars are the eyes of heaven.”",
   "heroMedia": [
     {
       "type": "image",
@@ -22,6 +22,6 @@
 }
 ---
 
-‘o nā hōkū nō nā kiu o ka lani. 
+***‘o nā hōkū nō nā kiu o ka lani***.
 
 —“The stars are the eyes of heaven.”

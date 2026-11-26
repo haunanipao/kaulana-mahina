@@ -3,7 +3,7 @@
   "slug": "guided-by-the-stars-hokulea",
   "title": "Guided by the Stars - Hōkūleʻa",
   "eventDate": "8 May 1976",
-  "abstract": "The legendary double-hulled voyaging canoe departed from Honolua Bay on her historic maiden voyage to Tahiti.",
+  "abstract": "The legendary double-hulled voyaging canoe departed from ***Honolua*** Bay on her historic maiden voyage to Tahiti.",
   "heroMedia": [
     {
       "type": "image",
@@ -42,10 +42,10 @@
 }
 ---
 
-The legendary double-hulled voyaging canoe (waʻa kaulua) Hōkūleʻa departed from Honolua Bay, Maui, on her historic maiden voyage to Tahiti. Navigating without a single modern instrument, the crew relied entirely on the ancient, traditional arts of wayfinding—reading the ocean swells, the winds, and the celestial paths of the night sky.
+The legendary double-hulled voyaging canoe (***Waʻa Kaulua***) ***Hōkūleʻa*** departed from ***Honolua*** Bay, ***Maui***, on her historic maiden voyage to Tahiti. Navigating without a single modern instrument, the crew relied entirely on the ancient, traditional arts of wayfinding—reading the ocean swells, the winds, and the celestial paths of the night sky.
 
-Named after the Star of Gladness (Arcturus), the zenith star of Hawaiʻi, Hōkūleʻa successfully arrived in Tahiti on June 4, proving to the world that ancestral Polynesians intentionally explored and settled the vast Pacific. Decades later, her journey continues; following a powerful cultural exchange voyage to Aotearoa in 2025, Hōkūleʻa reclaims the oceans and breathing life back into Hawaiian identity.
+Named after the Star of Gladness (Arcturus), the zenith star of ***Hawaiʻi***, ***Hōkūleʻa*** successfully arrived in Tahiti on June 4, proving to the world that ancestral Polynesians intentionally explored and settled the vast Pacific. Decades later, her journey continues; following a powerful cultural exchange voyage to Aotearoa in 2025, ***Hōkūleʻa*** reclaims the oceans and breathing life back into Hawaiian identity.
 
-Happy 50 years Hōkūle‘a!
+Happy 50 years ***Hōkūle‘a***!
 
-Side Note: Thank you parents who named your child Hōkūle‘a. 🌟
+Side Note: Thank you parents who named your child ***Hōkūle‘a***. 🌟

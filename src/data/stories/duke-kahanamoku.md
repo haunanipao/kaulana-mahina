@@ -3,7 +3,7 @@
   "slug": "duke-kahanamoku",
   "title": "Duke Kahanamoku, the Big Papa Surf!",
   "eventDate": "24 August 1890 - 22 January 1968",
-  "abstract": "Duke Kahanamoku is everyone's favourite iconic surfer.",
+  "abstract": "Duke ***Kahanamoku*** is everyone's favourite iconic surfer.",
   "heroMedia": [
     {
       "type": "image",
@@ -79,8 +79,8 @@
 }
 ---
 
-Duke Paoa Kahinu Mokoe Hulikohola Kahanamoku, born on 24 August 1890 in Honolulu, won gold in the 100-meter freestyle at the 1912 Summer Olympics in Stockholm, Sweden. He also competed in 1920 Antwerp, Belgium, 1924 Paris, France and 1932 Los Angeles, USA Olympics winning 5 medals in total (3 gold and 2 silver). Besides swimming, he was a backup on the US waterpolo team. 
+Duke ***Paoa Kahinu Mokoe Hulikohola Kahanamoku***, born on 24 August 1890 in ***Honolulu***, won gold in the 100-meter freestyle at the 1912 Summer Olympics in Stockholm, Sweden. He also competed in 1920 Antwerp, Belgium, 1924 Paris, France and 1932 Los Angeles, USA Olympics winning 5 medals in total (3 gold and 2 silver). Besides swimming, he was a backup on the US waterpolo team.
 
-Duke was a surfer and a waterman. With his 16 ft (4.9m), 114lb (52kg) koa wood surf board he called 'papa nui', he popularised surfing worldwide through exhibitions in California, Aotearoa, and Australia to name a few. He was an actor in a few Hollywood films. He served as a longtime Waikīkī lifeguard and as Honolulu sheriff from 1935 to 1961. Despite global fame, when the world saw Duke, they saw Hawai'i. He consistently carried himself with aloha representing Hawaiian culture on the world stage at a time when it was often misunderstood or overlooked.
+Duke was a surfer and a waterman. With his 16 ft (4.9m), 114lb (52kg) ***Koa*** wood surf board he called '***Papa Nui***', he popularised surfing worldwide through exhibitions in California, Aotearoa, and Australia to name a few. He was an actor in a few Hollywood films. He served as a longtime ***Waikīkī*** lifeguard and as ***Honolulu*** sheriff from 1935 to 1961. Despite global fame, when the world saw Duke, they saw ***Hawai'i***. He consistently carried himself with ***Aloha*** representing Hawaiian culture on the world stage at a time when it was often misunderstood or overlooked.
 
-He passed away on January 22, 1968 and was buried at sea. There are many memorials to Duke Kahanamoku across Hawai‘i and the world, including a statue in Waikīkī 1990 and a first class commemorative stamp issued on 24 August 2002.
+He passed away on January 22, 1968 and was buried at sea. There are many memorials to Duke ***Kahanamoku*** across ***Hawai‘i*** and the world, including a statue in ***Waikīkī*** 1990 and a first class commemorative stamp issued on 24 August 2002.

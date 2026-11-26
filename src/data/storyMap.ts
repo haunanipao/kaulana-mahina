@@ -30,13 +30,13 @@ export const STORY_MAP: Record<number, string> = {
   21: "guided-by-the-stars-hokulea",
   22: "kohemalamalama-the-fight-for-kahoolawe",
   23: "tourist-loses-his-damn-mind",
-  24: "now-is-the-hour",
+  24: "",
   25: "",
   26: "",
   27: "",
   28: "",
-  29: "",
-  30: "kulu",
+  29: "kulu",
+  30: "now-is-the-hour",
 
 };
 

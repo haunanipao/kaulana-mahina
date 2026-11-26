@@ -3,11 +3,11 @@
   "slug": "laau-pau",
   "title": "Laau Pau",
   "eventDate": "''",
-  "abstract": "‘o nā hōkū nō nā kiu o ka lani. —“The stars are the eyes of heaven.”",
+  "abstract": "***‘o nā hōkū nō nā kiu o ka lani***. —“The stars are the eyes of heaven.”",
   "heroMedia": [
     {
       "type": "image",
-      "url": "https://x.com/111_carina/status/2063218342349906417/photo/3",
+      "url": "",
       "alt": "",
       "caption": ""
     }
@@ -22,6 +22,6 @@
 }
 ---
 
-‘o nā hōkū nō nā kiu o ka lani. 
+***‘o nā hōkū nō nā kiu o ka lani***.
 
 —“The stars are the eyes of heaven.”

@@ -6,18 +6,13 @@ describe('getCurrentNightDate', () => {
     expect(getCurrentNightDate(new Date(2026, 10, 26, 0, 25))).toEqual(new Date(2026, 10, 25, 12));
   });
 
-  it('keeps the previous night through daylight and falls back to 6 p.m. without a location', () => {
-    expect(getCurrentNightDate(new Date(2026, 10, 26, 12))).toEqual(new Date(2026, 10, 25, 12));
-    expect(getCurrentNightDate(new Date(2026, 10, 26, 18))).toEqual(new Date(2026, 10, 26, 12));
+  it('changes the live date at 6 a.m. local time', () => {
+    expect(getCurrentNightDate(new Date(2026, 10, 26, 5, 59))).toEqual(new Date(2026, 10, 25, 12));
+    expect(getCurrentNightDate(new Date(2026, 10, 26, 6))).toEqual(new Date(2026, 10, 26, 12));
   });
 
-  it('uses the actual sunset when Auckland coordinates are available', () => {
-    const auckland = { lat: -36.85, lon: 174.76 };
-    const beforeSunset = new Date('2026-11-26T07:00:00Z');
-    const afterSunset = new Date('2026-11-26T08:00:00Z');
-    const civilDate = afterSunset.getDate();
-    expect(getCurrentNightDate(beforeSunset, auckland).getDate()).toBe(civilDate - 1);
-    expect(getCurrentNightDate(afterSunset, auckland).getDate()).toBe(civilDate);
+  it('shows November 26 in the afternoon without waiting for sunset', () => {
+    expect(getCurrentNightDate(new Date(2026, 10, 26, 15, 9))).toEqual(new Date(2026, 10, 26, 12));
   });
 });
 
@@ -76,6 +71,12 @@ describe('alignFullMoonDate', () => {
 
   it('uses slot 16 if the angle still rounds to full on the following date', () => {
     expect(alignFullMoonDate(followingDay, 15)).toBe(16);
+  });
+
+  it('keeps the following date in slot 16 when the angle already points to slot 17', () => {
+    const roundedSlot = getLunarIndexFromAngle(200.77) ?? 30;
+    expect(roundedSlot).toBe(17);
+    expect(alignFullMoonDate(followingDay, roundedSlot)).toBe(16);
   });
 
   it('leaves a quarter-moon slot alone', () => {

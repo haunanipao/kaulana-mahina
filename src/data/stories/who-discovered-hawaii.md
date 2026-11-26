@@ -3,7 +3,7 @@
   "slug": "who-discovered-hawaii",
   "title": "Who discovered Hawai'i?",
   "eventDate": "around 1000 AD",
-  "abstract": "With knowledge, confidence and potential, the Kānaka Maoli claimed the Hawai'i archipelago as home.",
+  "abstract": "With knowledge, confidence and potential, the ***Kānaka Maoli*** claimed the ***Hawai'i*** archipelago as home.",
   "heroMedia": [
     {
       "type": "image",
@@ -81,17 +81,17 @@
 }
 ---
 
-In the before times, around 1000 AD, give or take, Pasifika voyagers accomplished something extraordinary and deliberate. They crossed thousands of kilometers of open ocean in fleets of massive double-hulled canoes (waʻa kaulua), carrying entire families, livestock, plant stocks, and supplies on a purposeful quest to find new homes.
+In the before times, around 1000 AD, give or take, Pasifika voyagers accomplished something extraordinary and deliberate. They crossed thousands of kilometers of open ocean in fleets of massive double-hulled canoes (***Waʻa Kaulua***), carrying entire families, livestock, plant stocks, and supplies on a purposeful quest to find new homes.
 
-These expeditions were guided by skilled Navigators who read the natural world to chart their course. They tracked deep-ocean swells, observed the flight paths of migratory birds such as the Golden Plover, and used a precise lunar calendar to mark the seasons. At night, they followed a celestial pathway to Hōkūleʻa (Arcturus)—the "Star of Gladness"—the zenith star that passes directly over Hawaiʻi.
+These expeditions were guided by skilled Navigators who read the natural world to chart their course. They tracked deep-ocean swells, observed the flight paths of migratory birds such as the Golden Plover, and used a precise lunar calendar to mark the seasons. At night, they followed a celestial pathway to ***Hōkūleʻa*** (Arcturus)—the "Star of Gladness"—the zenith star that passes directly over ***Hawaiʻi***.
 
-They discovered an incredibly isolated archipelago in the middle of the Pacific. Hawaiʻi was a pristine island chain, untouched by humans and devoid of land mammals. Instead, it was a sanctuary for unique bird species, including massive flightless waterfowl, alongside monk seals, green sea turtles, and lush native forests.
+They discovered an incredibly isolated archipelago in the middle of the Pacific. ***Hawaiʻi*** was a pristine island chain, untouched by humans and devoid of land mammals. Instead, it was a sanctuary for unique bird species, including massive flightless waterfowl, alongside monk seals, green sea turtles, and lush native forests.
 
-According to oral tradition, these voyagers first made landfall in the breathtaking Waipiʻo Valley, the cradle of Hawaiian civilization, before expanding across the islands.
+According to oral tradition, these voyagers first made landfall in the breathtaking ***Waipiʻo*** Valley, the cradle of Hawaiian civilization, before expanding across the islands.
 
-They brought with them a culture deeply bound to the land (ʻāina) and designed to thrive in harmony with the environment. To survive, they introduced a carefully curated ecosystem of "canoe plants" and animals, including taro (kalo), sweet potato (ʻuala), sugarcane, breadfruit, bananas, yams, pigs, chickens, and dogs. They organized the islands into ahupuaʻa—self-sustaining land divisions stretching from the mountain peaks (mauna) to the sea (moana)—and used sophisticated agricultural and aquacultural systems to sustain their communities.
+They brought with them a culture deeply bound to the land (***ʻĀina***) and designed to thrive in harmony with the environment. To survive, they introduced a carefully curated ecosystem of "canoe plants" and animals, including taro (***Kalo***), sweet potato (***ʻUala***), sugarcane, breadfruit, bananas, yams, pigs, chickens, and dogs. They organized the islands into ***Ahupuaʻa***—self-sustaining land divisions stretching from the mountain peaks (***Mauna***) to the sea (***Moana***)—and used sophisticated agricultural and aquacultural systems to sustain their communities.
 
-This was no singular fluke. Multiple migratory waves sailed north from the Marquesas and Tahiti and south to Aotearoa. After 1200 AD, following the arrival of the Tahitian high priest Pāʻao, these long-distance voyages gradually faded as Hawaiians turned inward, allowing their unique and richly distinctive culture to flourish. By the 13th century, thriving settlements existed throughout the main islands.
+This was no singular fluke. Multiple migratory waves sailed north from the Marquesas and Tahiti and south to Aotearoa. After 1200 AD, following the arrival of the Tahitian high priest ***Pāʻao***, these long-distance voyages gradually faded as Hawaiians turned inward, allowing their unique and richly distinctive culture to flourish. By the 13th century, thriving settlements existed throughout the main islands.
 
 Meanwhile, on the other side of the world...
 
@@ -103,4 +103,4 @@ Like Pasifika navigators, Norse sailors were skilled mariners. But their expansi
 
 It does raise an interesting question: would the Vikings and Hawaiians have gotten along?
 
-The maritime divide was absolute. What Pasifika peoples achieved in settling the vast ocean triangle stretching from Hawaiʻi to Rapa Nui (Easter Island) to Aotearoa (New Zealand) was unlike anything else on Earth. They conquered the largest ocean on the planet, found a beautiful home and thrived in isolation for centuries before the British arrived in the 18th century.
+The maritime divide was absolute. What Pasifika peoples achieved in settling the vast ocean triangle stretching from ***Hawaiʻi*** to Rapa Nui (Easter Island) to Aotearoa (New Zealand) was unlike anything else on Earth. They conquered the largest ocean on the planet, found a beautiful home and thrived in isolation for centuries before the British arrived in the 18th century.
