@@ -1,12 +1,21 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
-import { AutoHighlight } from "../utils/hawaiianUtils";
 import { MoonStoryData } from "../hooks/useMoonStory";
 
 interface MoonStoryContentProps {
   history: MoonStoryData;
 }
+
+const StoryProse = ({ text }: { text: string }) => (
+  <>
+    {text.split(/(\*\*\*[^*\n]+\*\*\*)/g).map((part, index) =>
+      index % 2 === 1
+        ? <i key={index} lang="haw" className="font-semibold">{part.slice(3, -3)}</i>
+        : part,
+    )}
+  </>
+);
 
 export const MoonStoryContent = ({ history }: MoonStoryContentProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -24,7 +33,7 @@ export const MoonStoryContent = ({ history }: MoonStoryContentProps) => {
           </div>
 
           <p className="text-white/90 text-xl md:text-2xl font-body font-light leading-relaxed italic border-l-2 border-white/20 pl-[25px] my-[20px]">
-            {history.abstract || "A journey through the historic nights of the Hawaiian lunar cycle. ‘O nā hōkū nō nā kiu o ka lani. —“The stars are the eyes of heaven.”"}
+            <StoryProse text={history.abstract || "A journey through the historic nights of the Hawaiian lunar cycle. ***‘O nā hōkū nō nā kiu o ka lani***. —“The stars are the eyes of heaven.”"} />
           </p>
       </div>
 
@@ -41,7 +50,7 @@ export const MoonStoryContent = ({ history }: MoonStoryContentProps) => {
               <div className="flex-1 lg:w-[65%] text-white/80 font-body font-light leading-relaxed text-lg">
                 {history.story.map((para, i) => (
                   <p key={i} className="mb-[25px]">
-                    <AutoHighlight text={para} />
+                    <StoryProse text={para} />
                   </p>
                 ))}
               </div>

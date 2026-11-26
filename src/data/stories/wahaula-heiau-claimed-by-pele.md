@@ -3,7 +3,7 @@
   "slug": "wahaula-heiau-claimed-by-pele",
   "title": "Test",
   "eventDate": "10 August 1997",
-  "abstract": "The ancient Wahaula Heiau is claimed by the flowing lava of Pele.",
+  "abstract": "The ancient ***Wahaula Heiau*** is claimed by the flowing lava of ***Pele***.",
   "heroMedia": [
     {
       "type": "image",
@@ -19,4 +19,4 @@
 
 
 
-Waha‘ula Heiau was claimed by the flowing lava of Pele.
+***Waha‘ula Heiau*** was claimed by the flowing lava of ***Pele***.

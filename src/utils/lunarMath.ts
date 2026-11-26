@@ -1,4 +1,4 @@
-import { Body, MoonPhase, Observer, SearchMoonPhase, SearchMoonQuarter, SearchRiseSet } from 'astronomy-engine';
+import { MoonPhase, SearchMoonPhase, SearchMoonQuarter } from 'astronomy-engine';
 import { addDays, format, isValid, parseISO, startOfDay } from 'date-fns';
 
 const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
@@ -6,40 +6,16 @@ const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
 // Using 12:00 PM as the anchor prevents "boundary hop" errors.
 const REFERENCE_DATE = new Date(2026, 3, 18, 12, 0, 0).getTime();
 
-/** Return the date of the most recent sunset, using 6 p.m. if sunset is unavailable. */
-export const getCurrentNightDate = (now: Date, location?: { lat: number; lon: number } | null): Date => {
-  const start = startOfDay(now);
-  const end = addDays(start, 1);
-  const fallback = new Date(start);
-  fallback.setHours(18);
-  let sunset = fallback;
-  if (location && Number.isFinite(location.lat) && Math.abs(location.lat) <= 90
-    && Number.isFinite(location.lon) && Math.abs(location.lon) <= 180) {
-    const observer = new Observer(location.lat, location.lon, 0);
-    const event = SearchRiseSet(Body.Sun, observer, -1, start, (end.getTime() - start.getTime()) / 86_400_000);
-    if (event && event.date < end) sunset = event.date;
-  }
-
-  const date = addDays(now, now < sunset ? -1 : 0);
+/** Keep the previous night's date until 6 a.m. in the browser's time zone. */
+export const getCurrentNightDate = (now: Date): Date => {
+  const date = addDays(now, now.getHours() < 6 ? -1 : 0);
   date.setHours(12, 0, 0, 0);
   return date;
 };
 
 // Original average-cycle model, retained for dates without astronomy data.
 export const estimateLunarIndex = (date: Date): number => {
-  const calculationDate = new Date(date);
-  
-  // 1. Apply Midnight Shield (12 AM - 6 AM counts as previous night)
-  const hours = calculationDate.getHours();
-  if (hours >= 0 && hours < 6) {
-    calculationDate.setDate(calculationDate.getDate() - 1);
-  }
-
-  // Set the calculation time to Noon to match the REFERENCE_DATE's "neutral" time
-  // This ensures we are comparing Day-to-Day rather than Millisecond-to-Millisecond
-  calculationDate.setHours(12, 0, 0, 0);
-
-  const elapsed = calculationDate.getTime() - REFERENCE_DATE;
+  const elapsed = getCurrentNightDate(date).getTime() - REFERENCE_DATE;
   
   // 2. Calculate the fraction of the current cycle
   const fraction = ((elapsed % CYCLE) + CYCLE) % CYCLE / CYCLE;
@@ -72,14 +48,14 @@ export const parseCalendarDate = (value: string | null): Date | null => {
 export const parseSharedMoonIndex = (value: string | null): number | null =>
   value && /^(?:[1-9]|[12][0-9]|30)$/.test(value) ? Number(value) : null;
 
-/** Reserve the full-moon entry for the local calendar date of the event. */
+/** Keep the full-moon date and the following night in slots 15 and 16. */
 export const alignFullMoonDate = (date: Date, index: number): number => {
   const start = startOfDay(date);
-  const end = new Date(start);
-  end.setDate(end.getDate() + 1);
+  const previous = addDays(start, -1);
+  const end = addDays(start, 1);
 
-  const fullMoon = SearchMoonPhase(180, start, (end.getTime() - start.getTime()) / 86_400_000);
-  if (fullMoon && fullMoon.date < end) return 15;
+  const fullMoon = SearchMoonPhase(180, previous, (end.getTime() - previous.getTime()) / 86_400_000);
+  if (fullMoon && fullMoon.date < end) return fullMoon.date < start ? 16 : 15;
 
   if (index === 15) return MoonPhase(start) < 180 ? 14 : 16;
   return index;

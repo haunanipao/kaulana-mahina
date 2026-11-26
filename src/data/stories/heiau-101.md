@@ -118,17 +118,17 @@
 
 Outline
 
-Describe what a heiau is, its history, and how it was used by the Hawaiians. 
-Provide examples of heiaus
-Luakini - sacrifice
-Papa Heiau - woman temple
+Describe what a ***Heiau*** is, its history, and how it was used by the Hawaiians.
+Provide examples of ***Heiaus***
+***Luakini*** - sacrifice
+***Papa Heiau*** - woman temple
 other things
 Birthing rocks
 
 pictures
 
-hawaii - puukohola, mookini, ahuena
-papa heiau
+***Hawaii*** - ***Puukohola***, ***Mookini***, ***Ahuena***
+***Papa Heiau***
 
 lost of knowledge and science.
 

@@ -26,9 +26,9 @@ const phaseTimeFormat = new Intl.DateTimeFormat(undefined, {
   timeZoneName: "short",
 });
 
-const getLiveDates = (location?: { lat: number; lon: number } | null) => {
+const getLiveDates = () => {
   const now = new Date();
-  return { civil: startOfDay(now), night: getCurrentNightDate(now, location) };
+  return { civil: startOfDay(now), night: getCurrentNightDate(now) };
 };
 
 export const MoonDial = () => {
@@ -51,7 +51,7 @@ export const MoonDial = () => {
   useEffect(() => {
     if (browsedDate) return;
     const refresh = () => {
-      const dates = getLiveDates(location);
+      const dates = getLiveDates();
       setLiveDates((previous) =>
         isSameDay(previous.civil, dates.civil) && isSameDay(previous.night, dates.night)
           ? previous
@@ -61,10 +61,10 @@ export const MoonDial = () => {
     refresh();
     const timer = window.setInterval(refresh, 15_000);
     return () => window.clearInterval(timer);
-  }, [browsedDate, location]);
+  }, [browsedDate]);
 
   const goToTonight = () => {
-    setLiveDates(getLiveDates(location));
+    setLiveDates(getLiveDates());
     if (!searchParams.has("date") && !searchParams.has("moon")) return;
     const params = new URLSearchParams(searchParams);
     params.delete("date");

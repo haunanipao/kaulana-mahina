@@ -42,15 +42,15 @@
 }
 ---
 
-Talk about society before Pa'ao. This is an educated guess - When Hawaiians traveled to Hawai'i, most likely they did not sleep by gender, or eat foods by gender because the ocean situation may not support this. Fishing was most likely their main food, an any food that travels well. Not sure the genders would not eat together or sleep together.
+Talk about society before ***Pa'ao***. This is an educated guess - When Hawaiians traveled to ***Hawai'i***, most likely they did not sleep by gender, or eat foods by gender because the ocean situation may not support this. Fishing was most likely their main food, an any food that travels well. Not sure the genders would not eat together or sleep together.
 
-Then immigrating to a new land, they had to build and cultivate their food, and crops. They would focus on building taro patchs (lo'i kalo) and fish ponds, and building their camp sites such as heiaus, woman tent, cooking houses and sleeping houses. and exploring and expanding the hawaiian population.  
+Then immigrating to a new land, they had to build and cultivate their food, and crops. They would focus on building taro patchs (***Lo'i Kalo***) and fish ponds, and building their camp sites such as ***Heiaus***, woman tent, cooking houses and sleeping houses. and exploring and expanding the hawaiian population.
 
 The Hawaiians, were healthy and strong. They were able to survive and thrive on a new land. It is highly unlikely that they had deceases such as small pox.
 
-In the 13th century, High Priest Pa'ao comes to hawaii and he's not impressed with what he seas and tells the Hawaiians that they are not living up to their potential as he sees it.  He lays down new social religious rules that the hawaiians adapt to in their society.  He's brought back human sacrifice at luakini heiaus.
+In the 13th century, High Priest ***Pa'ao*** comes to ***Hawaii*** and he's not impressed with what he seas and tells the Hawaiians that they are not living up to their potential as he sees it.  He lays down new social religious rules that the hawaiians adapt to in their society.  He's brought back human sacrifice at ***Luakini*** ***Heiaus***.
 
-Caste system - Monarchy, Priest and Specialists, Commoner, Untouchables Pre-contact Hawaiian society was organized into five major classes: Ali'i (nobility), Kahuna (priests and experts), Maka'ainana (commoners), Kauwa (outcasts), and Kauwā (slaves). Each class had distinct roles and levels of influence, with the Ali'i and Kahuna at the top of the hierarchy.
+Caste system - Monarchy, Priest and Specialists, Commoner, Untouchables Pre-contact Hawaiian society was organized into five major classes: ***Ali'i*** (nobility), ***Kahuna*** (priests and experts), ***Maka'ainana*** (commoners), ***Kauwa*** (outcasts), and ***Kauwā*** (slaves). Each class had distinct roles and levels of influence, with the ***Ali'i*** and ***Kahuna*** at the top of the hierarchy.
 
 Expand on slave and
 

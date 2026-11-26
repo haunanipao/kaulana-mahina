@@ -102,6 +102,6 @@
 }
 ---
 
-‘O nā hōkū nō nā kiu o ka lani. 
+***‘O nā hōkū nō nā kiu o ka lani***.
 
 —“The stars are the eyes of heaven.”
