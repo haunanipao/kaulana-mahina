@@ -9,11 +9,11 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react"; 
 import { MOON_DATA } from "../data/moons";
-import { getCurrentNightDate, getMajorMoonPhase, getNearestDateForIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
+import { getCurrentNightDate, getMajorMoonPhase, getNearestDateForIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
 import { MoonHeader } from "../components/MoonHeader2";
 import { MoonLei } from "../components/MoonLei";
 import { MoonHeart } from "../components/MoonHeart";
-import { MoonInfoCards } from '../components/MoonInfoCards';
+// import { MoonInfoCards } from '../components/MoonInfoCards';
 import { useLunarEngine } from "../hooks/useLunarEngine";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { addDays, format, isSameDay, startOfDay, subDays } from "date-fns";
@@ -41,12 +41,12 @@ export const MoonDial = () => {
   const formattedDate = format(selectedDate, "yyyy-MM-dd");
 
   const {
-    index: liveIndex, isDetectedSouthern, location, moonriseTime, moonsetTime,
+    index: calendarIndex, isDetectedSouthern, location, moonriseTime, moonsetTime,
     hasObservationData, observationsLoading, observationsFailed, requestObservations,
   } = useLunarEngine(selectedDate, browsedDate === null);
   const index = browsedDate
-    ? parseSharedMoonIndex(searchParams.get("moon")) ?? getPinnedLunarIndex(browsedDate)
-    : liveIndex;
+    ? parseSharedMoonIndex(searchParams.get("moon")) ?? calendarIndex
+    : calendarIndex;
 
   useEffect(() => {
     if (browsedDate) return;
@@ -221,7 +221,7 @@ export const MoonDial = () => {
         </motion.div>
       </div>
 
-      {/* Moon Info Cards */}
+      {/* Moʻolelo stories are paused while we validate the calendar. */}
       {/* <div className="flex justify-center w-full mt-10 md:mt-20">
         <MoonInfoCards 
           moon={activeMoon} 

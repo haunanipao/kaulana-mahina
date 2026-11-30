@@ -1,5 +1,5 @@
-import { MoonPhase, SearchMoonPhase, SearchMoonQuarter } from 'astronomy-engine';
-import { addDays, format, isValid, parseISO, startOfDay } from 'date-fns';
+import { SearchMoonPhase, SearchMoonQuarter } from 'astronomy-engine';
+import { addDays, differenceInCalendarDays, format, isValid, parseISO, startOfDay } from 'date-fns';
 
 const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
 // Calibrating: April 18, 2026 is Hilo (Index 1). 
@@ -28,15 +28,6 @@ export const estimateLunarIndex = (date: Date): number => {
   return dayNum > 30 ? 30 : dayNum;
 };
 
-export const getLunarIndexFromAngle = (angle: unknown): number | null => {
-  if (typeof angle !== "number" || !Number.isFinite(angle) || angle < 0 || angle > 360) {
-    return null;
-  }
-
-  // The calendar artwork places new moon at slot 30 and full moon at slot 15.
-  return Math.round(angle / 12) % 30 || 30;
-};
-
 export const parseCalendarDate = (value: string | null): Date | null => {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const date = parseISO(value);
@@ -48,24 +39,24 @@ export const parseCalendarDate = (value: string | null): Date | null => {
 export const parseSharedMoonIndex = (value: string | null): number | null =>
   value && /^(?:[1-9]|[12][0-9]|30)$/.test(value) ? Number(value) : null;
 
-/** Keep the full-moon date and the following night in slots 15 and 16. */
-export const alignFullMoonDate = (date: Date, index: number): number => {
-  const start = startOfDay(date);
-  const previous = addDays(start, -1);
-  const end = addDays(start, 1);
-
-  const fullMoon = SearchMoonPhase(180, previous, (end.getTime() - previous.getTime()) / 86_400_000);
-  if (fullMoon && fullMoon.date < end) return fullMoon.date < start ? 16 : 15;
-
-  if (index === 15) return MoonPhase(start) < 180 ? 14 : 16;
-  return index;
-};
-
+/** Count named nights from Hoku, the local date of the astronomical full moon. */
 export const getPinnedLunarIndex = (date: Date): number => {
-  const noon = new Date(date);
-  noon.setHours(12, 0, 0, 0);
-  const index = getLunarIndexFromAngle(MoonPhase(noon)) ?? estimateLunarIndex(noon);
-  return alignFullMoonDate(noon, index);
+  const end = addDays(startOfDay(date), 1);
+  // SearchMoonPhase searches forward. Starting 27 days back includes the
+  // current anchor when it is recent and the upcoming anchor when it is not.
+  const first = SearchMoonPhase(180, addDays(end, -27), 60);
+  if (!first) return estimateLunarIndex(date);
+
+  const firstIsCurrent = first.date < end;
+  const next = firstIsCurrent ? SearchMoonPhase(180, addDays(first.date, 1), 31) : first;
+  const current = firstIsCurrent ? first : SearchMoonPhase(180, addDays(first.date, -32), 31);
+  if (!current || !next) return estimateLunarIndex(date);
+
+  const elapsedNights = differenceInCalendarDays(date, current.date);
+  const cycleNights = differenceInCalendarDays(next.date, current.date);
+  // A 29-night cycle omits Muku. Resume the usual order at Hilo.
+  const skipMuku = cycleNights === 29 && elapsedNights >= 15;
+  return (14 + elapsedNights + Number(skipMuku)) % 30 + 1;
 };
 
 const MAJOR_PHASE_NAMES = ['New moon', 'First quarter', 'Full moon', 'Last quarter'];
@@ -78,7 +69,7 @@ export const getMajorMoonPhase = (date: Date) => {
 /** Find the nearest date that shows the selected slot in the date view. */
 export const getNearestDateForIndex = (targetIndex: number, relativeDate: Date): Date | null => {
   if (getPinnedLunarIndex(relativeDate) === targetIndex) return relativeDate;
-  // A slot can be skipped at the sampled time, so look past the nearest cycle.
+  // Muku can be absent from a 29-night cycle, so look beyond the current cycle.
   for (let distance = 1; distance <= 60; distance++) {
     const later = addDays(relativeDate, distance);
     if (getPinnedLunarIndex(later) === targetIndex) return later;

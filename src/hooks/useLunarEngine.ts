@@ -2,7 +2,7 @@
 // This is how the App behaves with the data
 import { useState, useEffect, useMemo } from 'react';
 import { fetchMoonData, LunarLocationData, readCachedMoonData, readCachedMoonLocation } from '../services/fetchMoonset';
-import { alignFullMoonDate, estimateLunarIndex, getLunarIndexFromAngle } from '../utils/lunarMath';
+import { getPinnedLunarIndex } from '../utils/lunarMath';
 
 export const useLunarEngine = (selectedDate: Date, fetchAutomatically: boolean) => {
   const dateKey = selectedDate.toDateString();
@@ -14,7 +14,7 @@ export const useLunarEngine = (selectedDate: Date, fetchAutomatically: boolean) 
   const phaseData = currentResult?.data ?? cached;
   const location = phaseData?.location ?? recentLocation;
   const requesting = request?.dateKey === dateKey;
-  const apiIndex = getLunarIndexFromAngle(phaseData?.moonAngle);
+  const index = useMemo(() => getPinnedLunarIndex(selectedDate), [selectedDate]);
 
   useEffect(() => {
     if (!fetchAutomatically && !requesting) return;
@@ -31,7 +31,7 @@ export const useLunarEngine = (selectedDate: Date, fetchAutomatically: boolean) 
   }, [dateKey, fetchAutomatically, requesting]);
 
   return { 
-    index: alignFullMoonDate(selectedDate, apiIndex ?? estimateLunarIndex(selectedDate)),
+    index,
     moonriseTime: phaseData?.moonrise || null,
     moonsetTime: phaseData?.moonset || null,
     isDetectedSouthern: location ? location.lat < 0 : false,

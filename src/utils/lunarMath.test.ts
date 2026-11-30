@@ -1,5 +1,6 @@
+import { differenceInCalendarDays } from 'date-fns';
 import { describe, expect, it } from 'vitest';
-import { alignFullMoonDate, estimateLunarIndex, getCurrentNightDate, getLunarIndexFromAngle, getMajorMoonPhase, getNearestDateForIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from './lunarMath';
+import { estimateLunarIndex, getCurrentNightDate, getMajorMoonPhase, getNearestDateForIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from './lunarMath';
 
 describe('getCurrentNightDate', () => {
   it('keeps November 25 selected just after midnight on November 26', () => {
@@ -16,28 +17,6 @@ describe('getCurrentNightDate', () => {
   });
 });
 
-describe('getLunarIndexFromAngle', () => {
-  it.each([
-    [0, 30],
-    [90, 8],
-    [180, 15],
-    [270, 23],
-    [360, 30],
-    [5.99, 30],
-    [6, 1],
-    [354, 30],
-  ])('maps a phase angle of %s° to calendar slot %s', (angle, slot) => {
-    expect(getLunarIndexFromAngle(angle)).toBe(slot);
-  });
-
-  it.each([null, undefined, NaN, Infinity, -1, 361, '180'])(
-    'ignores an unavailable or invalid angle (%s)',
-    (angle) => {
-      expect(getLunarIndexFromAngle(angle)).toBeNull();
-    },
-  );
-});
-
 describe('estimateLunarIndex', () => {
   it('returns slot 1 at the noon reference', () => {
     expect(estimateLunarIndex(new Date(2026, 3, 18, 12))).toBe(1);
@@ -52,35 +31,24 @@ describe('estimateLunarIndex', () => {
   });
 });
 
-describe('alignFullMoonDate', () => {
-  // US Naval Observatory lists the full moon at 14:53 UTC on November 24.
-  const fullMoon = new Date('2026-11-24T14:53:00Z');
-  const previousDay = new Date(fullMoon);
-  previousDay.setDate(previousDay.getDate() - 1);
-  const followingDay = new Date(fullMoon);
-  followingDay.setDate(followingDay.getDate() + 1);
+describe('named-night sequence', () => {
+  const hoku = new Date('2026-11-24T14:53:00Z');
+  const nextHoku = new Date('2026-12-24T01:28:00Z');
 
-  it('keeps the nearly full Moon in slot 14 on the previous local date', () => {
-    const roundedSlot = getLunarIndexFromAngle(174.087) ?? 30;
-    expect(alignFullMoonDate(previousDay, roundedSlot)).toBe(14);
+  const indexAfterHoku = (offset: number) =>
+    getPinnedLunarIndex(new Date(hoku.getFullYear(), hoku.getMonth(), hoku.getDate() + offset, 12));
+
+  it('advances one named night per date through the late-November regression', () => {
+    expect([-1, 0, 1, 2, 3, 4, 5, 6].map(indexAfterHoku))
+      .toEqual([14, 15, 16, 17, 18, 19, 20, 21]);
   });
 
-  it('uses slot 15 on the full-moon date even if the sampled angle has moved on', () => {
-    expect(alignFullMoonDate(fullMoon, 16)).toBe(15);
-  });
-
-  it('uses slot 16 if the angle still rounds to full on the following date', () => {
-    expect(alignFullMoonDate(followingDay, 15)).toBe(16);
-  });
-
-  it('keeps the following date in slot 16 when the angle already points to slot 17', () => {
-    const roundedSlot = getLunarIndexFromAngle(200.77) ?? 30;
-    expect(roundedSlot).toBe(17);
-    expect(alignFullMoonDate(followingDay, roundedSlot)).toBe(16);
-  });
-
-  it('leaves a quarter-moon slot alone', () => {
-    expect(alignFullMoonDate(new Date('2026-11-17T11:48:00Z'), 8)).toBe(8);
+  it('puts the adjustment for a shorter cycle at Muku', () => {
+    const cycleNights = differenceInCalendarDays(nextHoku, hoku);
+    expect(indexAfterHoku(14)).toBe(29);
+    expect(indexAfterHoku(15)).toBe(cycleNights === 29 ? 1 : 30);
+    expect(indexAfterHoku(cycleNights - 1)).toBe(14);
+    expect(indexAfterHoku(cycleNights)).toBe(15);
   });
 });
 
