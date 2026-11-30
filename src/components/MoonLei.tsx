@@ -4,6 +4,7 @@
 import React, { useState, useMemo, useRef } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "motion/react";
 import { MOON_DATA } from "../data/moons";
+import { MoonArtwork } from "./MoonArtwork";
 
 interface MoonLeiProps {
   activeMoonId: number;
@@ -99,8 +100,8 @@ const ProximityMoon = ({
           <div className="absolute inset-[-5px] rounded-full border-2 border-[var(--color-accent-soft)]/30 mix-blend-plus-lighter" />
         )}
 
-        <motion.img
-          src={moon.image}
+        <MoonArtwork
+          night={moon.id}
           alt=""
           style={{ 
             filter: isActive ? "brightness(1.25)" : `brightness(${brightness.get()})`,

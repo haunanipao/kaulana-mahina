@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { Share2 } from "lucide-react"; // Swapped out generic Link icon for modern system share indicator
 import { motion, AnimatePresence } from "motion/react";
 import { HawaiianTerm } from "./HawaiianTerm";
+import { MoonArtwork } from "./MoonArtwork";
 import { formatTime } from "../utils/timeUtils";
 import MoonRiseIcon from "../assets/icon-moon-rise.svg";
 import MoonSetIcon from "../assets/icon-moon-set.svg";
@@ -112,8 +113,8 @@ export const MoonHeart = ({
             className="flex flex-col items-center pointer-events-auto"
           >
             <div className="relative flex flex-col items-center group">
-              <img
-                src={activeMoon.image}
+              <MoonArtwork
+                night={activeMoon.id}
                 alt={activeMoon.name}
                 className={`w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] md:w-[240px] md:h-[240px] object-cover transition-transform duration-300 group-hover:scale-105
                   ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`}
