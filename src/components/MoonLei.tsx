@@ -4,10 +4,15 @@
 import React, { useState, useMemo, useRef } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "motion/react";
 import { MOON_DATA } from "../data/moons";
+import type { getMoonAppearance } from "../utils/lunarMath";
 import { MoonArtwork } from "./MoonArtwork";
+
+type MoonAppearance = ReturnType<typeof getMoonAppearance>;
 
 interface MoonLeiProps {
   activeMoonId: number;
+  activeAppearance: MoonAppearance;
+  previews?: ReadonlyMap<number, { appearance: MoonAppearance }>;
   isSouthernHemisphere: boolean;
   onMoonClick: (id: number) => void;
   radius: number;
@@ -15,7 +20,8 @@ interface MoonLeiProps {
 
 // Proximity Component to isolate the math for each moon
 const ProximityMoon = ({ 
-  moon, 
+  moon,
+  appearance,
   mouseX, 
   mouseY, 
   isActive, 
@@ -102,6 +108,7 @@ const ProximityMoon = ({
 
         <MoonArtwork
           night={moon.id}
+          appearance={appearance}
           alt=""
           style={{ 
             filter: isActive ? "brightness(1.25)" : `brightness(${brightness.get()})`,
@@ -133,7 +140,7 @@ const ProximityMoon = ({
   );
 };
 
-export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radius }: MoonLeiProps) => {
+export const MoonLei = ({ activeMoonId, activeAppearance, previews, isSouthernHemisphere, onMoonClick, radius }: MoonLeiProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [focusedMoonId, setFocusedMoonId] = useState<number | null>(null);
   const tabStopId = focusedMoonId ?? activeMoonId;
@@ -219,6 +226,7 @@ export const MoonLei = ({ activeMoonId, isSouthernHemisphere, onMoonClick, radiu
             <ProximityMoon
               key={moon.id}
               moon={moon}
+              appearance={moon.id === activeMoonId ? activeAppearance : previews?.get(moon.id)?.appearance}
               mouseX={mouseX}
               mouseY={mouseY}
               isActive={moon.id === activeMoonId}

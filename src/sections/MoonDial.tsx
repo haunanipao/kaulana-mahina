@@ -9,7 +9,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react"; 
 import { MOON_DATA } from "../data/moons";
-import { getCurrentNightDate, getMajorMoonPhase, getNearestDateForIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
+import { getCalendarMoonAppearance, getCurrentNightDate, getMajorMoonPhase, getMoonAppearance, getNearestDatesByIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
 import { MoonHeader } from "../components/MoonHeader2";
 import { MoonLei } from "../components/MoonLei";
 import { MoonHeart } from "../components/MoonHeart";
@@ -28,7 +28,7 @@ const phaseTimeFormat = new Intl.DateTimeFormat(undefined, {
 
 const getLiveDates = () => {
   const now = new Date();
-  return { civil: startOfDay(now), night: getCurrentNightDate(now) };
+  return { now, civil: startOfDay(now), night: getCurrentNightDate(now) };
 };
 
 export const MoonDial = () => {
@@ -52,11 +52,10 @@ export const MoonDial = () => {
     if (browsedDate) return;
     const refresh = () => {
       const dates = getLiveDates();
-      setLiveDates((previous) =>
-        isSameDay(previous.civil, dates.civil) && isSameDay(previous.night, dates.night)
-          ? previous
-          : dates,
-      );
+      setLiveDates((previous) => ({
+        ...dates,
+        night: isSameDay(previous.night, dates.night) ? previous.night : dates.night,
+      }));
     };
     refresh();
     const timer = window.setInterval(refresh, 15_000);
@@ -116,13 +115,21 @@ export const MoonDial = () => {
   : Math.min(360, windowHeight / 2.8);
   const activeMoon = MOON_DATA.find((moon) => moon.id === index) || MOON_DATA[0];
   const majorPhase = useMemo(() => getMajorMoonPhase(selectedDate), [selectedDate]);
+  const appearance = useMemo(() => browsedDate
+    ? getCalendarMoonAppearance(browsedDate, majorPhase)
+    : getMoonAppearance(liveDates.now), [browsedDate, liveDates.now, majorPhase]);
+  const moonPreviews = useMemo(() => {
+    if (isMobile) return undefined;
+    return new Map(Array.from(getNearestDatesByIndex(selectedDate), ([id, date]) =>
+      [id, { date, appearance: getCalendarMoonAppearance(date) }] as const));
+  }, [isMobile, selectedDate]);
   const phaseDate = !differentCivilDate && isSameDay(selectedDate, majorPhase.date)
     ? ""
     : `on ${phaseDateFormat.format(majorPhase.date)} `;
 
   const handleMoonClick = (id: number) => {
     if (id === index) return;
-    const newDate = getNearestDateForIndex(id, selectedDate);
+    const newDate = moonPreviews?.get(id)?.date;
     if (newDate) setSelectedDate(newDate);
   };
 
@@ -197,6 +204,8 @@ export const MoonDial = () => {
           {!isMobile && (
             <MoonLei 
               activeMoonId={activeMoon.id}
+              activeAppearance={appearance}
+              previews={moonPreviews}
               isSouthernHemisphere={isSouthernHemisphere}
               onMoonClick={handleMoonClick}
               radius={dynamicRadius} 
@@ -205,6 +214,7 @@ export const MoonDial = () => {
 
           <MoonHeart 
             activeMoon={activeMoon}
+            appearance={appearance}
             dateParam={formattedDate}
             isSouthernHemisphere={isSouthernHemisphere}
             location={location}
