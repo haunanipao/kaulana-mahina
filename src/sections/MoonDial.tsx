@@ -7,37 +7,35 @@
 /* ======================================================== */
 
 import React, { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "motion/react"; 
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { MOON_DATA } from "../data/moons";
-import { getCalendarMoonAppearance, getCurrentNightDate, getMajorMoonPhase, getMoonAppearance, getNearestDatesByIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
+import { getCalendarMoonAppearance, getCurrentNightDate, getMajorMoonPhase, getMajorMoonPhasesForMonth, getMoonAppearance, getNearestDatesByIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
 import { MoonHeader } from "../components/MoonHeader2";
 import { MoonLei } from "../components/MoonLei";
+import { MoonArtwork } from "../components/MoonArtwork";
 import { MoonHeart } from "../components/MoonHeart";
 // import { MoonInfoCards } from '../components/MoonInfoCards';
 import { useLunarEngine } from "../hooks/useLunarEngine";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { addDays, format, isSameDay, startOfDay, subDays } from "date-fns";
+import { addDays, format, isSameDay, subDays } from "date-fns";
 import { useSearchParams } from "react-router";
 
-const phaseDateFormat = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
-const phaseTimeFormat = new Intl.DateTimeFormat(undefined, {
-  hour: "numeric",
-  minute: "2-digit",
-  timeZoneName: "short",
+const shortcutDateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
+const shortcutAccessibleDateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "long", year: "numeric",
 });
-
 const getLiveDates = () => {
   const now = new Date();
-  return { now, civil: startOfDay(now), night: getCurrentNightDate(now) };
+  return { now, night: getCurrentNightDate(now) };
 };
 
 export const MoonDial = () => {
+  const reduceMotion = useReducedMotion();
   const [searchParams, setSearchParams] = useSearchParams();
   const dateParam = searchParams.get("date");
   const browsedDate = useMemo(() => parseCalendarDate(dateParam), [dateParam]);
   const [liveDates, setLiveDates] = useState(() => getLiveDates());
   const selectedDate = browsedDate ?? liveDates.night;
-  const differentCivilDate = browsedDate === null && !isSameDay(liveDates.civil, liveDates.night);
   const formattedDate = format(selectedDate, "yyyy-MM-dd");
 
   const {
@@ -115,6 +113,9 @@ export const MoonDial = () => {
   : Math.min(360, windowHeight / 2.8);
   const activeMoon = MOON_DATA.find((moon) => moon.id === index) || MOON_DATA[0];
   const majorPhase = useMemo(() => getMajorMoonPhase(selectedDate), [selectedDate]);
+  const month = selectedDate.getMonth();
+  const year = selectedDate.getFullYear();
+  const monthPhases = useMemo(() => getMajorMoonPhasesForMonth(new Date(year, month, 1)), [year, month]);
   const appearance = useMemo(() => browsedDate
     ? getCalendarMoonAppearance(browsedDate, majorPhase)
     : getMoonAppearance(liveDates.now), [browsedDate, liveDates.now, majorPhase]);
@@ -123,10 +124,6 @@ export const MoonDial = () => {
     return new Map(Array.from(getNearestDatesByIndex(selectedDate), ([id, date]) =>
       [id, { date, appearance: getCalendarMoonAppearance(date) }] as const));
   }, [isMobile, selectedDate]);
-  const phaseDate = !differentCivilDate && isSameDay(selectedDate, majorPhase.date)
-    ? ""
-    : `on ${phaseDateFormat.format(majorPhase.date)} `;
-
   const handleMoonClick = (id: number) => {
     if (id === index) return;
     const newDate = moonPreviews?.get(id)?.date;
@@ -153,12 +150,48 @@ export const MoonDial = () => {
           isSouthernHemisphere={isSouthernHemisphere}
           setIsSouthernHemisphere={setIsSouthernHemisphere}
         />
-        <p className="max-w-full rounded-2xl border border-white/15 bg-[#0a0514] px-4 py-2 text-center font-body text-xs leading-relaxed text-white/85 sm:text-sm">
-          <span className="font-semibold">{majorPhase.name}</span>{" "}
-          <time dateTime={majorPhase.date.toISOString()}>
-            {phaseDate}around {phaseTimeFormat.format(majorPhase.date)}
-          </time>
-        </p>
+        <div role="group" aria-label="Major phases this month" className="flex w-full flex-wrap justify-center gap-2 sm:gap-3">
+          {monthPhases.map(({ name, shortName, date, appearance }) => {
+            const active = isSameDay(selectedDate, date);
+            return (
+              <button
+                key={date.toISOString()}
+                type="button"
+                aria-label={`${name}, ${shortcutAccessibleDateFormat.format(date)}`}
+                aria-current={active ? "date" : undefined}
+                onClick={() => setSelectedDate(date)}
+                className={`flex min-w-[3.25rem] flex-col items-center gap-1 rounded-xl border px-2 py-2
+                  font-body text-xs leading-tight text-white sm:min-w-[4.5rem] sm:text-sm
+                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white
+                  ${active
+                    ? "border-[var(--color-accent-soft)] bg-[var(--color-accent-soft)]/20 shadow-[0_0_15px_rgba(212,80,150,0.4)]"
+                    : "border-white/25 bg-white/5 hover:border-white/60 hover:bg-white/10"}`}
+              >
+                <span>{shortName}</span>
+                <span className="size-8 sm:size-10" aria-hidden="true">
+                  <AnimatePresence initial={false} mode="wait">
+                    <motion.span
+                      key={isSouthernHemisphere ? "south" : "north"}
+                      className="block"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: reduceMotion ? 0 : 0.25 }}
+                    >
+                      <MoonArtwork
+                        night={15}
+                        appearance={appearance}
+                        alt=""
+                        className={`size-8 sm:size-10 ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`}
+                      />
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+                <time dateTime={format(date, "yyyy-MM-dd")}>{shortcutDateFormat.format(date)}</time>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Main Content Area */}
