@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { Share2 } from "lucide-react"; // Swapped out generic Link icon for modern system share indicator
 import { motion, AnimatePresence } from "motion/react";
 import { HawaiianTerm } from "./HawaiianTerm";
+import type { getMoonAppearance } from "../utils/lunarMath";
 import { MoonArtwork } from "./MoonArtwork";
 import { formatTime } from "../utils/timeUtils";
 import MoonRiseIcon from "../assets/icon-moon-rise.svg";
@@ -18,6 +19,7 @@ interface MoonHeartProps {
     anahulu: string;
     traditional: string; // Added to interface to satisfy cleanTraditional typing context safely
   };
+  appearance: ReturnType<typeof getMoonAppearance>;
   dateParam: string;
   isSouthernHemisphere: boolean;
   location: {
@@ -34,6 +36,7 @@ interface MoonHeartProps {
 
 export const MoonHeart = ({ 
   activeMoon, 
+  appearance,
   dateParam,
   isSouthernHemisphere, 
   location,
@@ -115,7 +118,8 @@ export const MoonHeart = ({
             <div className="relative flex flex-col items-center group">
               <MoonArtwork
                 night={activeMoon.id}
-                alt={activeMoon.name}
+                appearance={appearance}
+                alt={`Moon, ${Math.round(appearance.illuminatedFraction * 100)}% illuminated`}
                 className={`w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] md:w-[240px] md:h-[240px] object-cover transition-transform duration-300 group-hover:scale-105
                   ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`}
               />

@@ -1,6 +1,6 @@
-import { differenceInCalendarDays } from 'date-fns';
+import { addDays, differenceInCalendarDays } from 'date-fns';
 import { describe, expect, it } from 'vitest';
-import { estimateLunarIndex, getCurrentNightDate, getMajorMoonPhase, getNearestDateForIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from './lunarMath';
+import { estimateLunarIndex, getCurrentNightDate, getMajorMoonPhase, getNearestDatesByIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from './lunarMath';
 
 describe('getCurrentNightDate', () => {
   it('keeps November 25 selected just after midnight on November 26', () => {
@@ -32,31 +32,38 @@ describe('estimateLunarIndex', () => {
 });
 
 describe('named-night sequence', () => {
-  const hoku = new Date('2026-11-24T14:53:00Z');
-  const nextHoku = new Date('2026-12-24T01:28:00Z');
+  const newMoons = [
+    new Date('2026-10-10T15:50:00Z'),
+    new Date('2026-11-09T07:02:00Z'),
+    new Date('2026-12-09T00:52:00Z'),
+  ];
 
-  const indexAfterHoku = (offset: number) =>
-    getPinnedLunarIndex(new Date(hoku.getFullYear(), hoku.getMonth(), hoku.getDate() + offset, 12));
-
-  it('advances one named night per date through the late-November regression', () => {
-    expect([-1, 0, 1, 2, 3, 4, 5, 6].map(indexAfterHoku))
-      .toEqual([14, 15, 16, 17, 18, 19, 20, 21]);
+  it.each(newMoons)('shows Muku on the local new-moon date and Hilo the next day (%s)', (event) => {
+    expect(getPinnedLunarIndex(event)).toBe(30);
+    expect(getPinnedLunarIndex(addDays(event, 1))).toBe(1);
   });
 
-  it('puts the adjustment for a shorter cycle at Muku', () => {
-    const cycleNights = differenceInCalendarDays(nextHoku, hoku);
-    expect(indexAfterHoku(14)).toBe(29);
-    expect(indexAfterHoku(15)).toBe(cycleNights === 29 ? 1 : 30);
-    expect(indexAfterHoku(cycleNights - 1)).toBe(14);
-    expect(indexAfterHoku(cycleNights)).toBe(15);
+  it('counts the dates between new moons in order and reserves Muku for the next event', () => {
+    for (let i = 1; i < newMoons.length; i++) {
+      const start = newMoons[i - 1];
+      const length = differenceInCalendarDays(newMoons[i], start);
+      const dates = Array.from({ length: length + 1 }, (_, offset) =>
+        getPinnedLunarIndex(addDays(start, offset)));
+      expect(dates).toEqual([30, ...Array.from({ length: length - 1 }, (_, index) => index + 1), 30]);
+    }
+  });
+
+  it('opens the December new-moon date when Muku is selected on December 2', () => {
+    const target = getNearestDatesByIndex(new Date(2026, 11, 2, 12)).get(30);
+    expect(target?.toDateString()).toBe(newMoons[2].toDateString());
   });
 });
 
-describe('getNearestDateForIndex', () => {
+describe('getNearestDatesByIndex', () => {
   it('finds the same first-quarter date from either side of that phase', () => {
-    const fromEarlier = getNearestDateForIndex(8, new Date(2026, 10, 12, 12));
-    const fromLater = getNearestDateForIndex(8, new Date(2026, 10, 24, 12));
-    expect(fromEarlier).not.toBeNull();
+    const fromEarlier = getNearestDatesByIndex(new Date(2026, 10, 12, 12)).get(8);
+    const fromLater = getNearestDatesByIndex(new Date(2026, 10, 24, 12)).get(8);
+    expect(fromEarlier).toBeDefined();
     expect(fromLater).toEqual(fromEarlier);
     if (fromEarlier) expect(getPinnedLunarIndex(fromEarlier)).toBe(8);
   });

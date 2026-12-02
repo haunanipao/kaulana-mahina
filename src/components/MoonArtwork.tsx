@@ -3,6 +3,7 @@ import { moonArtworkFrames } from "../data/moonArtwork";
 
 interface MoonArtworkProps {
   night: number;
+  appearance?: { illuminatedFraction: number; waxing: boolean };
   alt: string;
   className?: string;
   style?: CSSProperties;
@@ -12,16 +13,25 @@ const textureUrl = "/moons/15.png";
 const textureSize = 2130;
 const rimInnerRadius = 980;
 const moonCropRadius = 1040;
+const edgeFadeWidth = 24;
 
-export function MoonArtwork({ night, alt, className, style }: MoonArtworkProps) {
+export function MoonArtwork({ night, appearance, alt, className, style }: MoonArtworkProps) {
   const textureId = useId();
   const maskId = useId();
   const shadowId = useId();
   const rimId = useId();
   const cropId = useId();
-  const frame = moonArtworkFrames[night - 1];
+  const edgeGradientId = useId();
+  const edgeMaskId = useId();
+  const frame = moonArtworkFrames[appearance ? 14 : night - 1];
   const moonCenterX = frame.texture[0] + 1071;
   const moonCenterY = frame.texture[1] + 1070;
+
+  // The projected terminator is half an ellipse. Its signed horizontal
+  // radius determines the illuminated fraction of the disc.
+  const r = moonCropRadius;
+  const terminator = appearance ? (2 * appearance.illuminatedFraction - 1) * r : 0;
+  const hasDrawnShadow = !appearance && frame.transform;
 
   return (
     <svg
@@ -38,6 +48,17 @@ export function MoonArtwork({ night, alt, className, style }: MoonArtworkProps) 
         <clipPath id={cropId}>
           <circle cx={moonCenterX} cy={moonCenterY} r={moonCropRadius} />
         </clipPath>
+        {appearance && (
+          <>
+            <radialGradient id={edgeGradientId}>
+              <stop offset={1 - edgeFadeWidth / r} stopColor="white" />
+              <stop offset={1} stopColor="white" stopOpacity={0} />
+            </radialGradient>
+            <mask id={edgeMaskId} maskUnits="userSpaceOnUse" style={{ maskType: "alpha" }}>
+              <circle cx={moonCenterX} cy={moonCenterY} r={r} fill={`url(#${edgeGradientId})`} />
+            </mask>
+          </>
+        )}
         <image
           id={textureId}
           href={textureUrl}
@@ -46,7 +67,7 @@ export function MoonArtwork({ night, alt, className, style }: MoonArtworkProps) 
           width={textureSize}
           height={textureSize}
         />
-        {frame.transform && (
+        {hasDrawnShadow && (
           <>
             <mask id={maskId} maskUnits="userSpaceOnUse" style={{ maskType: "alpha" }}>
               <use href={`#${textureId}`} />
@@ -66,9 +87,19 @@ export function MoonArtwork({ night, alt, className, style }: MoonArtworkProps) 
           </>
         )}
       </defs>
-      <g clipPath={`url(#${cropId})`}>
-        <use href={`#${textureId}`} style={frame.fullyShaded ? { filter: "brightness(0.15)" } : undefined} />
-        {frame.transform && (
+      <g clipPath={`url(#${cropId})`} mask={appearance ? `url(#${edgeMaskId})` : undefined}>
+        <use href={`#${textureId}`} style={!appearance && frame.fullyShaded ? { filter: "brightness(0.15)" } : undefined} />
+        {appearance && (
+          <path
+            // Extend the shadow past the limb so the disc mask alone defines the rim.
+            d={`M 0 ${-r} V ${-2 * r} H ${-2 * r} V ${2 * r} H 0 V ${r}
+              A ${Math.abs(terminator)} ${r} 0 0 ${terminator > 0 ? 1 : 0} 0 ${-r} Z`}
+            transform={`translate(${moonCenterX} ${moonCenterY}) scale(${appearance.waxing ? 1 : -1} 1)`}
+            fill="black"
+            opacity={0.85}
+          />
+        )}
+        {hasDrawnShadow && (
           <g mask={`url(#${maskId})`} fill="black" opacity={0.85}>
             <use href={`#${shadowId}`} />
             {/* Extend the shadow only at the rim so the center of the phase keeps its original shape. */}

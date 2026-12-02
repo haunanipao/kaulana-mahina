@@ -1,5 +1,5 @@
-import { SearchMoonPhase, SearchMoonQuarter } from 'astronomy-engine';
-import { addDays, differenceInCalendarDays, format, isValid, parseISO, startOfDay } from 'date-fns';
+import { Body, Illumination, MoonPhase, SearchMoonPhase, SearchMoonQuarter } from 'astronomy-engine';
+import { addDays, differenceInCalendarDays, format, isSameDay, isValid, parseISO, startOfDay } from 'date-fns';
 
 const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
 // Calibrating: April 18, 2026 is Hilo (Index 1). 
@@ -39,25 +39,23 @@ export const parseCalendarDate = (value: string | null): Date | null => {
 export const parseSharedMoonIndex = (value: string | null): number | null =>
   value && /^(?:[1-9]|[12][0-9]|30)$/.test(value) ? Number(value) : null;
 
-/** Count named nights from Hoku, the local date of the astronomical full moon. */
+/** Muku is the local date of the astronomical new moon. Hilo follows the next day. */
 export const getPinnedLunarIndex = (date: Date): number => {
   const end = addDays(startOfDay(date), 1);
-  // SearchMoonPhase searches forward. Starting 27 days back includes the
-  // current anchor when it is recent and the upcoming anchor when it is not.
-  const first = SearchMoonPhase(180, addDays(end, -27), 60);
-  if (!first) return estimateLunarIndex(date);
+  // Search backwards from the end of the local date. Starting a millisecond
+  // earlier excludes an event at midnight on the following day.
+  const newMoon = SearchMoonPhase(0, new Date(end.getTime() - 1), -32);
+  if (!newMoon) return estimateLunarIndex(date);
 
-  const firstIsCurrent = first.date < end;
-  const next = firstIsCurrent ? SearchMoonPhase(180, addDays(first.date, 1), 31) : first;
-  const current = firstIsCurrent ? first : SearchMoonPhase(180, addDays(first.date, -32), 31);
-  if (!current || !next) return estimateLunarIndex(date);
-
-  const elapsedNights = differenceInCalendarDays(date, current.date);
-  const cycleNights = differenceInCalendarDays(next.date, current.date);
-  // A 29-night cycle omits Muku. Resume the usual order at Hilo.
-  const skipMuku = cycleNights === 29 && elapsedNights >= 15;
-  return (14 + elapsedNights + Number(skipMuku)) % 30 + 1;
+  // In a 29-night cycle the new moon arrives before the sequence reaches Mauli.
+  const elapsedNights = differenceInCalendarDays(date, newMoon.date);
+  return elapsedNights % 30 || 30;
 };
+
+export const getMoonAppearance = (date: Date) => ({
+  illuminatedFraction: Illumination(Body.Moon, date).phase_fraction,
+  waxing: MoonPhase(date) < 180,
+});
 
 const MAJOR_PHASE_NAMES = ['New moon', 'First quarter', 'Full moon', 'Last quarter'];
 
@@ -66,16 +64,23 @@ export const getMajorMoonPhase = (date: Date) => {
   return { name: MAJOR_PHASE_NAMES[quarter], date: time.date };
 };
 
-/** Find the nearest date that shows the selected slot in the date view. */
-export const getNearestDateForIndex = (targetIndex: number, relativeDate: Date): Date | null => {
-  if (getPinnedLunarIndex(relativeDate) === targetIndex) return relativeDate;
-  // Muku can be absent from a 29-night cycle, so look beyond the current cycle.
-  for (let distance = 1; distance <= 60; distance++) {
-    const later = addDays(relativeDate, distance);
-    if (getPinnedLunarIndex(later) === targetIndex) return later;
-    const earlier = addDays(relativeDate, -distance);
-    if (getPinnedLunarIndex(earlier) === targetIndex) return earlier;
+export const getCalendarMoonAppearance = (date: Date, phase = getMajorMoonPhase(date)) => {
+  if (isSameDay(date, phase.date) && (phase.name === "First quarter" || phase.name === "Last quarter")) {
+    return { illuminatedFraction: 0.5, waxing: phase.name === "First quarter" };
   }
+  return getMoonAppearance(isSameDay(date, phase.date) && phase.name === "New moon" ? phase.date : date);
+};
 
-  return null;
+/** Find the nearest browsable date for each slot, preferring the later date on a tie. */
+export const getNearestDatesByIndex = (relativeDate: Date): Map<number, Date> => {
+  const dates = new Map<number, Date>([[getPinnedLunarIndex(relativeDate), relativeDate]]);
+  // Mauli can be absent from a 29-night cycle, so look beyond the current cycle.
+  for (let distance = 1; distance <= 60 && dates.size < 30; distance++) {
+    for (const offset of [distance, -distance]) {
+      const date = addDays(relativeDate, offset);
+      const index = getPinnedLunarIndex(date);
+      if (!dates.has(index)) dates.set(index, date);
+    }
+  }
+  return dates;
 };
