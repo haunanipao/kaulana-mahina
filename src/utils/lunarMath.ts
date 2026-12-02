@@ -1,5 +1,5 @@
-import { Body, Illumination, MoonPhase, SearchMoonPhase, SearchMoonQuarter } from 'astronomy-engine';
-import { addDays, differenceInCalendarDays, format, isSameDay, isValid, parseISO, startOfDay } from 'date-fns';
+import { Body, Illumination, MoonPhase, NextMoonQuarter, SearchMoonPhase, NextMoonQuarter, SearchMoonQuarter } from 'astronomy-engine';
+import { addDays, differenceInCalendarDays, format, isSameDay, isValid, parseISO, startOfDay, startOfMonth, addMonths } from 'date-fns';
 
 const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
 // Calibrating: April 18, 2026 is Hilo (Index 1). 
@@ -57,7 +57,26 @@ export const getMoonAppearance = (date: Date) => ({
   waxing: MoonPhase(date) < 180,
 });
 
-const MAJOR_PHASE_NAMES = ['New moon', 'First quarter', 'Full moon', 'Last quarter'];
+const MAJOR_PHASE_NAMES = ['New moon', 'First quarter', 'Full moon', 'Last quarter'] as const;
+const MAJOR_PHASE_SHORT_NAMES = ['New', 'First', 'Full', 'Last'] as const;
+
+export const getMajorMoonPhasesForMonth = (date: Date) => {
+  const start = startOfMonth(date);
+  const end = addMonths(start, 1);
+  const phases = [];
+  for (let phase = SearchMoonQuarter(start); phase.time.date < end; phase = NextMoonQuarter(phase)) {
+    phases.push({
+      name: MAJOR_PHASE_NAMES[phase.quarter],
+      shortName: MAJOR_PHASE_SHORT_NAMES[phase.quarter],
+      date: phase.time.date,
+      appearance: {
+        illuminatedFraction: [0, 0.5, 1, 0.5][phase.quarter],
+        waxing: phase.quarter < 2,
+      },
+    });
+  }
+  return phases;
+};
 
 export const getMajorMoonPhase = (date: Date) => {
   const { quarter, time } = SearchMoonQuarter(startOfDay(date));

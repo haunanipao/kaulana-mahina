@@ -1,6 +1,6 @@
 import { addDays, differenceInCalendarDays } from 'date-fns';
 import { describe, expect, it } from 'vitest';
-import { estimateLunarIndex, getCurrentNightDate, getMajorMoonPhase, getNearestDatesByIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from './lunarMath';
+import { estimateLunarIndex, getCurrentNightDate, getMajorMoonPhase, getMajorMoonPhasesForMonth, getNearestDatesByIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from './lunarMath';
 
 describe('getCurrentNightDate', () => {
   it('keeps November 25 selected just after midnight on November 26', () => {
@@ -104,4 +104,17 @@ describe('getMajorMoonPhase', () => {
     expect(phase.name).toBe(name);
     expect(Math.abs(phase.date.getTime() - Date.parse(publishedTime))).toBeLessThan(3 * 60_000);
   });
+});
+
+describe('monthly major phases', () => {
+  it.each(['2027-01-07T20:24:00Z', '2027-08-02T10:05:00Z', '2027-08-31T17:41:00Z'])(
+    'lists the new moon in its local month (%s)',
+    (publishedTime) => {
+      const event = new Date(publishedTime);
+      const phases = getMajorMoonPhasesForMonth(event);
+      expect(phases.every(({ date }) => date.getMonth() === event.getMonth())).toBe(true);
+      expect(phases.some(({ name, date }) =>
+        name === 'New moon' && Math.abs(date.getTime() - event.getTime()) < 180_000)).toBe(true);
+    },
+  );
 });
