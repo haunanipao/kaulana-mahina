@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import { Share2 } from "lucide-react"; // Swapped out generic Link icon for modern system share indicator
 import { motion, AnimatePresence } from "motion/react";
 import { HawaiianTerm } from "./HawaiianTerm";
-import type { getMoonAppearance } from "../utils/lunarMath";
+import type { getCalendarMoonAppearance } from "../utils/lunarMath";
 import { MoonArtwork } from "./MoonArtwork";
 import { formatTime } from "../utils/timeUtils";
 import MoonRiseIcon from "../assets/icon-moon-rise.svg";
@@ -19,7 +19,7 @@ interface MoonHeartProps {
     anahulu: string;
     traditional: string; // Added to interface to satisfy cleanTraditional typing context safely
   };
-  appearance: ReturnType<typeof getMoonAppearance>;
+  appearance: ReturnType<typeof getCalendarMoonAppearance>;
   dateParam: string;
   isSouthernHemisphere: boolean;
   location: {
@@ -47,6 +47,7 @@ export const MoonHeart = ({
   observationsFailed,
   onRequestObservations,
 }: MoonHeartProps) => {
+  const illumination = Math.round(appearance.illuminatedFraction * 100);
   const displayRise = formatTime(moonriseTime);
   const displaySet = formatTime(moonsetTime);
 
@@ -95,7 +96,11 @@ export const MoonHeart = ({
       <p className="text-[var(--color-accent-soft)] font-bold uppercase tracking-[0.2em] text-xs">
         Anahulu: {activeMoon.anahulu}
       </p>
-      <p className="font-body font-light text-base leading-relaxed text-white/90">
+      <p className="font-body text-sm text-white/90">
+        <span className="font-semibold uppercase">{appearance.phaseName}</span>
+        {" · "}{illumination}% illuminated
+      </p>
+      <p className="border-t border-white/15 pt-3 font-body font-light text-base leading-relaxed text-white/90">
         {cleanTraditional}
       </p>
     </div>
@@ -119,7 +124,7 @@ export const MoonHeart = ({
               <MoonArtwork
                 night={activeMoon.id}
                 appearance={appearance}
-                alt={`Moon, ${Math.round(appearance.illuminatedFraction * 100)}% illuminated`}
+                alt={`Moon, ${illumination}% illuminated`}
                 className={`w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] md:w-[240px] md:h-[240px] object-cover transition-transform duration-300 group-hover:scale-105
                   ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`}
               />
