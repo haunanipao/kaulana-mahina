@@ -14,6 +14,7 @@ const textureSize = 2130;
 const rimInnerRadius = 980;
 const moonCropRadius = 1040;
 const edgeFadeWidth = 24;
+const shadowOpacity = 0.75;
 
 export function MoonArtwork({ night, appearance, alt, className, style }: MoonArtworkProps) {
   const textureId = useId();
@@ -88,7 +89,7 @@ export function MoonArtwork({ night, appearance, alt, className, style }: MoonAr
         )}
       </defs>
       <g clipPath={`url(#${cropId})`} mask={appearance ? `url(#${edgeMaskId})` : undefined}>
-        <use href={`#${textureId}`} style={!appearance && frame.fullyShaded ? { filter: "brightness(0.15)" } : undefined} />
+        <use href={`#${textureId}`} style={!appearance && frame.fullyShaded ? { filter: `brightness(${1 - shadowOpacity})` } : undefined} />
         {appearance && (
           <path
             // Extend the shadow past the limb so the disc mask alone defines the rim.
@@ -96,11 +97,11 @@ export function MoonArtwork({ night, appearance, alt, className, style }: MoonAr
               A ${Math.abs(terminator)} ${r} 0 0 ${terminator > 0 ? 1 : 0} 0 ${-r} Z`}
             transform={`translate(${moonCenterX} ${moonCenterY}) scale(${appearance.waxing ? 1 : -1} 1)`}
             fill="black"
-            opacity={0.85}
+            opacity={shadowOpacity}
           />
         )}
         {hasDrawnShadow && (
-          <g mask={`url(#${maskId})`} fill="black" opacity={0.85}>
+          <g mask={`url(#${maskId})`} fill="black" opacity={shadowOpacity}>
             <use href={`#${shadowId}`} />
             {/* Extend the shadow only at the rim so the center of the phase keeps its original shape. */}
             <use href={`#${shadowId}`} clipPath={`url(#${rimId})`} stroke="black" strokeWidth={46} strokeLinejoin="round" />
