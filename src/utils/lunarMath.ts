@@ -52,10 +52,19 @@ export const getPinnedLunarIndex = (date: Date): number => {
   return elapsedNights % 30 || 30;
 };
 
-export const getMoonAppearance = (date: Date) => ({
-  illuminatedFraction: Illumination(Body.Moon, date).phase_fraction,
-  waxing: MoonPhase(date) < 180,
-});
+export const getMoonAppearance = (date: Date) => {
+  const angle = MoonPhase(date);
+  const phaseName = angle < 90 ? "Waxing crescent"
+    : angle < 180 ? "Waxing gibbous"
+    : angle < 270 ? "Waning gibbous"
+    : "Waning crescent";
+
+  return {
+    illuminatedFraction: Illumination(Body.Moon, date).phase_fraction,
+    waxing: angle < 180,
+    phaseName,
+  };
+};
 
 const MAJOR_PHASE_NAMES = ['New moon', 'First quarter', 'Full moon', 'Last quarter'] as const;
 const MAJOR_PHASE_SHORT_NAMES = ['New', 'First', 'Full', 'Last'] as const;
@@ -84,10 +93,13 @@ export const getMajorMoonPhase = (date: Date) => {
 };
 
 export const getCalendarMoonAppearance = (date: Date, phase = getMajorMoonPhase(date)) => {
-  if (isSameDay(date, phase.date) && (phase.name === "First quarter" || phase.name === "Last quarter")) {
-    return { illuminatedFraction: 0.5, waxing: phase.name === "First quarter" };
+  if (!isSameDay(date, phase.date)) return getMoonAppearance(date);
+
+  const appearance = getMoonAppearance(phase.date);
+  if (phase.name === "First quarter" || phase.name === "Last quarter") {
+    return { illuminatedFraction: 0.5, waxing: phase.name === "First quarter", phaseName: phase.name };
   }
-  return getMoonAppearance(isSameDay(date, phase.date) && phase.name === "New moon" ? phase.date : date);
+  return { ...appearance, phaseName: phase.name };
 };
 
 /** Find the nearest browsable date for each slot, preferring the later date on a tie. */
