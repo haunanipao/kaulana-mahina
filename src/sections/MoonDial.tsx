@@ -7,30 +7,25 @@
 /* ======================================================== */
 
 import React, { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { MOON_DATA } from "../data/moons";
-import { getCalendarMoonAppearance, getCurrentNightDate, getMajorMoonPhase, getMajorMoonPhasesForMonth, getMoonAppearance, getNearestDatesByIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
-import { MoonHeader } from "../components/MoonHeader2";
+import { getCalendarMoonAppearance, getCurrentNightDate, getMajorMoonPhase, getMajorMoonPhasesForMonth, getMoonAppearance, getNearestDatesByIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
+import { MoonHeader } from "../components/MoonHeader";
 import { MoonLei } from "../components/MoonLei";
-import { MoonArtwork } from "../components/MoonArtwork";
+import { MajorPhaseShortcuts } from "../components/MajorPhaseShortcuts";
 import { MoonHeart } from "../components/MoonHeart";
 // import { MoonInfoCards } from '../components/MoonInfoCards';
-import { useLunarEngine } from "../hooks/useLunarEngine";
+import { useMoonObservations } from "../hooks/useMoonObservations";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { addDays, format, isSameDay, subDays } from "date-fns";
 import { useSearchParams } from "react-router";
 
-const shortcutDateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
-const shortcutAccessibleDateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric", month: "long", year: "numeric",
-});
 const getLiveDates = () => {
   const now = new Date();
   return { now, night: getCurrentNightDate(now) };
 };
 
 export const MoonDial = () => {
-  const reduceMotion = useReducedMotion();
   const [searchParams, setSearchParams] = useSearchParams();
   const dateParam = searchParams.get("date");
   const browsedDate = useMemo(() => parseCalendarDate(dateParam), [dateParam]);
@@ -39,9 +34,10 @@ export const MoonDial = () => {
   const formattedDate = format(selectedDate, "yyyy-MM-dd");
 
   const {
-    index: calendarIndex, isDetectedSouthern, location, moonriseTime, moonsetTime,
+    isDetectedSouthern, location, moonriseTime, moonsetTime,
     hasObservationData, observationsLoading, observationsFailed, requestObservations,
-  } = useLunarEngine(selectedDate, browsedDate === null);
+  } = useMoonObservations(selectedDate, browsedDate === null);
+  const calendarIndex = useMemo(() => getPinnedLunarIndex(selectedDate), [selectedDate]);
   const index = browsedDate
     ? parseSharedMoonIndex(searchParams.get("moon")) ?? calendarIndex
     : calendarIndex;
@@ -150,48 +146,12 @@ export const MoonDial = () => {
           isSouthernHemisphere={isSouthernHemisphere}
           setIsSouthernHemisphere={setIsSouthernHemisphere}
         />
-        <div role="group" aria-label="Major phases this month" className="flex w-full flex-wrap justify-center gap-2 sm:gap-3">
-          {monthPhases.map(({ name, shortName, date, appearance }) => {
-            const active = isSameDay(selectedDate, date);
-            return (
-              <button
-                key={date.toISOString()}
-                type="button"
-                aria-label={`${name}, ${shortcutAccessibleDateFormat.format(date)}`}
-                aria-current={active ? "date" : undefined}
-                onClick={() => setSelectedDate(date)}
-                className={`flex min-w-[3.25rem] flex-col items-center gap-1 rounded-xl border px-2 py-2
-                  font-body text-xs leading-tight text-white sm:min-w-[4.5rem] sm:text-sm
-                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white
-                  ${active
-                    ? "border-[var(--color-accent-soft)] bg-[var(--color-accent-soft)]/20 shadow-[0_0_15px_rgba(212,80,150,0.4)]"
-                    : "border-white/25 bg-white/5 hover:border-white/60 hover:bg-white/10"}`}
-              >
-                <span>{shortName}</span>
-                <span className="size-8 sm:size-10" aria-hidden="true">
-                  <AnimatePresence initial={false} mode="wait">
-                    <motion.span
-                      key={isSouthernHemisphere ? "south" : "north"}
-                      className="block"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: reduceMotion ? 0 : 0.25 }}
-                    >
-                      <MoonArtwork
-                        night={15}
-                        appearance={appearance}
-                        alt=""
-                        className={`size-8 sm:size-10 ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`}
-                      />
-                    </motion.span>
-                  </AnimatePresence>
-                </span>
-                <time dateTime={format(date, "yyyy-MM-dd")}>{shortcutDateFormat.format(date)}</time>
-              </button>
-            );
-          })}
-        </div>
+        <MajorPhaseShortcuts
+          phases={monthPhases}
+          selectedDate={selectedDate}
+          isSouthernHemisphere={isSouthernHemisphere}
+          onSelectDate={setSelectedDate}
+        />
       </div>
 
       {/* Main Content Area */}

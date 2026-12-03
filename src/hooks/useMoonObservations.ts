@@ -1,20 +1,16 @@
-// useLunarEngine - this runs the Luna show
-// This is how the App behaves with the data
 import { useState, useEffect, useMemo } from 'react';
 import { fetchMoonData, LunarLocationData, readCachedMoonData, readCachedMoonLocation } from '../services/fetchMoonset';
-import { getPinnedLunarIndex } from '../utils/lunarMath';
 
-export const useLunarEngine = (selectedDate: Date, fetchAutomatically: boolean) => {
+export const useMoonObservations = (selectedDate: Date, fetchAutomatically: boolean) => {
   const dateKey = selectedDate.toDateString();
   const cached = useMemo(() => readCachedMoonData(selectedDate), [dateKey]);
   const [request, setRequest] = useState<{ dateKey: string } | null>(null);
   const [result, setResult] = useState<{ dateKey: string; data: LunarLocationData | null } | null>(null);
   const [recentLocation, setRecentLocation] = useState(readCachedMoonLocation);
   const currentResult = result?.dateKey === dateKey ? result : null;
-  const phaseData = currentResult?.data ?? cached;
-  const location = phaseData?.location ?? recentLocation;
+  const observations = currentResult?.data ?? cached;
+  const location = observations?.location ?? recentLocation;
   const requesting = request?.dateKey === dateKey;
-  const index = useMemo(() => getPinnedLunarIndex(selectedDate), [selectedDate]);
 
   useEffect(() => {
     if (!fetchAutomatically && !requesting) return;
@@ -30,14 +26,13 @@ export const useLunarEngine = (selectedDate: Date, fetchAutomatically: boolean) 
     return () => { ignore = true; };
   }, [dateKey, fetchAutomatically, requesting]);
 
-  return { 
-    index,
-    moonriseTime: phaseData?.moonrise || null,
-    moonsetTime: phaseData?.moonset || null,
+  return {
+    moonriseTime: observations?.moonrise || null,
+    moonsetTime: observations?.moonset || null,
     isDetectedSouthern: location ? location.lat < 0 : false,
     location,
-    hasObservationData: phaseData !== null,
-    observationsLoading: !phaseData && !currentResult && (fetchAutomatically || requesting),
+    hasObservationData: observations !== null,
+    observationsLoading: !observations && !currentResult && (fetchAutomatically || requesting),
     observationsFailed: currentResult?.data === null,
     requestObservations: () => {
       setResult(null);
