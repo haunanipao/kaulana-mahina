@@ -6,7 +6,6 @@ import { format } from 'date-fns';
 export interface LunarLocationData {
   moonrise: string | null;
   moonset: string | null;
-  moonAngle: unknown;
   location: {
     city: string;
     country: string;
@@ -34,7 +33,7 @@ const readCache = <T>(key: string): T | null => {
 
 export const readCachedMoonData = (date: Date): LunarLocationData | null => {
   const data = readCache<LunarLocationData>(`lunar_data_${format(date, 'yyyy-MM-dd')}`);
-  return data?.location?.city && data.location.city !== "undefined" && data.moonAngle !== undefined
+  return data?.location?.city && data.location.city !== "undefined"
     ? data
     : null;
 };
@@ -53,7 +52,6 @@ const requestMoonData = async (dateStr: string): Promise<LunarLocationData | nul
     const result: LunarLocationData = {
       moonrise: data.moonrise && data.moonrise !== "-:-" ? data.moonrise : null,
       moonset: data.moonset && data.moonset !== "-:-" ? data.moonset : null,
-      moonAngle: data.moon_angle ?? null,
       location: data.location ? {
         city: data.location.city || "your city",
         country: data.location.country_name || "",
