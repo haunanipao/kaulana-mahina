@@ -67,7 +67,7 @@ export const getMoonAppearance = (date: Date) => {
 };
 
 const MAJOR_PHASE_NAMES = ['New moon', 'First quarter', 'Full moon', 'Last quarter'] as const;
-const MAJOR_PHASE_SHORT_NAMES = ['New', 'First', 'Full', 'Last'] as const;
+const MAJOR_PHASE_SHORT_NAMES = ['NEW', 'FIRST', 'FULL', 'LAST'] as const;
 
 export const getMajorMoonPhasesForMonth = (date: Date) => {
   const start = startOfMonth(date);

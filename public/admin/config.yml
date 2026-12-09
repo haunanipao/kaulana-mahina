@@ -1,0 +1,54 @@
+local_backend: true
+backend:
+  name: github
+  repo: haunanipao/kaulana-mahina
+  branch: calendar-night-and-story-copy
+publish_mode: editorial_workflow
+
+media_folder: public/story-media
+public_folder: /story-media
+
+collections:
+  - name: moolelo
+    label: Moʻolelo
+    label_singular: Moʻolelo
+    folder: src/data/stories
+    extension: md
+    format: json-frontmatter
+    frontmatter_delimiter: "---"
+    create: true
+    delete: false
+    editor:
+      preview: false
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Slug, name: slug, widget: hidden, required: false }
+      - { label: Event date, name: eventDate, widget: string, required: false }
+      - { label: Abstract, name: abstract, widget: text, required: false }
+      - label: Story
+        name: body
+        widget: markdown
+        modes: [raw]
+        hint: Use ## for subheadings, > for quotes, and Markdown image syntax for inline images.
+      - label: Hero media
+        label_singular: Media item
+        name: heroMedia
+        widget: list
+        required: false
+        fields:
+          - { label: Type, name: type, widget: select, options: [image, video] }
+          - { label: Image or video URL, name: url, widget: string }
+          - { label: Alt text, name: alt, widget: string, required: false }
+          - { label: Caption, name: caption, widget: text, required: false }
+          - { label: Alignment, name: align, widget: select, options: [top, center, bottom], required: false }
+          - { label: Aspect ratio, name: aspect, widget: select, options: [landscape, portrait, square], required: false }
+          - { label: Video thumbnail, name: thumbnail, widget: image, required: false }
+      - label: Sources
+        label_singular: Source
+        name: sources
+        widget: list
+        required: false
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: URL, name: url, widget: string, required: false }
+          - { label: Category, name: category, widget: string, required: false }

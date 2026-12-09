@@ -10,11 +10,12 @@ import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { MOON_DATA } from "../data/moons";
 import { getCalendarMoonAppearance, getCurrentNightDate, getMajorMoonPhase, getMajorMoonPhasesForMonth, getMoonAppearance, getNearestDatesByIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
+import { Background } from "../components/Background";
 import { MoonHeader } from "../components/MoonHeader";
 import { MoonLei } from "../components/MoonLei";
 import { MajorPhaseShortcuts } from "../components/MajorPhaseShortcuts";
 import { MoonHeart } from "../components/MoonHeart";
-// import { MoonInfoCards } from '../components/MoonInfoCards';
+// import { MoonInfoCards } from "../components/MoonInfoCards";
 import { useMoonObservations } from "../hooks/useMoonObservations";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { addDays, format, isSameDay, subDays } from "date-fns";
@@ -122,7 +123,9 @@ export const MoonDial = () => {
   }, [isMobile, selectedDate]);
   const handleMoonClick = (id: number) => {
     if (id === index) return;
-    const newDate = moonPreviews?.get(id)?.date;
+    const newDate = moonPreviews
+      ? moonPreviews.get(id)?.date
+      : getNearestDatesByIndex(selectedDate).get(id);
     if (newDate) setSelectedDate(newDate);
   };
 
@@ -131,6 +134,7 @@ export const MoonDial = () => {
 
   return (
     <section id="moondial" className="relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-4 md:gap-8 overflow-hidden">
+      <Background />
       <h1 className="sr-only">Kaulana Mahina: Hawaiian Lunar Calendar</h1>
       
       {/* SCREEN READER ANNOUNCER FOR DYNAMIC UPDATES */}
@@ -220,19 +224,13 @@ export const MoonDial = () => {
           />
           
           {/* BACKGROUND GLOW */}
-          <div className="absolute inset-[-50%] z-0 rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none" />
+          {/* <div className="absolute inset-[-50%] z-0 rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none" /> */}
         </motion.div>
       </div>
 
-      {/* Moʻolelo stories are paused while we validate the calendar. */}
-      {/* <div className="flex justify-center w-full mt-10 md:mt-20">
-        <MoonInfoCards 
-          moon={activeMoon} 
-          moonriseTime={moonriseTime}
-          moonsetTime={moonsetTime}
-          location={location}
-          onNavigate={handleMoonClick}
-        />
+      {/* Moʻolelo stories are paused while we work on the coloured sky. */}
+      {/* <div className="flex w-full justify-center mt-10 md:mt-20">
+        <MoonInfoCards moon={activeMoon} onNavigate={handleMoonClick} />
       </div> */}
     </section>
   );

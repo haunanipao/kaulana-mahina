@@ -48,11 +48,35 @@ export const MoonStoryContent = ({ history }: MoonStoryContentProps) => {
           >
             <div className="flex flex-col lg:flex-row gap-[50px] md:gap-[80px] pt-[40px] border-t border-white/10">
               <div className="flex-1 lg:w-[65%] text-white/80 font-body font-light leading-relaxed text-lg">
-                {history.story.map((para, i) => (
-                  <p key={i} className="mb-[25px]">
-                    <StoryProse text={para} />
-                  </p>
-                ))}
+                {history.story.map((block, index) => {
+                  if (typeof block !== "string" && block.type === "image") {
+                    return (
+                      <figure key={index} className="my-8 overflow-hidden rounded-2xl border border-white/10 bg-black/25">
+                        <img src={block.src} alt={block.alt} loading="lazy" className="mx-auto max-h-[24rem] max-w-full object-contain" />
+                        {block.caption && (
+                          <figcaption className="border-t border-white/10 px-4 py-3 text-sm leading-snug text-white/75">
+                            <StoryProse text={block.caption} />
+                          </figcaption>
+                        )}
+                      </figure>
+                    );
+                  }
+                  const text = typeof block === "string" ? block : block.text;
+                  const prose = <StoryProse text={text} />;
+
+                  if (typeof block !== "string" && block.type === "heading") {
+                    return <h4 key={index} className="mb-3 mt-8 text-xl font-semibold text-white">{prose}</h4>;
+                  }
+                  if (typeof block !== "string" && block.type === "quote") {
+                    return (
+                      <blockquote key={index} className="relative my-9 border-y border-[var(--color-accent-soft)]/35 bg-white/[0.03] px-6 pb-6 pt-10 sm:px-9">
+                        <span aria-hidden="true" className="absolute left-5 top-1 font-serif text-6xl leading-none text-[var(--color-accent-soft)]">“</span>
+                        <p className="font-serif text-2xl italic leading-snug text-white sm:text-3xl">{prose}</p>
+                      </blockquote>
+                    );
+                  }
+                  return <p key={index} className="mb-[25px]">{prose}</p>;
+                })}
               </div>
 
               <aside className="lg:w-[35%] flex flex-col gap-[40px]">
@@ -116,6 +140,7 @@ export const MoonStoryContent = ({ history }: MoonStoryContentProps) => {
       </AnimatePresence>
 
       <button
+        aria-expanded={isExpanded}
         onClick={() => setIsExpanded(!isExpanded)}
         className="mt-[10px] flex items-center gap-[10px] text-white/60 hover:text-white transition-colors font-body text-base font-semibold uppercase tracking-widest group"
       >

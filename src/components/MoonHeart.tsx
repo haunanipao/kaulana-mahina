@@ -107,7 +107,7 @@ export const MoonHeart = ({
   );
 
   return (
-    <div className="absolute z-5 flex flex-col items-center justify-center text-center w-[360px] h-[360px] sm:w-[380px] sm:h-[380px] md:w-[450px] md:h-[450px] p-6 md:p-10 rounded-full border border-white/10 bg-black/30 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
+    <div className="absolute z-5 flex flex-col items-center justify-center text-center w-[360px] h-[360px] sm:w-[380px] sm:h-[380px] md:w-[450px] md:h-[450px] p-6 md:p-10 rounded-full border moon-heart-surface pointer-events-none">
       
       {/* 1. ANIMATED MOON & NAME (INSTANT UPDATE) */}
       <div className="relative flex-1 w-full flex items-center justify-center pt-[10px]">

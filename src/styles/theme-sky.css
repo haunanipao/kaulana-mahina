@@ -1,0 +1,42 @@
+/* Share the sky palette across the calendar and the sections below it. */
+.calendar-page {
+  --page-background: #06040d;
+  --sky-top: var(--sky-base, #180c46);
+  --sky-bottom: var(--page-background, #06040d);
+  --sky-middle-base: color-mix(in oklab, var(--sky-top), var(--sky-bottom) 45%);
+  --sky-lower-base: color-mix(in oklab, var(--sky-top), var(--sky-bottom) 80%);
+  --sky-middle: color-mix(in oklab, var(--sky-middle-base), var(--sky-glow, var(--sky-middle-base)) calc(30% * var(--sky-glow-strength, 1)));
+  --sky-lower: color-mix(in oklab, var(--sky-lower-base), var(--sky-horizon, var(--sky-lower-base)) calc(40% * var(--sky-horizon-strength, 1)));
+  --sky-footer-top: color-mix(in oklab, var(--sky-lower), var(--sky-bottom) 90%);
+  background-color: var(--sky-bottom);
+}
+
+.sky-base {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--sky-top);
+  /* Keep the horizon in the hero's bottom padding, below the moonlei. */
+  background-image: linear-gradient(to bottom in oklab, var(--sky-top), var(--sky-middle) 45%, var(--sky-lower) calc(100% - 24px));
+}
+
+.calendar-page-body {
+  background-image: linear-gradient(to bottom in oklab, var(--sky-lower), var(--sky-footer-top));
+}
+
+.calendar-page > footer {
+  background: linear-gradient(to bottom in oklab, var(--sky-footer-top), var(--sky-bottom));
+}
+
+/* The circle behind the centre moon and its text. */
+.moon-heart-surface {
+  --moon-heart-tint: rgb(255 255 255 / 0.025);
+  --moon-heart-edge: rgb(255 255 255 / 0.1);
+  --moon-heart-blur: none; /* Try blur(4px) for soft glass. */
+  --moon-heart-shadow: none;
+  background-color: var(--moon-heart-tint);
+  border-color: var(--moon-heart-edge);
+  backdrop-filter: var(--moon-heart-blur);
+  box-shadow: var(--moon-heart-shadow);
+}
