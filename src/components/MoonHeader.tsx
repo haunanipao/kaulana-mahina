@@ -109,13 +109,13 @@ export const MoonHeader = ({
 
         {/* 2. DATE NAVIGATION (Center - Primary Focus) */}
         <div className={`calendar-date relative flex-[1.5] md:flex-[1.5] flex items-center justify-between w-full rounded-2xl px-4 py-3 md:px-6 md:py-2 gap-4 order-1 md:order-2 ${headerGlass}`}>
-          <button
+          {study && (<button
             type="button"
             aria-label="Previous day"
             onClick={() => setSelectedDate(subDays(selectedDate, 1))}
             className="p-2 rounded-full text-[#f5a2cd] transition-colors hover:bg-white/10 active:scale-90">
             {study === "c" ? <ArrowLeft size={36} strokeWidth={1.4} aria-hidden="true" /> : <ChevronLeft size={28} aria-hidden="true" />}
-          </button>
+          </button>)}
 
           <div className="relative flex flex-col items-center group min-w-[180px]">
             <span className="text-[#ffc2e2] text-xs font-bold uppercase tracking-[0.4em] mb-1">
@@ -177,13 +177,13 @@ export const MoonHeader = ({
             )}
           </div>
 
-          <button
+          {study && (<button
             type="button"
             aria-label="Next day"
             onClick={() => setSelectedDate(addDays(selectedDate, 1))}
             className="p-2 rounded-full text-[#f5a2cd] transition-colors hover:bg-white/10 active:scale-90">
             {study === "c" ? <ArrowRight size={36} strokeWidth={1.4} aria-hidden="true" /> : <ChevronRight size={28} aria-hidden="true" />}
-          </button>
+          </button>)}
         </div>
 
         {/* 3. HEMISPHERE TOGGLE (Right) */}

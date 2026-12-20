@@ -17,7 +17,7 @@ import { MajorPhaseShortcuts } from "../components/MajorPhaseShortcuts";
 import { MoonHeart } from "../components/MoonHeart";
 // import { MoonInfoCards } from "../components/MoonInfoCards";
 import { useMoonObservations } from "../hooks/useMoonObservations";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { addDays, format, isSameDay, subDays } from "date-fns";
 import { useSearchParams } from "react-router";
 
@@ -94,7 +94,7 @@ export const MoonDial = () => {
 
   const isMobile = windowWidth < 768;
   const variant = import.meta.env.DEV && !isMobile ? searchParams.get("header") : null;
-  const study = variant === "a" || variant === "b" || variant === "c" ? variant : undefined;
+  const study = isMobile ? undefined : variant === "a" || variant === "b" ? variant : "c";
 
    // RESPONSIVE RADIUS
   useEffect(() => {
@@ -143,7 +143,7 @@ export const MoonDial = () => {
   return (
     <section data-study={study} id="moondial" className="calendar-hero relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-4 md:gap-8 overflow-hidden">
       <Background />
-      {study && (
+      {import.meta.env.DEV && variant && study && (
         <div className="study-switch" role="group" aria-label="Compare headers">
           {(["a", "b", "c"] as const).map(id => (
             <button key={id} aria-pressed={study === id} onClick={() => {
@@ -208,7 +208,7 @@ export const MoonDial = () => {
                 onClick={prevDay}
                 className="orbit-step absolute left-0 z-40 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-95"
               >
-                <ChevronLeft size={32} aria-hidden="true" />
+                <ArrowLeft size={36} strokeWidth={1.4} aria-hidden="true" />
               </button>
               <button 
                 type="button"
@@ -216,7 +216,7 @@ export const MoonDial = () => {
                 onClick={nextDay}
                 className="orbit-step absolute right-0 z-40 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-95"
               >
-                <ChevronRight size={32} aria-hidden="true" />
+                <ArrowRight size={36} strokeWidth={1.4} aria-hidden="true" />
               </button>
             </>
           )}
@@ -258,5 +258,3 @@ export const MoonDial = () => {
     </section>
   );
 };
-
-if (import.meta.env.DEV) void import("../dev/header-study.css");

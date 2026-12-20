@@ -6,7 +6,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     gap: 8px;
   }
-  .calendar-date { grid-column: 1 / -1; gap: 0; padding: 8px 2px; }
+  .calendar-date { grid-column: 1 / -1; justify-content: center; gap: 0; padding: 8px 2px; }
   .calendar-date > div { min-width: 0; }
   .calendar-date > div > button { font-size: clamp(14px, 4vw, 18px); }
   .calendar-date > div > span { font-size: 10px; letter-spacing: .22em; }
@@ -40,9 +40,13 @@
     height: var(--target);
     padding: 0;
     color: #ffda99;
-    border: 1px solid #ffda9988;
+    border: 4px solid #ffda994d;
   }
-  .orbit-step:hover, .orbit-step:active { box-shadow: 0 0 20px #d4509699; }
+  .mobile-orbit .orbit-step:is(:hover, :focus-visible, :active) {
+    border-color: #ffda99aa;
+    background: #ffda9922;
+    box-shadow: 0 0 20px #d4509699;
+  }
   .orbit-marker {
     position: absolute;
     top: 0;

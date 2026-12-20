@@ -5,3 +5,5 @@ Branch feature/papa-sky, based on 04f013a. Run npm run dev and open /?date=2026-
 Background.tsx draws a seeded star field on resize. Only scattered highlights animate, respecting reduced motion. Papa is a static SVG with a shallower height on mobile. Existing palette variables in theme-sky.css support the sky lab. No extra location lookup. Narrow screens use an Orbit marker around MoonHeart, with night 15 at the top and night 30 at the bottom. Small screens may scroll.
 
 Deferred work includes adaptive colours, Hawaiian island contours, header redesign, typography, stories and widget. Retain the lei springs and keyed hemisphere transitions when revisiting layout.
+
+Hybrid is the default desktop header. Local development supports ?header=a, b or c for comparisons. Below 768px only Orbit has day arrows, with 48px targets. The date remains editable.
