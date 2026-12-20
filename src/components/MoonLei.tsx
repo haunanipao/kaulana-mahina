@@ -109,7 +109,6 @@ const ProximityMoon = ({
         <MoonArtwork
           night={moon.id}
           appearance={appearance}
-          transparentShadow={moon.id !== 30}
           alt=""
           style={{ 
             filter: isActive ? "brightness(1.18)" : `brightness(${brightness.get()})`,

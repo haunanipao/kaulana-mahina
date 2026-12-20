@@ -64,9 +64,9 @@ export const MoonHeader = ({
   };
 
   return (
-    <div className="relative z-30 flex flex-col items-center w-full max-w-7xl mb-0 px-6 pt-10 md:pt-10 gap-4 md:gap-6 transition-all">
+    <div className="calendar-top relative z-30 flex flex-col items-center w-full max-w-7xl mb-0 md:px-6 md:pt-10 gap-4 md:gap-6 transition-all">
 
-      <div className="flex flex-col md:flex-row items-stretch w-full max-w-4xl gap-4 md:gap-6">
+      <div className="calendar-controls flex flex-col md:flex-row items-stretch w-full max-w-4xl gap-4 md:gap-6">
 
         {/* 1. TONIGHT BUTTON (Left) */}
         <div className="flex-1 flex order-2 md:order-1">
@@ -76,12 +76,12 @@ export const MoonHeader = ({
             icon="target"
             variant="ghost"
             size="md"
-            className={`w-full h-full min-h-[70px] !rounded-2xl whitespace-nowrap cursor-pointer text-sm md:text-base font-bold tracking-widest ${headerGlass}`}
+            className={`tonight w-full h-full min-h-[70px] !rounded-2xl whitespace-nowrap cursor-pointer text-sm md:text-base font-bold tracking-widest ${headerGlass}`}
           />
         </div>
 
         {/* 2. DATE NAVIGATION (Center - Primary Focus) */}
-        <div className={`relative flex-[1.5] md:flex-[1.5] flex items-center justify-between w-full rounded-2xl px-4 py-3 md:px-6 md:py-2 gap-4 order-1 md:order-2 ${headerGlass}`}>
+        <div className={`calendar-date relative flex-[1.5] md:flex-[1.5] flex items-center justify-between w-full rounded-2xl px-4 py-3 md:px-6 md:py-2 gap-4 order-1 md:order-2 ${headerGlass}`}>
           <button
             type="button"
             aria-label="Previous day"
@@ -160,7 +160,7 @@ export const MoonHeader = ({
 
         {/* 3. HEMISPHERE TOGGLE (Right) */}
         <div className="flex-1 md:flex-1 flex order-3">
-          <div className={`relative flex items-center w-full h-full min-h-[70px] p-1.5 rounded-2xl gap-[5px] ${headerGlass}`}>
+          <div className={`hemispheres relative flex items-center w-full h-full min-h-[70px] p-1.5 rounded-2xl gap-[5px] ${headerGlass}`}>
             <motion.div
               className="absolute top-1.5 bottom-1.5 left-1.5 rounded-xl border border-[var(--color-accent-soft)]/40 bg-[var(--color-accent-soft)]/15 shadow-[0_0_10px_rgba(212,80,150,0.2)] pointer-events-none"
               animate={{
