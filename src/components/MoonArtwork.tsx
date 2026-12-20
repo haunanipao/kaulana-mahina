@@ -4,6 +4,7 @@ import { moonArtworkFrames } from "../data/moonArtwork";
 interface MoonArtworkProps {
   night: number;
   appearance?: { illuminatedFraction: number; waxing: boolean };
+  transparentShadow?: boolean;
   alt: string;
   className?: string;
   style?: CSSProperties;
@@ -16,7 +17,7 @@ const moonCropRadius = 1040;
 const edgeFadeWidth = 24;
 const shadowOpacity = 0.75;
 
-export function MoonArtwork({ night, appearance, alt, className, style }: MoonArtworkProps) {
+export function MoonArtwork({ night, appearance, transparentShadow = false, alt, className, style }: MoonArtworkProps) {
   const textureId = useId();
   const maskId = useId();
   const shadowId = useId();
@@ -32,6 +33,17 @@ export function MoonArtwork({ night, appearance, alt, className, style }: MoonAr
   // radius determines the illuminated fraction of the disc.
   const r = moonCropRadius;
   const terminator = appearance ? (2 * appearance.illuminatedFraction - 1) * r : 0;
+  // Extend the shadow past the limb so the disc mask alone defines the rim.
+  const phaseShadow = (
+    <path
+      d={`M 0 ${-r} V ${-2 * r} H ${-2 * r} V ${2 * r} H 0 V ${r}
+        A ${Math.abs(terminator)} ${r} 0 0 ${terminator > 0 ? 1 : 0} 0 ${-r} Z`}
+      transform={`translate(${moonCenterX} ${moonCenterY}) scale(${appearance?.waxing ? 1 : -1} 1)`}
+      fill="black"
+    />
+  );
+  // Keep a visible marker when a nearly unlit moon has no readable crescent.
+  const showNewMoonMarker = transparentShadow && appearance && appearance.illuminatedFraction < 0.005;
   const hasDrawnShadow = !appearance && frame.transform;
 
   return (
@@ -55,8 +67,9 @@ export function MoonArtwork({ night, appearance, alt, className, style }: MoonAr
               <stop offset={1 - edgeFadeWidth / r} stopColor="white" />
               <stop offset={1} stopColor="white" stopOpacity={0} />
             </radialGradient>
-            <mask id={edgeMaskId} maskUnits="userSpaceOnUse" style={{ maskType: "alpha" }}>
+            <mask id={edgeMaskId} maskUnits="userSpaceOnUse" style={{ maskType: transparentShadow ? "luminance" : "alpha" }}>
               <circle cx={moonCenterX} cy={moonCenterY} r={r} fill={`url(#${edgeGradientId})`} />
+              {transparentShadow && phaseShadow}
             </mask>
           </>
         )}
@@ -88,17 +101,14 @@ export function MoonArtwork({ night, appearance, alt, className, style }: MoonAr
           </>
         )}
       </defs>
+      {showNewMoonMarker && (
+        <circle cx={moonCenterX} cy={moonCenterY} r={r - edgeFadeWidth} fill="black" fillOpacity={0.34}
+          stroke="white" strokeOpacity={0.20} strokeWidth={22} />
+      )}
       <g clipPath={`url(#${cropId})`} mask={appearance ? `url(#${edgeMaskId})` : undefined}>
         <use href={`#${textureId}`} style={!appearance && frame.fullyShaded ? { filter: `brightness(${1 - shadowOpacity})` } : undefined} />
-        {appearance && (
-          <path
-            // Extend the shadow past the limb so the disc mask alone defines the rim.
-            d={`M 0 ${-r} V ${-2 * r} H ${-2 * r} V ${2 * r} H 0 V ${r}
-              A ${Math.abs(terminator)} ${r} 0 0 ${terminator > 0 ? 1 : 0} 0 ${-r} Z`}
-            transform={`translate(${moonCenterX} ${moonCenterY}) scale(${appearance.waxing ? 1 : -1} 1)`}
-            fill="black"
-            opacity={shadowOpacity}
-          />
+        {appearance && !transparentShadow && (
+          <g opacity={shadowOpacity}>{phaseShadow}</g>
         )}
         {hasDrawnShadow && (
           <g mask={`url(#${maskId})`} fill="black" opacity={shadowOpacity}>

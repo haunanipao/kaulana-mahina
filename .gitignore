@@ -23,3 +23,6 @@ src/services/lunarSource.ts
 # Temp and scratch files
 scratch.js
 scratch/
+
+# Unpublished case study draft
+/MOON-CALENDAR-CASE-STUDY.md

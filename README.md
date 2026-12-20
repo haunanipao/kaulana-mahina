@@ -36,3 +36,24 @@ npm run dev
 
 
 
+
+## Edit moʻolelo in Decap
+
+Run `npm run dev` and, in a second terminal in the same checkout, run
+`npx --yes decap-server@3.11.6`. Open
+`http://localhost:5173/admin/index.html` and select **Login**. This local
+connection writes to your working copy. Review the Markdown diff before
+committing and deploying a story.
+
+Use **Moʻolelo** to edit the title, abstract, body, media, and sources.
+The body editor uses raw Markdown so existing Hawaiian emphasis, headings,
+quotes, and inline image captions can be preserved. A new story starts as
+an unassigned Markdown file. Add its filename stem to the desired night in
+`src/data/storyMap.ts` when it is ready for the calendar.
+
+The hosted editor route is `https://kaulana-mahina.vercel.app/admin`.
+GitHub sign-in there requires a Decap-compatible OAuth provider. Configure
+`backend.base_url` and, if needed, `backend.auth_endpoint` in
+`public/admin/config.yml` for that provider before using the hosted editor.
+The current configuration targets `calendar-night-and-story-copy` and
+enables editorial workflow for review on GitHub.

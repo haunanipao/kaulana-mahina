@@ -24,7 +24,7 @@ export function MajorPhaseShortcuts({
   const reduceMotion = useReducedMotion();
 
   return (
-    <div role="group" aria-label="Major phases this month" className="flex w-full flex-wrap justify-center gap-2 sm:gap-3">
+    <div role="group" aria-label="Major phases this month" className="phase-shortcuts flex w-full flex-wrap justify-center gap-2 sm:gap-3">
       {phases.map(({ name, shortName, date, appearance }) => {
         const active = isSameDay(selectedDate, date);
         return (

@@ -107,7 +107,7 @@ export const MoonHeart = ({
   );
 
   return (
-    <div className="absolute z-5 flex flex-col items-center justify-center text-center w-[360px] h-[360px] sm:w-[380px] sm:h-[380px] md:w-[450px] md:h-[450px] p-6 md:p-10 rounded-full border border-white/10 bg-black/30 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.6)] pointer-events-none">
+    <div className="absolute z-5 flex flex-col items-center justify-center text-center w-[360px] h-[360px] sm:w-[380px] sm:h-[380px] md:w-[450px] md:h-[450px] p-6 md:p-10 rounded-full border moon-heart-surface pointer-events-none">
       
       {/* 1. ANIMATED MOON & NAME (INSTANT UPDATE) */}
       <div className="relative flex-1 w-full flex items-center justify-center pt-[10px]">
@@ -125,11 +125,11 @@ export const MoonHeart = ({
                 night={activeMoon.id}
                 appearance={appearance}
                 alt={`Moon, ${illumination}% illuminated`}
-                className={`w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] md:w-[240px] md:h-[240px] object-cover transition-transform duration-300 group-hover:scale-105
+                className={`heart-art w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] md:w-[240px] md:h-[240px] object-cover transition-transform duration-300 group-hover:scale-105
                   ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}`}
               />
 
-              <div className="flex flex-col mt-[20px] gap-[10px]">
+              <div className="heart-caption flex flex-col mt-[20px] gap-[10px]">
                 <span className="text-[var(--color-accent-soft)] text-xs sm:text-sm md:text-xs font-body font-bold uppercase tracking-[0.5em]">
                   Moon {activeMoon.id} of 30 <br />
                   {activeMoon.anahulu}
@@ -137,6 +137,9 @@ export const MoonHeart = ({
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-body font-bold text-white tracking-tight group-hover:text-[var(--color-accent-soft)] transition-colors leading-tight">
                   {activeMoon.name}
                 </h2>
+                <span className="orbit-phase md:hidden text-sm font-body text-[#ffefd9]">
+                  {appearance.phaseName} · {illumination}% illuminated
+                </span>
               </div>
               <HawaiianTerm
                 term={activeMoon.name}
@@ -158,7 +161,7 @@ export const MoonHeart = ({
         
       {/* 2. STABLE CELESTIAL TIMING (ASYNC UPDATE) */}
       <div className="flex flex-col items-center pointer-events-auto w-full">
-        <div className="mt-[20px] flex flex-col items-center border-t border-white/10 pt-[20px] gap-[20px] w-full">
+        <div className="mt-[20px] observation-summary flex flex-col items-center border-t border-white/10 pt-[20px] gap-[20px] w-full">
           {location && (
             <div className="text-[11px] md:text-xs uppercase tracking-[0.6em] text-white/60 font-body font-bold text-center px-4 leading-loose whitespace-nowrap">
               {location.city}{location.country ? `, ${location.country}` : ""}

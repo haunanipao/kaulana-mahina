@@ -45,7 +45,7 @@ const ProximityMoon = ({
   // Map distance to scale and other properties
   // When distance is 0, scale is 1.4. When distance is 150px, scale is 1.
   const proximityScale = useTransform(distance, [0, 150], [1.4, 1], { clamp: true });
-  const proximityBrightness = useTransform(distance, [0, 150], [1.3, 0.7], { clamp: true });
+  const proximityBrightness = useTransform(distance, [0, 150], [1.3, 0.95], { clamp: true });
   const proximityGlow = useTransform(distance, [0, 150], [1, 0], { clamp: true });
 
   // Use springs for that "liquid" feel
@@ -111,12 +111,12 @@ const ProximityMoon = ({
           appearance={appearance}
           alt=""
           style={{ 
-            filter: isActive ? "brightness(1.25)" : `brightness(${brightness.get()})`,
-            WebkitFilter: isActive ? "brightness(1.25)" : `brightness(${brightness.get()})`
+            filter: isActive ? "brightness(1.18)" : `brightness(${brightness.get()})`,
+            WebkitFilter: isActive ? "brightness(1.18)" : `brightness(${brightness.get()})`
           }}
           className={`${moonImgSize} relative z-10 rounded-full object-cover
             ${isSouthernHemisphere ? "rotate-180" : "rotate-0"}
-            ${isActive ? "" : "opacity-60 hover:opacity-100"}`}
+            ${isActive ? "" : "opacity-80 hover:opacity-100"}`}
         />
 
         <AnimatePresence>

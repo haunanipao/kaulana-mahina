@@ -10,7 +10,7 @@ import { Button } from "../components/Button";
 export const Footer = () => {
   return (
     
-    <footer className="relative z-10 w-full px-8 py-16 text-white text-base bg-[#0a0514]/50 backdrop-blur-xl border-t border-white/10">
+    <footer className="relative z-10 w-full px-8 py-16 text-white text-base backdrop-blur-xl border-t border-white/10">
       <div className="mx-auto flex flex-col items-center justify-center max-w-7xl gap-6">
         
         <Button    

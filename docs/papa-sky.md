@@ -1,0 +1,7 @@
+# Papa and Orbit
+
+Branch feature/papa-sky, based on 04f013a. Run npm run dev and open /?date=2026-12-24 for Hoku. Check the narrow view below 768 CSS pixels, desktop MoonLei hover and focus, the hemisphere transition, and date navigation. The original artwork, lunar calculations, navigation and fonts remain in place.
+
+Background.tsx draws a seeded star field on resize. Only scattered highlights animate, respecting reduced motion. Papa is a static SVG with a shallower height on mobile. Existing palette variables in theme-sky.css support the sky lab. No extra location lookup. Narrow screens use an Orbit marker around MoonHeart, with night 15 at the top and night 30 at the bottom. Small screens may scroll.
+
+Deferred work includes adaptive colours, Hawaiian island contours, header redesign, typography, stories and widget. Retain the lei springs and keyed hemisphere transitions when revisiting layout.

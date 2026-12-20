@@ -18,7 +18,7 @@ export const STORY_MAP: Record<number, string> = {
   9: "the-battle-of-kuamoo",
   10: "heiau-101",
   11: "the-arrival-of-the-lono-illusion",
-  12: "",
+  12: "moolelo-formatting-example",
   13: "",
   14: "wahaula-heiau-claimed-by-pele",
   15: "the-severance-of-the-aina-the-great-mahele",

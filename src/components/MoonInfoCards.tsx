@@ -14,9 +14,6 @@ interface Moon {
 
 interface MoonInfoCardsProps {
   moon: Moon;
-  moonriseTime: string;
-  moonsetTime: string;
-  location: string;
   onNavigate?: (id: number) => void;
 }
 

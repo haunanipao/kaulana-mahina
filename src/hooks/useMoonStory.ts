@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { parseMarkdownStory } from "../utils/storyEngine";
+import { useMemo } from "react";
+import { parseMarkdownStory, type StoryBlock } from "../utils/storyEngine";
 import { getStoryPath } from "../data/storyMap";
 
 // Standard way to load ALL markdown files at once in Vite
@@ -19,45 +19,25 @@ export interface MoonStoryData {
   title?: string;
   eventDate?: string;
   abstract?: string;
-  story: string[];
+  story: (string | StoryBlock)[];
   heroMedia?: HeroMedia[];
   sources: { label: string; url?: string }[];
 }
 
-export const useMoonStory = (moonId: number, initialHistory: MoonStoryData) => {
-  const [displayHistory, setDisplayHistory] = useState<MoonStoryData>(initialHistory);
-
-  useEffect(() => {
+export const useMoonStory = (moonId: number, initialHistory: MoonStoryData) =>
+  useMemo(() => {
     const fileName = getStoryPath(moonId);
-    if (!fileName) {
-      setDisplayHistory(initialHistory);
-      return;
-    }
+    const storyRaw = fileName && allStories[`../data/stories/${fileName}`];
+    if (typeof storyRaw !== "string") return initialHistory;
 
-    // Look up the content using both relative and clean keys
-    const relativeKey = `../data/stories/${fileName}`;
-    const cleanKey = fileName;
-    
-    const storyRaw = (allStories[relativeKey] || allStories[cleanKey]) as string;
-
-    if (storyRaw) {
-      const { metadata, story } = parseMarkdownStory(storyRaw);
-      // PRIORITY: Markdown content
-      setDisplayHistory({
-        ...initialHistory,
-        title: metadata.title || initialHistory.title,
-        abstract: metadata.abstract || initialHistory.abstract,
-        eventDate: metadata.eventDate || initialHistory.eventDate,
-        story: story.length > 0 ? story : initialHistory.story,
-        // CRITICAL FIX: Only fallback if the metadata is actually missing or empty
-        heroMedia: (metadata.heroMedia && metadata.heroMedia.length > 0) ? metadata.heroMedia : initialHistory.heroMedia,
-        sources: (metadata.sources && metadata.sources.length > 0) ? metadata.sources : initialHistory.sources
-      });
-    } else {
-      // FALLBACK: Original moons.ts content
-      setDisplayHistory(initialHistory);
-    }
+    const { metadata, story } = parseMarkdownStory(storyRaw);
+    return {
+      ...initialHistory,
+      title: metadata.title || initialHistory.title,
+      abstract: metadata.abstract || initialHistory.abstract,
+      eventDate: metadata.eventDate || initialHistory.eventDate,
+      story: story.length ? story : initialHistory.story,
+      heroMedia: metadata.heroMedia?.length ? metadata.heroMedia : initialHistory.heroMedia,
+      sources: metadata.sources?.length ? metadata.sources : initialHistory.sources,
+    };
   }, [moonId, initialHistory]);
-
-  return displayHistory;
-};

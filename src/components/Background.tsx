@@ -1,32 +1,63 @@
-// ============================================
-// Background.tsx
-// My Universe ✨
-// ============================================
-import React from "react";
+import { memo, useEffect, useRef } from "react";
 
-export const Background = () => {
+// Repeatable positions keep the sky steady when the selected night changes.
+function starSequence() {
+  let seed = 271;
+  return () => (seed = seed * 16807 % 2147483647) / 2147483647;
+}
+
+function StarField() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const surface = canvas.current!;
+    const observer = new ResizeObserver(() => {
+      const { clientWidth: width, clientHeight: height } = surface;
+      const scale = Math.min(window.devicePixelRatio, 2);
+      surface.width = width * scale;
+      surface.height = height * scale;
+      const ctx = surface.getContext("2d");
+      if (!ctx) return;
+      ctx.scale(scale, scale);
+      const random = starSequence();
+      ctx.fillStyle = "#fff1da";
+      for (let i = 0; i < width * height / 840; i++) {
+        ctx.globalAlpha = .18 + random() * .62;
+        ctx.beginPath();
+        ctx.arc(random() * width, random() * height, .28 + random() ** 8, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    });
+    observer.observe(surface);
+    return () => observer.disconnect();
+  }, []);
+
+  const random = starSequence();
+  return <>
+    <canvas ref={canvas} className="sky-stars" />
+    {Array.from({ length: 21 }, (_, i) => (
+      <i key={i} className="sky-glint" style={{
+        left: random() * 100 + "%", top: random() * 94 + "%",
+        animationDelay: -random() * 14 + "s", animationDuration: 8 + random() * 7 + "s",
+      }} />
+    ))}
+  </>;
+}
+
+function Papa() {
   return (
-    <div className="fixed inset-0 z-0 bg-[#06040d] overflow-hidden pointer-events-none">
-      <div 
-  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-[0.15] blur-[100px]"
-  style={{    
-    background: 'radial-gradient(circle, var(--color-accent-soft) 0%, transparent 70%)',  }}/>
-
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px]">
-        <div className="absolute inset-0 rounded-full border-[4px] border-[var(--color-accent-soft)] opacity-20 blur-sm scale-[1.4]" />
-      </div>
-      
-      <div className="absolute -top-20 -left-20 w-96 h-96 bg-purple-600/20 rounded-full blur-[100px]" />
-      <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-[var(--color-accent-soft)]/20 rounded-full blur-[130px]" />
-      
-      <div className="absolute bottom-0 w-full h-[30%] bg-gradient-to-t from-[var(--color-accent-soft)]/10 to-transparent" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full blur-[80px]"
-  style={{   
-    background: "radial-gradient(circle, var(--color-accent-soft) 0%, transparent 60%)",
-    opacity: 0.30 
-  }}
-/>
-      <div className="absolute inset-0 opacity-[0.05] contrast-150 mix-blend-screen bg-[url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E')]" />
-    </div>
+    <svg className="sky-papa" viewBox="0 0 1000 100" preserveAspectRatio="none">
+      <path fill="var(--sky-bottom)" d="M0 82 Q500 -60 1000 82 V100 H0Z" />
+      {Array.from({ length: 12 }, (_, i) => (
+        <path key={i} fill="none" stroke="var(--sky-rim)" strokeOpacity={.52 - i * .04}
+          vectorEffect="non-scaling-stroke" strokeWidth=".8"
+          d={`M0 ${86 + i * 2} Q${500 + 36 * Math.sin(i / 2)} ${-57 + i * 9} 1000 ${86 + i * 3}`} />
+      ))}
+      <path fill="none" stroke="#ffda99" strokeWidth="1" vectorEffect="non-scaling-stroke"
+        d="M0 82 Q500 -60 1000 82" />
+    </svg>
   );
-};
+}
+
+export const Background = memo(function Background() {
+  return <div aria-hidden="true" className="sky-base"><StarField /><Papa /></div>;
+});

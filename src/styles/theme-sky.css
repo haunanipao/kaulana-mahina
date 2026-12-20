@@ -1,0 +1,99 @@
+/* Share the sky palette across the calendar and the sections below it. */
+.calendar-page {
+  --page-background: #06040d;
+  --sky-top: var(--sky-base, #0c071f);
+  --sky-bottom: var(--page-background, #06040d);
+  --sky-middle-base: color-mix(in oklab, var(--sky-top), var(--sky-bottom) 45%);
+  --sky-lower-base: color-mix(in oklab, var(--sky-top), var(--sky-bottom) 80%);
+  --sky-middle: color-mix(in oklab, var(--sky-middle-base), var(--sky-glow, #642576) calc(30% * var(--sky-glow-strength, 1)));
+  --sky-lower: color-mix(in oklab, var(--sky-lower-base), var(--sky-horizon, #943059) calc(40% * var(--sky-horizon-strength, 1)));
+  --sky-footer-top: color-mix(in oklab, var(--sky-lower), var(--sky-bottom) 90%);
+  background-color: var(--sky-bottom);
+}
+
+.sky-base {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.calendar-page-body {
+  background-image: linear-gradient(to bottom in oklab, var(--sky-bottom), var(--sky-footer-top));
+}
+
+.calendar-page > footer {
+  background: linear-gradient(to bottom in oklab, var(--sky-footer-top), var(--sky-bottom));
+}
+
+/* The circle behind the centre moon and its text. */
+.moon-heart-surface {
+  --moon-heart-tint: rgb(255 255 255 / 0.025);
+  --moon-heart-edge: rgb(255 255 255 / 0.1);
+  --moon-heart-blur: none; /* Try blur(4px) for soft glass. */
+  --moon-heart-shadow: none;
+  background-color: var(--moon-heart-tint);
+  border-color: var(--moon-heart-edge);
+  backdrop-filter: var(--moon-heart-blur);
+  box-shadow: var(--moon-heart-shadow);
+}
+
+.sky-base {
+  --sky-rim: var(--sky-horizon, #b5507b);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 30% at 50% 104%, var(--sky-rim), transparent),
+    linear-gradient(var(--sky-top), var(--sky-middle) 53%, var(--sky-lower));
+}
+
+.sky-stars, .sky-papa {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+.sky-papa { height: clamp(64px, 10svh, 112px); }
+.sky-glint {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff0ce;
+  border-radius: 50%;
+  opacity: .55;
+  box-shadow: 0 0 5px #ffdaa2;
+}
+.sky-glint::before, .sky-glint::after {
+  content: "";
+  position: absolute;
+  inset: -3px .5px;
+  background: linear-gradient(transparent, #fff4e0, transparent);
+}
+.sky-glint::after { transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .sky-glint { animation: glint ease-in-out infinite; }
+}
+@keyframes glint {
+  0%, 68%, 100% { opacity: .38; transform: scale(.58); }
+  79% { opacity: 1; transform: scale(1.24); }
+}
+#moondial { padding-bottom: clamp(82px, 12svh, 132px); }
+
+
+@media (min-width: 768px) {
+  #moondial.calendar-hero { padding-top: 102px; padding-bottom: clamp(76px, 10svh, 112px); gap: 18px; }
+  .calendar-top { padding-top: 0; }
+  .phase-shortcuts > button { padding-block: 3px; font-size: 12px; }
+  .phase-shortcuts > button :is(.size-8, svg) { width: 28px; height: 28px; }
+}
+
+/* Give the spring-driven lei clearance without transforming its pointer coordinates. */
+@media (min-width: 768px) {
+  #moondial [data-moon-id] > svg { width: clamp(46px, 5.25svh, 60px); height: auto; }
+  #moondial .heart-art { width: clamp(170px, 19svh, 240px); height: auto; }
+  #moondial .heart-caption { margin-top: 12px; gap: 5px; }
+  #moondial .observation-summary { margin-top: 12px; padding-top: 10px; gap: 8px; }
+  #moondial .observation-summary > div { min-height: 0; }
+}
+@media (min-width: 768px) and (max-height: 1000px) {
+  #moondial [data-moon-id] > svg { width: 46px; }
+}

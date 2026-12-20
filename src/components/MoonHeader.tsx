@@ -8,6 +8,8 @@ import { motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Moon, Edit3, Check } from "lucide-react";
 import { Button } from './Button';
 
+const headerGlass = "border border-white/25 bg-white/5";
+
 interface MoonHeaderProps {
   selectedDate: Date;
   setSelectedDate: (date: Date) => void;
@@ -62,9 +64,9 @@ export const MoonHeader = ({
   };
 
   return (
-    <div className="relative z-30 flex flex-col items-center w-full max-w-7xl mb-0 px-6 pt-10 md:pt-10 gap-4 md:gap-6 transition-all">
+    <div className="calendar-top relative z-30 flex flex-col items-center w-full max-w-7xl mb-0 md:px-6 md:pt-10 gap-4 md:gap-6 transition-all">
 
-      <div className="flex flex-col md:flex-row items-stretch w-full max-w-4xl gap-4 md:gap-6">
+      <div className="calendar-controls flex flex-col md:flex-row items-stretch w-full max-w-4xl gap-4 md:gap-6">
 
         {/* 1. TONIGHT BUTTON (Left) */}
         <div className="flex-1 flex order-2 md:order-1">
@@ -74,22 +76,22 @@ export const MoonHeader = ({
             icon="target"
             variant="ghost"
             size="md"
-            className="w-full h-full min-h-[70px] !rounded-2xl border border-white/20 whitespace-nowrap cursor-pointer ui-glass-base text-highlight text-sm md:text-base font-bold tracking-widest"
+            className={`tonight w-full h-full min-h-[70px] !rounded-2xl whitespace-nowrap cursor-pointer text-sm md:text-base font-bold tracking-widest ${headerGlass}`}
           />
         </div>
 
         {/* 2. DATE NAVIGATION (Center - Primary Focus) */}
-        <div className="relative flex-[1.5] md:flex-[1.5] flex items-center justify-between w-full rounded-2xl px-4 py-3 md:px-6 md:py-2 gap-4 transition-all ui-glass-base text-highlight order-1 md:order-2">
+        <div className={`calendar-date relative flex-[1.5] md:flex-[1.5] flex items-center justify-between w-full rounded-2xl px-4 py-3 md:px-6 md:py-2 gap-4 order-1 md:order-2 ${headerGlass}`}>
           <button
             type="button"
             aria-label="Previous day"
             onClick={() => setSelectedDate(subDays(selectedDate, 1))}
-            className="p-2 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90">
+            className="p-2 rounded-full text-[#f5a2cd] transition-colors hover:bg-white/10 active:scale-90">
             <ChevronLeft size={28} aria-hidden="true" />
           </button>
 
           <div className="relative flex flex-col items-center group min-w-[180px]">
-            <span className="day-name-glow text-xs font-bold uppercase tracking-[0.4em] mb-1">
+            <span className="text-[#ffc2e2] text-xs font-bold uppercase tracking-[0.4em] mb-1">
               Night of {format(selectedDate, "EEEE")}
             </span>
 
@@ -151,16 +153,16 @@ export const MoonHeader = ({
             type="button"
             aria-label="Next day"
             onClick={() => setSelectedDate(addDays(selectedDate, 1))}
-            className="p-2 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-90">
+            className="p-2 rounded-full text-[#f5a2cd] transition-colors hover:bg-white/10 active:scale-90">
             <ChevronRight size={28} aria-hidden="true" />
           </button>
         </div>
 
         {/* 3. HEMISPHERE TOGGLE (Right) */}
         <div className="flex-1 md:flex-1 flex order-3">
-          <div className="relative flex items-center w-full h-full min-h-[70px] p-1.5 rounded-2xl border border-white/10 ui-glass-base overflow-hidden gap-[5px]">
+          <div className={`hemispheres relative flex items-center w-full h-full min-h-[70px] p-1.5 rounded-2xl gap-[5px] ${headerGlass}`}>
             <motion.div
-              className="absolute top-1.5 bottom-1.5 left-1.5 rounded-xl border border-[var(--color-accent-soft)]/40 bg-[var(--color-accent-soft)]/20 shadow-[0_0_15px_rgba(212,80,150,0.4)] pointer-events-none"
+              className="absolute top-1.5 bottom-1.5 left-1.5 rounded-xl border border-[var(--color-accent-soft)]/40 bg-[var(--color-accent-soft)]/15 shadow-[0_0_10px_rgba(212,80,150,0.2)] pointer-events-none"
               animate={{
                 x: isSouthernHemisphere ? "calc(100% + 5px)" : "0%",
                 width: "calc(50% - 7.5px)"
@@ -174,8 +176,8 @@ export const MoonHeader = ({
               aria-pressed={!isSouthernHemisphere}
               icon="moon"
               onClick={() => setIsSouthernHemisphere(false)}
-              iconClassName={`rotate-90 scale-x-[-1] transition-transform ${!isSouthernHemisphere ? "drop-shadow-[0_0_15px_rgba(212,80,150,0.8)]" : ""}`}
-              className={`flex-1 flex-col py-2 !gap-0 ${!isSouthernHemisphere ? 'text-white' : 'text-white/30 hover:text-white/60'}`}
+              iconClassName={`rotate-90 scale-x-[-1] transition-transform ${!isSouthernHemisphere ? "drop-shadow-[0_0_8px_rgba(212,80,150,0.5)]" : ""}`}
+              className={`flex-1 flex-col py-2 !gap-0 ${!isSouthernHemisphere ? 'text-white' : 'text-white/75 hover:text-white'}`}
               style={{ fontSize: '10px' }}
             />
 
@@ -185,8 +187,8 @@ export const MoonHeader = ({
               aria-pressed={isSouthernHemisphere}
               icon="moon"
               onClick={() => setIsSouthernHemisphere(true)}
-              iconClassName={`-rotate-90 transition-transform ${isSouthernHemisphere ? "drop-shadow-[0_0_15px_rgba(212,80,150,0.8)]" : ""}`}
-              className={`flex-1 flex-col py-2 !gap-0 ${isSouthernHemisphere ? 'text-white' : 'text-white/30 hover:text-white/60'}`}
+              iconClassName={`-rotate-90 transition-transform ${isSouthernHemisphere ? "drop-shadow-[0_0_8px_rgba(212,80,150,0.5)]" : ""}`}
+              className={`flex-1 flex-col py-2 !gap-0 ${isSouthernHemisphere ? 'text-white' : 'text-white/75 hover:text-white'}`}
               style={{ fontSize: '10px' }}
             />
           </div>

@@ -1,0 +1,86 @@
+.sky-lab {
+  position: fixed;
+  z-index: 100;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  width: min(calc(100% - 1.5rem), 24rem);
+  color: #f7ecf3;
+  font: 0.8125rem/1.4 "Montserrat Alternates", sans-serif;
+  accent-color: #f594c8;
+  background: #17101e;
+  border: 1px solid #76506b;
+  border-radius: 1rem;
+  box-shadow: 0 0.75rem 3rem #08041090;
+  overflow: hidden;
+}
+
+.sky-lab summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+  font-family: "Cinzel Decorative", Georgia, serif;
+  font-size: 0.95rem;
+}
+
+.sky-lab summary::-webkit-details-marker { display: none; }
+.sky-lab summary::after { content: "+"; color: #f594c8; font: 1.25rem/1 sans-serif; }
+.sky-lab details[open] summary::after { content: "−"; }
+.sky-lab summary time { margin-left: auto; color: #efb3d7; font: 0.85rem ui-monospace, monospace; }
+
+.sky-lab-body {
+  max-height: min(64dvh, 33rem);
+  overflow: auto;
+  padding: 0.8rem 0.9rem 0.9rem;
+  border-top: 1px solid #493145;
+}
+
+.sky-lab-toolbar, .sky-lab-auto, .sky-lab-ticks, .sky-lab-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sky-lab input[type="range"] { width: 100%; cursor: pointer; }
+#sky-preview-time { appearance: none; background: var(--sky-lab-gradient); height: 0.75rem; border: 1px solid #9b7e92; border-radius: 2rem; margin: 0.7rem 0 0.2rem; }
+#sky-preview-time::-webkit-slider-thumb { appearance: none; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: #fff5fb; border: 2px solid #6d3055; }
+#sky-preview-time::-moz-range-thumb { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #fff5fb; border: 2px solid #6d3055; }
+.sky-lab-ticks { color: #dfb9d0; font: 0.7rem ui-monospace, monospace; }
+.sky-lab-frame { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.7rem; margin-top: 0.75rem; }
+.sky-lab-jump { margin-top: 0.4rem; }
+
+.sky-lab-colours {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0.7rem 0;
+}
+
+.sky-lab-colour label { display: grid; gap: 0.2rem; }
+.sky-lab-colour input { width: 100%; }
+.sky-lab-colour input[type="color"] { height: 1.8rem; cursor: pointer; }
+.sky-lab-colour input[type="text"] { font-family: ui-monospace, monospace; }
+.sky-lab-colour input[aria-invalid="true"] { border-color: #ff9d9d; }
+
+.sky-lab-strength { display: grid; grid-template-columns: 8.2em minmax(0, 1fr) 4ch; align-items: center; gap: 0.45rem; min-height: 1.7rem; }
+.sky-lab-strength span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+.sky-lab select, .sky-lab input[type="text"], .sky-lab button, .sky-lab-import {
+  padding: 0.25rem 0.4rem;
+  color: inherit;
+  background: #271b2a;
+  border: 1px solid #76506b;
+  border-radius: 0.35rem;
+  font-size: inherit;
+}
+
+.sky-lab button, .sky-lab-import { cursor: pointer; }
+.sky-lab-actions { flex-wrap: wrap; margin-top: 0.7rem; }
+.sky-lab-import { position: relative; }
+.sky-lab-import input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.sky-lab :focus-visible, .sky-lab-import:focus-within { outline: 2px solid #ffabda; outline-offset: 2px; }
+.sky-lab p { margin-top: 0.5rem; }
+
+.sky-lab-sunset { color: #dfb9d0; font-size: 0.75rem; }
