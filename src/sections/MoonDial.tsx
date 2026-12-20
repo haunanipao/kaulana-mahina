@@ -93,6 +93,8 @@ export const MoonDial = () => {
 );
 
   const isMobile = windowWidth < 768;
+  const variant = import.meta.env.DEV && !isMobile ? searchParams.get("header") : null;
+  const study = variant === "a" || variant === "b" || variant === "c" ? variant : undefined;
 
    // RESPONSIVE RADIUS
   useEffect(() => {
@@ -105,7 +107,9 @@ export const MoonDial = () => {
   }, []);
 
   // Reserve space for the controls and Papa without compressing the lei into the heart.
-  const dynamicRadius = Math.min(360, windowWidth / 2 - 48, Math.max(280, (windowHeight - 375) / 2.2));
+  const dynamicRadius = study
+    ? Math.min(360, windowWidth / 2 - 54, Math.max(216, (windowHeight * .90 - (study === "b" && windowWidth >= 1100 ? 136 : 206)) / 2.2))
+    : Math.min(360, windowWidth / 2 - 48, Math.max(280, (windowHeight - 375) / 2.2));
   const activeMoon = MOON_DATA.find((moon) => moon.id === index) || MOON_DATA[0];
   // Animate the short arc across the night 30 to 1 boundary.
   const angle = (activeMoon.id - 15) * 12;
@@ -137,8 +141,19 @@ export const MoonDial = () => {
   const prevDay = () => setSelectedDate(subDays(selectedDate, 1));
 
   return (
-    <section id="moondial" className="calendar-hero relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-4 md:gap-8 overflow-hidden">
+    <section data-study={study} id="moondial" className="calendar-hero relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-4 md:gap-8 overflow-hidden">
       <Background />
+      {study && (
+        <div className="study-switch" role="group" aria-label="Compare headers">
+          {(["a", "b", "c"] as const).map(id => (
+            <button key={id} aria-pressed={study === id} onClick={() => {
+              const params = new URLSearchParams(searchParams);
+              params.set("header", id);
+              setSearchParams(params, { replace: true });
+            }}>{id === "a" ? "A · Floating" : id === "b" ? "B · Minimal" : "C · Hybrid"}</button>
+          ))}
+        </div>
+      )}
       <h1 className="sr-only">Kaulana Mahina: Hawaiian Lunar Calendar</h1>
       
       {/* SCREEN READER ANNOUNCER FOR DYNAMIC UPDATES */}
@@ -147,7 +162,9 @@ export const MoonDial = () => {
       </div>
       
       <div className="z-30 flex w-full scale-95 flex-col items-center gap-3 md:scale-100">
-        <MoonHeader 
+        <MoonHeader
+          study={study}
+          browsing={!!browsedDate || searchParams.has("moon")}
           selectedDate={selectedDate}
           setSelectedDate={setSelectedDate}
           onTonight={goToTonight}
@@ -241,3 +258,5 @@ export const MoonDial = () => {
     </section>
   );
 };
+
+if (import.meta.env.DEV) void import("../dev/header-study.css");

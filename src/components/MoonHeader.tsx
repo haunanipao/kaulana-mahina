@@ -5,12 +5,14 @@
 import React, { useRef, useState, useEffect } from "react";
 import { format, addDays, subDays, isValid, parse } from "date-fns";
 import { motion } from "motion/react";
-import { ChevronLeft, ChevronRight, Moon, Edit3, Check } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowLeft, ArrowRight, Edit3, Check } from "lucide-react";
 import { Button } from './Button';
 
 const headerGlass = "border border-white/25 bg-white/5";
 
 interface MoonHeaderProps {
+  study?: "a" | "b" | "c";
+  browsing: boolean;
   selectedDate: Date;
   setSelectedDate: (date: Date) => void;
   onTonight: () => void;
@@ -19,12 +21,33 @@ interface MoonHeaderProps {
 }
 
 export const MoonHeader = ({
-  selectedDate,
+  study, browsing, selectedDate,
   setSelectedDate,
   onTonight,
   isSouthernHemisphere,
   setIsSouthernHemisphere,
 }: MoonHeaderProps) => {
+  const compact = study === "b" || study === "c";
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const region = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!compact || !open) { setOpen(false); return; }
+    const dismiss = (event: Event) => {
+      if (!region.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setOpen(false); trigger.current?.focus(); }
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [compact, open]);
   const editDateButtonRef = useRef<HTMLButtonElement>(null);
   const restoreDateFocus = useRef(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -71,8 +94,12 @@ export const MoonHeader = ({
         {/* 1. TONIGHT BUTTON (Left) */}
         <div className="flex-1 flex order-2 md:order-1">
           <Button
-            label="Tonight"
-            onClick={onTonight}
+            label={study ? "Back to tonight" : "Tonight"}
+            style={study && !browsing ? { visibility: "hidden" } : undefined}
+            onClick={() => {
+              onTonight();
+              if (study) editDateButtonRef.current?.focus();
+            }}
             icon="target"
             variant="ghost"
             size="md"
@@ -87,7 +114,7 @@ export const MoonHeader = ({
             aria-label="Previous day"
             onClick={() => setSelectedDate(subDays(selectedDate, 1))}
             className="p-2 rounded-full text-[#f5a2cd] transition-colors hover:bg-white/10 active:scale-90">
-            <ChevronLeft size={28} aria-hidden="true" />
+            {study === "c" ? <ArrowLeft size={36} strokeWidth={1.4} aria-hidden="true" /> : <ChevronLeft size={28} aria-hidden="true" />}
           </button>
 
           <div className="relative flex flex-col items-center group min-w-[180px]">
@@ -139,12 +166,13 @@ export const MoonHeader = ({
               <button
                 ref={editDateButtonRef}
                 type="button"
+                title={study === "c" ? "Edit date" : undefined}
                 aria-label={`Edit date, ${format(selectedDate, "d MMMM yyyy")}`}
                 className="flex items-center rounded text-lg md:text-xl font-semibold text-white gap-2 whitespace-nowrap cursor-pointer hover:text-white/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-soft)]"
                 onClick={() => setIsEditing(true)}
               >
                 {format(selectedDate, "d MMMM yyyy")}
-                <Edit3 size={20} className="opacity-60 group-hover:opacity-100 transition-opacity" />
+                {study !== "c" && <Edit3 size={20} className="opacity-60 group-hover:opacity-100 transition-opacity" />}
               </button>
             )}
           </div>
@@ -154,12 +182,18 @@ export const MoonHeader = ({
             aria-label="Next day"
             onClick={() => setSelectedDate(addDays(selectedDate, 1))}
             className="p-2 rounded-full text-[#f5a2cd] transition-colors hover:bg-white/10 active:scale-90">
-            <ChevronRight size={28} aria-hidden="true" />
+            {study === "c" ? <ArrowRight size={36} strokeWidth={1.4} aria-hidden="true" /> : <ChevronRight size={28} aria-hidden="true" />}
           </button>
         </div>
 
         {/* 3. HEMISPHERE TOGGLE (Right) */}
-        <div className="flex-1 md:flex-1 flex order-3">
+        <div ref={region} className="orientation flex-1 md:flex-1 flex order-3">
+          {compact && <button type="button" className="study-menu" ref={trigger}
+            aria-expanded={open} aria-controls="orientation-options" aria-label="Moon orientation and navigation"
+            onClick={() => setOpen(!open)}>
+            <svg width="28" height="24" aria-hidden="true" stroke="currentColor"><path d="M1 7h26M9 16h18"/></svg>
+          </button>}
+          <div className="study-options" id="orientation-options" hidden={compact && !open}>
           <div className={`hemispheres relative flex items-center w-full h-full min-h-[70px] p-1.5 rounded-2xl gap-[5px] ${headerGlass}`}>
             <motion.div
               className="absolute top-1.5 bottom-1.5 left-1.5 rounded-xl border border-[var(--color-accent-soft)]/40 bg-[var(--color-accent-soft)]/15 shadow-[0_0_10px_rgba(212,80,150,0.2)] pointer-events-none"
@@ -191,6 +225,15 @@ export const MoonHeader = ({
               className={`flex-1 flex-col py-2 !gap-0 ${isSouthernHemisphere ? 'text-white' : 'text-white/75 hover:text-white'}`}
               style={{ fontSize: '10px' }}
             />
+          </div>
+          {compact && <div className="study-links">
+            {["about", "contact"].map(id => (
+              <button type="button" key={id} onClick={() => {
+                setOpen(false);
+                document.getElementById(id)?.scrollIntoView({behavior: "smooth"});
+              }}>{id}</button>
+            ))}
+          </div>}
           </div>
         </div>
 
