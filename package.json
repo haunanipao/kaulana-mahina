@@ -7,6 +7,10 @@
     "build": "vite build",
     "dev": "vite",
     "test": "vitest run",
+    "usno:import": "node scripts/usno.mjs",
+    "usno:check": "tsx scripts/check-phases.ts",
+    "usno:export": "tsx scripts/export-phases.ts",
+    "moon:compare": "tsx scripts/compare-full-moons.ts",
     "a11y": "tsx scripts/audit-a11y.ts",
     "a11y:ci": "npm run build && npm run a11y"
   },

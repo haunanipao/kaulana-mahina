@@ -1,4 +1,5 @@
-import { Body, Illumination, MoonPhase, NextMoonQuarter, SearchMoonPhase, NextMoonQuarter, SearchMoonQuarter } from 'astronomy-engine';
+import { Body, Illumination, MoonPhase } from 'astronomy-engine';
+import { phasesBetween } from './phaseReference';
 import { addDays, differenceInCalendarDays, format, isSameDay, isValid, parseISO, startOfDay, startOfMonth, addMonths } from 'date-fns';
 
 const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
@@ -42,9 +43,8 @@ export const parseSharedMoonIndex = (value: string | null): number | null =>
 /** Muku is the local date of the astronomical new moon. Hilo follows the next day. */
 export const getPinnedLunarIndex = (date: Date): number => {
   const end = addDays(startOfDay(date), 1);
-  // Search backwards from the end of the local date. Starting a millisecond
-  // earlier excludes an event at midnight on the following day.
-  const newMoon = SearchMoonPhase(0, new Date(end.getTime() - 1), -32);
+  // Exclude midnight at the start of the following local date.
+  const newMoon = phasesBetween(addDays(end, -32), end).reverse().find(p => p.quarter === 0);
   if (!newMoon) return estimateLunarIndex(date);
 
   // In a 29-night cycle the new moon arrives before the sequence reaches Mauli.
@@ -72,24 +72,22 @@ const MAJOR_PHASE_SHORT_NAMES = ['NEW', 'FIRST', 'FULL', 'LAST'] as const;
 export const getMajorMoonPhasesForMonth = (date: Date) => {
   const start = startOfMonth(date);
   const end = addMonths(start, 1);
-  const phases = [];
-  for (let phase = SearchMoonQuarter(start); phase.time.date < end; phase = NextMoonQuarter(phase)) {
-    phases.push({
-      name: MAJOR_PHASE_NAMES[phase.quarter],
-      shortName: MAJOR_PHASE_SHORT_NAMES[phase.quarter],
-      date: phase.time.date,
-      appearance: {
-        illuminatedFraction: [0, 0.5, 1, 0.5][phase.quarter],
-        waxing: phase.quarter < 2,
-      },
-    });
-  }
-  return phases;
+  return phasesBetween(start, end).map(({ date, quarter, source }) => ({
+    name: MAJOR_PHASE_NAMES[quarter],
+    shortName: MAJOR_PHASE_SHORT_NAMES[quarter],
+    date,
+    source,
+    appearance: {
+      illuminatedFraction: [0, 0.5, 1, 0.5][quarter],
+      waxing: quarter < 2,
+    },
+  }));
 };
 
 export const getMajorMoonPhase = (date: Date) => {
-  const { quarter, time } = SearchMoonQuarter(startOfDay(date));
-  return { name: MAJOR_PHASE_NAMES[quarter], date: time.date };
+  const start = startOfDay(date);
+  const [phase] = phasesBetween(start, addDays(start, 12));
+  return { name: MAJOR_PHASE_NAMES[phase.quarter], date: phase.date };
 };
 
 export const getCalendarMoonAppearance = (date: Date, phase = getMajorMoonPhase(date)) => {
