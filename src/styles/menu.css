@@ -1,0 +1,499 @@
+.calendar-page {
+  --panel-width: clamp(365px, 31vw, 430px);
+}
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  color: white;
+  pointer-events: none;
+}
+.site-header button {
+  pointer-events: auto;
+}
+.site-header > div {
+  max-width: 1280px;
+  padding: 12px clamp(24px, 4vw, 48px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wordmark {
+  font-weight: 600;
+  font-size: clamp(16px, 4vw, 22px);
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  line-height: 1.14;
+  cursor: pointer;
+}
+.wordmark svg {
+  width: 0;
+  min-width: 100%;
+  display: block;
+  height: auto;
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0;
+  font-weight: 700;
+  opacity: 0.7;
+}
+.open-menu {
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: #ffda8f;
+  min-height: 46px;
+  min-width: 46px;
+  cursor: pointer;
+  margin-right: clamp(12px, 2vw, 20px);
+}
+.open-menu[aria-expanded="true"] {
+  visibility: hidden;
+}
+.nav-base .open-menu {
+  color: var(--marker);
+}
+.matariki svg {
+  overflow: visible;
+  filter: drop-shadow(0 0 3px #ffc66f66);
+}
+.open-menu:hover svg,
+.open-menu:focus-visible svg {
+  filter: drop-shadow(0 0 6px currentColor);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .open-menu {
+    transition: scale 0.25s;
+  }
+  .open-menu:hover {
+    scale: 1.16;
+  }
+  .open-menu[data-discover="true"] .matariki {
+    animation: bloom 12s 0.85s ease-in-out infinite;
+  }
+  .open-menu[data-discover="true"] path {
+    animation-name: twinkle;
+    animation-duration: 12s;
+    animation-iteration-count: infinite;
+  }
+  .open-menu[data-discover="true"]:before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    width: min(104px, 24vw);
+    height: 68px;
+    background: radial-gradient(ellipse, #ffd79888, transparent 68%);
+    opacity: 0;
+    animation: halo 12s 0.85s ease-in-out infinite;
+  }
+}
+@keyframes bloom {
+  0%,
+  17%,
+  100% {
+    scale: 1;
+  }
+  6% {
+    scale: 1.4;
+    filter: brightness(1.35);
+  }
+}
+@keyframes halo {
+  0%,
+  17%,
+  100% {
+    opacity: 0;
+    scale: 0.55;
+  }
+  6% {
+    opacity: 0.52;
+    scale: 1;
+  }
+}
+@keyframes twinkle {
+  0%,
+  15%,
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+  8% {
+    opacity: 0.6;
+  }
+  11% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px currentColor) brightness(1.9);
+  }
+}
+
+:where(#about, #inspiration, #contact) {
+  scroll-margin-top: 86px;
+}
+.calendar-page :is(section, h2, h3)[tabindex="-1"]:focus {
+  outline: none;
+}
+.calendar-page
+  :is(section, h2, h3)[tabindex="-1"]:focus-visible:not(#night-details) {
+  text-decoration: underline #ffa8ce 2px;
+  text-underline-offset: 0.18em;
+}
+.menu-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+}
+.calendar-menu {
+  --pink: #ffa8ce;
+  --gold: #ffda8f;
+  --edge: #ecd4f22b;
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 121;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, var(--panel-width));
+  container-type: inline-size;
+  background:
+    radial-gradient(ellipse at 100% 0%, #49305966, transparent 43%),
+    linear-gradient(165deg, #19132c, #100d1e 65%, #25132a);
+  border-left: 1px solid #ddbf8b52;
+  box-shadow: -12px 0 50px #09051755;
+  color: #fff5ea;
+  font:
+    14px "Montserrat Alternates",
+    sans-serif;
+}
+.calendar-menu > .sky-glint {
+  display: none;
+}
+.calendar-menu > .sky-stars {
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+}
+@media (min-width: 1240px) {
+  .calendar-page:has(.nav-base):has(.calendar-menu[data-state="open"])
+    :is(#moondial, .site-header) {
+    margin-right: var(--panel-width);
+  }
+}
+@media (max-width: 520px) {
+  .calendar-menu {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .calendar-menu[data-state="open"] {
+    animation: slide-menu 0.35s ease-out;
+  }
+  .calendar-menu[data-state="closed"] {
+    animation: close-menu 0.24s ease-in;
+  }
+  #moondial,
+  .site-header {
+    transition: margin-right 0.35s ease;
+  }
+}
+@keyframes close-menu {
+  to {
+    transform: translateX(101%);
+  }
+}
+@keyframes slide-menu {
+  from {
+    transform: translateX(101%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.calendar-menu header {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px 0 26px;
+}
+.calendar-menu header .matariki {
+  color: var(--gold);
+}
+.calendar-menu header h2 {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-right: auto;
+}
+.calendar-menu button,
+.calendar-menu summary {
+  cursor: pointer;
+}
+.calendar-menu button {
+  color: var(--pink);
+  min-height: 44px;
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+}
+.calendar-menu :focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 1px;
+}
+.menu-scroll {
+  height: calc(100% - 68px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #90668066 transparent;
+  padding: 0 clamp(16px, 6cqw, 28px) calc(24px + env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+}
+.menu-scroll :is(h2, small) {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  margin-bottom: 10px;
+}
+.menu-scroll h2 output {
+  float: right;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+.menu-scroll :is(p, ul) {
+  color: #e4d8e4;
+  font-size: 13px;
+  line-height: 1.55;
+}
+#getting-started {
+  position: relative;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+  background: #ffebfd08;
+}
+#getting-started ul {
+  list-style: disc;
+  padding-left: 17px;
+  margin: 12px 0;
+}
+#getting-started li + li {
+  margin-top: 7px;
+}
+.dismiss {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+.hemi-toggle {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  background: #06041066;
+  border: 2px solid var(--edge);
+  border-radius: 30px;
+  margin-bottom: 18px;
+}
+.hemi-toggle:before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  background: #5825489c;
+  border: 2px solid #d965a688;
+  border-radius: 24px;
+  z-index: -1;
+}
+.hemi-toggle:has(button + button[aria-pressed="true"]):before {
+  transform: translateX(100%);
+}
+.hemi-toggle button {
+  flex: 1;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #dbcadb;
+  font-size: 13px;
+}
+.hemi-toggle [aria-pressed="true"] {
+  color: white;
+}
+.hemi-toggle svg {
+  color: var(--pink);
+}
+.sky-options {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px -4px 8px;
+}
+.sky-options button {
+  width: clamp(52px, 15cqw, 56px);
+  height: 56px;
+  border-radius: 50%;
+}
+.sky-options i {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #fff6;
+  box-shadow: inset -5px -3px 7px #08051742;
+  background:
+    radial-gradient(circle at 32% 28%, #fff 0.7px, transparent 1.3px),
+    radial-gradient(circle at 70% 45%, #fff9 0.7px, transparent 1px),
+    linear-gradient(155deg, var(--top) 18%, var(--glow) 73%, var(--horizon));
+}
+.sky-options [aria-pressed="true"] i {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  box-shadow: 0 0 18px #ffcf7655;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hemi-toggle:before {
+    transition: transform 0.42s cubic-bezier(0.22, 1.4, 0.32, 1);
+  }
+  .sky-options i {
+    transition: transform 0.25s;
+  }
+  .sky-options button:hover i {
+    transform: translateY(-3px);
+  }
+}
+.menu-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d6b886;
+  margin: 9px 0 17px;
+  font-size: 12px;
+}
+.menu-rule:before,
+.menu-rule:after {
+  content: "";
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d6b88677);
+  flex: 1;
+}
+.menu-rule:after {
+  transform: rotate(180deg);
+}
+.menu-scroll :is(summary, a) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+}
+.menu-scroll summary::-webkit-details-marker {
+  display: none;
+}
+.menu-scroll summary:after {
+  content: "";
+  border: solid var(--pink);
+  border-width: 1px 1px 0 0;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  margin-left: auto;
+  margin-right: 5px;
+}
+.menu-scroll details[open] > summary:after {
+  transform: rotate(135deg);
+}
+.menu-scroll a {
+  min-height: 49px;
+}
+.menu-scroll a + a {
+  border-top: 1px solid var(--edge);
+}
+.menu-scroll :is(a, summary):hover,
+.menu-scroll [aria-current] {
+  color: var(--pink);
+}
+.orbit-preview {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 17px;
+  border: 2px solid #ffdc953b;
+  background: var(--sky);
+  color: var(--text);
+  min-height: 90px;
+}
+.orbit-preview > div:last-child {
+  flex: 1;
+  min-width: 0;
+}
+.orbit-preview strong {
+  display: block;
+  font:
+    24px "Montserrat Alternates",
+    sans-serif;
+  margin: 3px 0;
+}
+.orbit-preview small {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  overflow: hidden;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+.orbit-preview small span {
+  white-space: nowrap;
+  position: relative;
+}
+.orbit-preview small span + span:before {
+  content: "·";
+  position: absolute;
+  left: -8px;
+}
+.moon-meaning {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+}
+@container (max-width:390px) {
+  .orbit-preview {
+    gap: 12px;
+    padding: 14px 10px;
+  }
+  .orbit-preview small {
+    font-size: clamp(9px, 2.6cqw, 10px);
+    letter-spacing: 0.02em;
+  }
+  .orbit-preview strong {
+    font-size: 21px;
+  }
+}
+.mini-orbit > div {
+  height: 100%;
+}
+.mini-orbit {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  padding: 5px;
+  border: 1px solid var(--marker);
+  position: relative;
+  flex: none;
+}
+.mini-orbit:after {
+  content: "";
+  position: absolute;
+  inset: -3px calc(50% - 3px) auto;
+  width: 6px;
+  height: 6px;
+  background: var(--marker);
+  box-shadow: 0 0 10px var(--marker);
+  border-radius: 50%;
+  transform-origin: center 34px;
+  transform: rotate(var(--turn));
+}
+.mini-orbit svg {
+  width: 100%;
+  height: 100%;
+}

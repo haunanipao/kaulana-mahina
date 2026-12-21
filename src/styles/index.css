@@ -8,3 +8,6 @@
 @import './calendar-header.css';
 @import './mobile-header.css';
 @import './night-reading.css';
+
+@import './palettes.css';
+@import './menu.css';

@@ -1,0 +1,12 @@
+{
+  "welcome": "Aloha, welcome to Kaulana Mahina, an interactive Hawaiian Lunar Calendar.",
+  "desktop": "Observe each moon phase by tapping on a moon or using the arrows around the date.",
+  "mobile": "Observe each moon phase by tapping the arrows beside the moon or swiping.",
+  "steps": [
+    "View key moon phases by tapping the moon shortcuts below the date.",
+    "Use Back to Tonight to return to today's moon.",
+    "Type a new date in the date field to see a specific moon phase.",
+    "Tap on the center moon to discover more information."
+  ],
+  "closing": "Enjoy, and get in touch if you have questions, comments or suggestions."
+}

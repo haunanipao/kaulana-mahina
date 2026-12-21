@@ -2,10 +2,8 @@
 // MoonHeader.tsx
 /* ======================================================== */
 
-import { createPortal } from "react-dom";
 import React, { useRef, useState, useEffect } from "react";
 import { format, addDays, subDays, isValid, parse } from "date-fns";
-import { motion } from "motion/react";
 import { ChevronLeft, ChevronRight, ArrowLeft, ArrowRight, Edit3, Check } from "lucide-react";
 import { Button } from './Button';
 
@@ -14,44 +12,18 @@ const headerGlass = "border border-white/25 bg-white/5";
 interface MoonHeaderProps {
   children: React.ReactNode;
   floating: boolean;
-  menuSlot: HTMLDivElement | null;
   study?: "a" | "b" | "c";
   browsing: boolean;
   selectedDate: Date;
   setSelectedDate: (date: Date) => void;
   onTonight: () => void;
-  isSouthernHemisphere: boolean;
-  setIsSouthernHemisphere: (val: boolean) => void;
 }
 
 export const MoonHeader = ({
-  children, floating, menuSlot, study, browsing, selectedDate,
+  children, floating, study, browsing, selectedDate,
   setSelectedDate,
   onTonight,
-  isSouthernHemisphere,
-  setIsSouthernHemisphere,
 }: MoonHeaderProps) => {
-  const compact = study === "b" || study === "c";
-  const [open, setOpen] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const region = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!compact || !open) { setOpen(false); return; }
-    const dismiss = (event: Event) => {
-      if (!region.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setOpen(false); trigger.current?.focus(); }
-    };
-    document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("focusin", dismiss);
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.removeEventListener("pointerdown", dismiss);
-      document.removeEventListener("focusin", dismiss);
-      document.removeEventListener("keydown", escape);
-    };
-  }, [compact, open]);
   const editDateButtonRef = useRef<HTMLButtonElement>(null);
   const restoreDateFocus = useRef(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -89,58 +61,6 @@ export const MoonHeader = ({
       setTypeableDate(format(selectedDate, "d MMMM yyyy"));
     }
   };
-
-  const orientation = (
-        <div ref={region} className="orientation flex-1 md:flex-1 flex order-3">
-          {compact && <button type="button" className="study-menu" ref={trigger}
-            aria-expanded={open} aria-controls="orientation-options" aria-label="Moon orientation and navigation"
-            onClick={() => setOpen(!open)}>
-            <svg width="28" height="24" aria-hidden="true" stroke="currentColor"><path d="M1 7h26M9 16h18"/></svg>
-          </button>}
-          <div className="study-options" id="orientation-options" hidden={compact && !open}>
-          <div className={`hemispheres relative flex items-center w-full h-full min-h-[70px] p-1.5 rounded-2xl gap-[5px] ${headerGlass}`}>
-            <motion.div
-              className="absolute top-1.5 bottom-1.5 left-1.5 rounded-xl border border-[var(--color-accent-soft)]/40 bg-[var(--color-accent-soft)]/15 shadow-[0_0_10px_rgba(212,80,150,0.2)] pointer-events-none"
-              animate={{
-                x: isSouthernHemisphere ? "calc(100% + 5px)" : "0%",
-                width: "calc(50% - 7.5px)"
-              }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            />
-
-            <Button
-              variant="toggle"
-              label="North"
-              aria-pressed={!isSouthernHemisphere}
-              icon="moon"
-              onClick={() => setIsSouthernHemisphere(false)}
-              iconClassName={`rotate-90 scale-x-[-1] transition-transform ${!isSouthernHemisphere ? "drop-shadow-[0_0_8px_rgba(212,80,150,0.5)]" : ""}`}
-              className={`flex-1 flex-col py-2 !gap-0 ${!isSouthernHemisphere ? 'text-white' : 'text-white/75 hover:text-white'}`}
-              style={{ fontSize: '10px' }}
-            />
-
-            <Button
-              variant="toggle"
-              label="South"
-              aria-pressed={isSouthernHemisphere}
-              icon="moon"
-              onClick={() => setIsSouthernHemisphere(true)}
-              iconClassName={`-rotate-90 transition-transform ${isSouthernHemisphere ? "drop-shadow-[0_0_8px_rgba(212,80,150,0.5)]" : ""}`}
-              className={`flex-1 flex-col py-2 !gap-0 ${isSouthernHemisphere ? 'text-white' : 'text-white/75 hover:text-white'}`}
-              style={{ fontSize: '10px' }}
-            />
-          </div>
-          {compact && <div className="study-links">
-            {["about", "contact"].map(id => (
-              <button type="button" key={id} onClick={() => {
-                setOpen(false);
-                document.getElementById(id)?.scrollIntoView({behavior: "smooth"});
-              }}>{id}</button>
-            ))}
-          </div>}
-          </div>
-        </div>
-  );
 
   const belowShortcuts = floating || study === "c";
   const tonight = (
@@ -244,10 +164,6 @@ export const MoonHeader = ({
             {study === "c" ? <ArrowRight size={36} strokeWidth={1.4} aria-hidden="true" /> : <ChevronRight size={28} aria-hidden="true" />}
           </button>)}
         </div>
-
-        {/* 3. HEMISPHERE TOGGLE (Right) */}
-        {floating ? (menuSlot && createPortal(orientation, menuSlot)) : orientation}
-
       </div>
     </div>
     {children}

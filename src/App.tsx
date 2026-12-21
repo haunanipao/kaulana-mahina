@@ -1,8 +1,9 @@
 // App.tsx 
 // This calls the whole thing together for the user.
 
-import { useState, lazy, Suspense, type CSSProperties } from 'react';
-import { Navigation } from './components/Navigation';
+import { lazy, Suspense, type CSSProperties } from 'react';
+import { usePreference } from './hooks/usePreference';
+import { paletteIds } from './data/palettes';
 import { MoonDial } from './sections/MoonDial'; 
 import { About } from './sections/About';
 // import { Sources } from './sections/Sources';
@@ -27,24 +28,20 @@ export default function App() {
 
 function CalendarPage({ skyStyle }: { skyStyle?: CSSProperties }) {
 
-  const [menuSlot, setMenuSlot] = useState<HTMLDivElement | null>(null);
+  const [palette, choosePalette] = usePreference("localStorage", "kaulana.sky", paletteIds, "deep-night");
   const floating = !import.meta.env.DEV || new URLSearchParams(location.search).get("mobile") !== "current";
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="calendar-page min-h-screen overflow-x-hidden" style={skyStyle}>
-        <Navigation menuSlot={floating ? setMenuSlot : undefined} />
+      <div className="calendar-page min-h-screen overflow-x-hidden" style={skyStyle} data-sky={skyStyle ? undefined : palette}>
         <main>
-
-          <MoonDial floating={floating} menuSlot={menuSlot} />
+          <MoonDial floating={floating} palette={palette} onPalette={choosePalette} />
           <div className="calendar-page-body">
             <About />
             {/* <Sources /> */}
             <Contact />
           </div>
-
         </main>
         <Footer />
-
       </div>
     </TooltipProvider>
   );

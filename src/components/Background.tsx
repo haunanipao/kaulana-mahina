@@ -6,7 +6,7 @@ function starSequence() {
   return () => (seed = seed * 16807 % 2147483647) / 2147483647;
 }
 
-function StarField() {
+export function StarField() {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const surface = canvas.current!;

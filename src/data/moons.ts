@@ -85,3 +85,11 @@ export const MOON_DATA: Moon[] = MOON_NAMES.map((name, i) => {
     }
   };
 });
+
+export function moonDescription(activeMoon: Moon) {
+  // Strip redundant moon name from the start of the description
+  return activeMoon.traditional
+    .replace(new RegExp(`^${activeMoon.name}[:\\s]*(means\\s+)?`, 'i'), (match) => {
+      return match.toLowerCase().includes('means') ? 'Means ' : '';
+    });
+}

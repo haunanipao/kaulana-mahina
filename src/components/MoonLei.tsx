@@ -127,7 +127,7 @@ const ProximityMoon = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               style={{ zIndex: 110 }}
-              className={`absolute whitespace-nowrap px-3 py-1 text-[10px] md:text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-accent-soft)] bg-[#0a0514] border border-[var(--color-accent-soft)]/40 shadow-2xl rounded-sm pointer-events-none
+              className={`lei-tooltip absolute whitespace-nowrap px-3 py-1 text-[10px] md:text-xs font-bold uppercase tracking-[0.25em] text-[var(--color-accent-soft)] bg-[#0a0514] border border-[var(--color-accent-soft)]/40 shadow-2xl rounded-sm pointer-events-none
                 ${tooltipInward ? "-top-12" : "-bottom-12"}
               `}
             >
