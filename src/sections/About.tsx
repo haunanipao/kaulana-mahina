@@ -46,7 +46,7 @@ export const About = () => {
 
         {/* Inspiration Section */}
         <div className="text-center mb-12">
-          <h3 className="text-3xl md:text-5xl font-brand font-bold text-white uppercase mb-6 tracking-wider">
+          <h3 id="inspiration" className="text-3xl md:text-5xl font-brand font-bold text-white uppercase mb-6 tracking-wider">
             Inspiration
           </h3>
         </div>

@@ -1,0 +1,128 @@
+/* Edit sky colours here. The calendar, swatches and Orbit preview share these values. */
+
+/* Deep Night */
+[data-sky="deep-night"] {
+  --top: #0c071f;
+  --glow: #43204f;
+  --horizon: #8c4f8e;
+  --marker: #ffda8f;
+  --text: #fff5e8;
+  --action: #d45096;
+  --hover: #ffacd8;
+  --tooltip-text: #ffa8ce;
+  --tooltip-background: #0a0514;
+}
+
+/* Dusk Afterglow */
+[data-sky="dusk-afterglow"] {
+  --top: #261b42;
+  --glow: #702453;
+  --horizon: #b55061;
+  --marker: #ffda8f;
+  --text: #fff5e8;
+  --action: #ffadd5;
+  --hover: #ffe1ef;
+  --tooltip-text: #ffa8ce;
+  --tooltip-background: #0a0514;
+}
+
+/* Blue Hour */
+[data-sky="blue-hour"] {
+  --top: #071d35;
+  --glow: #124b70;
+  --horizon: #4964b3;
+  --marker: #ffda8f;
+  --text: #fff5e8;
+  --action: #d45096;
+  --hover: #ffacd8;
+  --tooltip-text: #ffa8ce;
+  --tooltip-background: #0a0514;
+}
+
+/* Midnight */
+[data-sky="midnight"] {
+  --top: #08090e;
+  --glow: #292733;
+  --horizon: #22344e;
+  --marker: #ffda8f;
+  --text: #fff5e8;
+  --action: #d45096;
+  --hover: #ffacd8;
+  --tooltip-text: #ffa8ce;
+  --tooltip-background: #0a0514;
+}
+
+/* Morning Haze */
+[data-sky="morning-haze"] {
+  --marker: #805026;
+  --top: #bfd6ec;
+  --glow: #f9efe1;
+  --horizon: #d5aa87;
+  --text: #432736;
+  --action: #8d235c;
+  --hover: #62103e;
+  --tooltip-text: #ffe4f1;
+  --tooltip-background: #321729;
+}
+
+.calendar-page[data-sky] {
+  --sky:
+    radial-gradient(ellipse 65% 40% at 50% 114%, var(--horizon), transparent),
+    linear-gradient(160deg, var(--top), var(--glow));
+  --sky-horizon: var(--horizon);
+}
+[data-sky] .sky-base {
+  background: var(--sky);
+}
+[data-sky] #moondial .heart-caption h2,
+[data-sky] .observation-summary button[title] {
+  color: var(--action);
+}
+[data-sky] #moondial .group:is(:hover, :focus-within) .heart-caption h2,
+[data-sky] .observation-summary button[title]:is(:hover, :focus-visible) {
+  color: var(--hover);
+}
+[data-sky] .lei-tooltip {
+  color: var(--tooltip-text);
+  background: var(--tooltip-background);
+}
+
+[data-sky="morning-haze"] .site-header.nav-base,
+[data-sky="morning-haze"]
+  #moondial
+  :is(
+    .heart-caption > span,
+    .calendar-date span,
+    .phase-shortcuts time,
+    .moon-times,
+    .moon-times dt,
+    .observation-summary > div,
+    .sky-verse,
+    .sky-verse span
+  ) {
+  color: var(--text);
+  text-shadow: none;
+}
+[data-sky="morning-haze"]
+  #moondial
+  :is(button:not([data-moon-id]), input, .phase-shortcuts span) {
+  color: var(--action);
+}
+[data-sky="morning-haze"] #moondial button:is(:hover, :focus-visible),
+[data-sky="morning-haze"]
+  #moondial
+  button:is(:hover, :focus-visible)
+  :is(span, time) {
+  color: var(--hover);
+}
+[data-sky="morning-haze"]
+  #moondial
+  :is(
+    .moon-times,
+    .moon-times > div,
+    .observation-summary,
+    .orbit-step,
+    .orbit-marker
+  ) {
+  border-color: #73432655;
+}

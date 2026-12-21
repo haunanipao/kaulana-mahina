@@ -1,6 +1,6 @@
 /* ======================================================== */
 // MoonDial.tsx - the main section of the app that renders the interactive moon dial and related information. It integrates:
-// - MoonHeader: for date navigation and hemisphere toggling
+// - MoonHeader: date navigation
 // - MoonLei: the circular arrangement of moon phases that users can interact with
 // - MoonHeart: the central display showing detailed info about the selected moon phase
 // - MoonInfoCards: Stories
@@ -11,6 +11,8 @@ import { motion, AnimatePresence } from "motion/react";
 import { MOON_DATA } from "../data/moons";
 import { getCalendarMoonAppearance, getCurrentNightDate, getMajorMoonPhase, getMajorMoonPhasesForMonth, getMoonAppearance, getNearestDatesByIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
 import { Background } from "../components/Background";
+import type { PaletteControls } from "../components/CalendarMenu";
+import { Navigation } from "../components/Navigation";
 import { MoonHeader } from "../components/MoonHeader";
 import { MoonLei } from "../components/MoonLei";
 import { MajorPhaseShortcuts } from "../components/MajorPhaseShortcuts";
@@ -28,7 +30,7 @@ const getLiveDates = () => {
   return { now, night: getCurrentNightDate(now) };
 };
 
-export const MoonDial = ({floating, menuSlot}: {floating: boolean; menuSlot: HTMLDivElement | null}) => {
+export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & PaletteControls) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const dateParam = searchParams.get("date");
   const browsedDate = useMemo(() => parseCalendarDate(dateParam), [dateParam]);
@@ -68,14 +70,9 @@ export const MoonDial = ({floating, menuSlot}: {floating: boolean; menuSlot: HTM
     setSearchParams(params);
   };
   
-  const [isSouthernHemisphere, setIsSouthernHemisphere] = useState(false);
-
-  // Auto-detect hemisphere on initial load
-  useEffect(() => {
-    if (isDetectedSouthern !== undefined) {
-      setIsSouthernHemisphere(isDetectedSouthern);
-    }
-  }, [isDetectedSouthern]);
+  // A manual choice takes priority even if a location lookup finishes later.
+  const [hemisphereOverride, setHemisphere] = useState<boolean>();
+  const isSouthernHemisphere = hemisphereOverride ?? isDetectedSouthern;
 
   const setSelectedDate = (date: Date) => {
     const nextDate = format(date, "yyyy-MM-dd");
@@ -149,7 +146,17 @@ export const MoonDial = ({floating, menuSlot}: {floating: boolean; menuSlot: HTM
 
   return (
     <>
-    <section data-floating={floating && isMobile || undefined} data-study={study} id="moondial" className="calendar-hero relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-4 md:gap-8 overflow-hidden">
+    <Navigation
+      {...paletteControls}
+      mobile={isMobile}
+      south={isSouthernHemisphere}
+      onHemisphere={setHemisphere}
+      date={selectedDate}
+      moon={activeMoon}
+      angle={angle}
+      appearance={appearance}
+    />
+    <section data-floating={floating && isMobile || undefined} data-study={study} id="moondial" data-hemisphere={isSouthernHemisphere ? "south" : "north"} className="calendar-hero relative flex flex-col items-center min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-4 md:gap-8 overflow-hidden">
       <Background />
       {import.meta.env.DEV && variant && study && (
         <div className="study-switch" role="group" aria-label="Compare headers">
@@ -172,14 +179,11 @@ export const MoonDial = ({floating, menuSlot}: {floating: boolean; menuSlot: HTM
       <div className="calendar-stack z-30 flex w-full scale-95 flex-col items-center gap-3 md:scale-100">
         <MoonHeader
           floating={floating && isMobile}
-          menuSlot={menuSlot}
           study={study}
           browsing={!!browsedDate || searchParams.has("moon")}
           selectedDate={selectedDate}
           setSelectedDate={setSelectedDate}
           onTonight={goToTonight}
-          isSouthernHemisphere={isSouthernHemisphere}
-          setIsSouthernHemisphere={setIsSouthernHemisphere}
         >
           <MajorPhaseShortcuts
             phases={monthPhases}

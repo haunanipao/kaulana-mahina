@@ -1,5 +1,5 @@
 import { MoonArtwork } from "./MoonArtwork";
-import type { Moon } from "../data/moons";
+import { moonDescription, type Moon } from "../data/moons";
 import type { getCalendarMoonAppearance } from "../utils/lunarMath";
 
 interface NightDetailsProps {
@@ -11,12 +11,6 @@ interface NightDetailsProps {
 export function NightDetails({ activeMoon, appearance, isSouthernHemisphere }: NightDetailsProps) {
   const illumination = Math.round(appearance.illuminatedFraction * 100);
   const [group, meaning] = activeMoon.anahulu.split("/");
-  // Strip redundant moon name from the start of the description
-  const cleanTraditional = activeMoon.traditional
-    .replace(new RegExp(`^${activeMoon.name}[:\\s]*(means\\s+)?`, 'i'), (match) => {
-      return match.toLowerCase().includes('means') ? 'Means ' : '';
-    });
-
   return (
     <section id="night-details" aria-labelledby="night-title" tabIndex={-1}>
       <div className="night-reading">
@@ -37,7 +31,7 @@ export function NightDetails({ activeMoon, appearance, isSouthernHemisphere }: N
             </p>
           </div>
         </div>
-        <p className="night-copy">{cleanTraditional}</p>
+        <p className="night-copy">{moonDescription(activeMoon)}</p>
       </div>
     </section>
   );

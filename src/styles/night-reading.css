@@ -9,6 +9,9 @@
 #moondial {
   --earth-height: clamp(64px, 10svh, 112px);
   --verse-height: 46px;
+  /* The centre of the Papa curve is 11% below the top of its SVG. */
+  --horizon: calc(var(--earth-height) * .89);
+  --verse-gap: min(8px, var(--earth-height) * .11);
 }
 #moondial.calendar-hero:is([data-study], [data-floating]) {
   padding-bottom: calc(var(--earth-height) + var(--verse-height) + 16px);
@@ -26,12 +29,24 @@
   color:var(--moon-ivory); text-transform:uppercase; letter-spacing:.18em;
   text-shadow:0 1px 5px #120820;
 }
-.sky-verse {bottom:var(--earth-height)}
-.papa-verse {bottom:calc((var(--earth-height) * .88 - var(--verse-height)) / 2)}
+.sky-verse {bottom:calc(var(--horizon) + var(--verse-gap))}
+.papa-verse {bottom:calc(var(--horizon) - var(--verse-gap) - var(--verse-height))}
 .sky-verse span, .papa-verse span {
   font-size:16px;letter-spacing:.05em;text-transform:none;color:var(--moon-ivory)
 }
 #moondial .heart-caption > span {color:var(--moon-ivory)}
+/* Keep the halo on the artwork when the moon or its name is active. */
+#moondial .heart-art {
+  --heart-halo: drop-shadow(0 0 14px #ff58af70) drop-shadow(0 0 34px #ef319e66);
+  transition-property: transform, scale, rotate, translate, filter;
+}
+@media (hover: hover) {
+  #moondial .group:hover .heart-art { filter: var(--heart-halo); }
+}
+#moondial .group:has(:focus-visible) .heart-art { filter: var(--heart-halo); }
+@media (prefers-reduced-motion: reduce) {
+  #moondial .heart-art { transition: none; }
+}
 #moondial .group:hover .heart-caption h2 {color:#ffacd8}
 #night-details {
   scroll-margin-top:88px;
@@ -107,7 +122,6 @@
   #moondial[data-study=c] {padding-top:80px; gap:8px}
   [data-study=c] .return-night {margin-top:4px}
   [data-study=c] .calendar-stack:has(.return-night) .phase-shortcuts {margin-top:4px}
-  [data-study=c] .orientation {top:-55px}
   [data-study=c] .calendar-stack .return-night .tonight {height:36px;min-height:36px}
   #moondial {--earth-height:62px}
 }
