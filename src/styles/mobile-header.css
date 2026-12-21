@@ -2,7 +2,7 @@
 [data-floating] .calendar-controls {display:flex;gap:0;position:relative}
 [data-floating] .calendar-date {background:none;border:0;padding:2px 0 8px}
 [data-floating] .calendar-date > div > span {letter-spacing:.3em;color:#ffafd5}
-[data-floating] .calendar-date .date-field {--date-size:clamp(18px,5vw,22px)}
+[data-floating] .calendar-date .date-field {--date-size:clamp(20px,6vw,24px)}
 [data-floating] .phase-shortcuts {gap:clamp(4px,2vw,12px)}
 [data-floating] .phase-shortcuts button {padding:4px 0;min-width:clamp(50px,14vw,68px);background:none;border:none;box-shadow:none;gap:3px}
 [data-floating] .phase-shortcuts button>span:first-child {order:1;font-size:11px;letter-spacing:.04em}

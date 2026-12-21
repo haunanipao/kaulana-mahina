@@ -1,15 +1,21 @@
+import { fromZonedTime, toZonedTime } from 'date-fns-tz';
 import { Body, Illumination, MoonPhase } from 'astronomy-engine';
 import { phasesBetween } from './phaseReference';
 import { addDays, differenceInCalendarDays, format, isSameDay, isValid, parseISO, startOfDay, startOfMonth, addMonths } from 'date-fns';
+
+// Calendar controls carry wall-clock fields. Astronomy always takes instants.
+const instant = (wall: Date, zone?: string) => zone ? fromZonedTime(wall, zone) : wall;
+const local = (time: Date, zone?: string) => zone ? toZonedTime(time, zone) : time;
 
 const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
 // Calibrating: April 18, 2026 is Hilo (Index 1). 
 // Using 12:00 PM as the anchor prevents "boundary hop" errors.
 const REFERENCE_DATE = new Date(2026, 3, 18, 12, 0, 0).getTime();
 
-/** Keep the previous night's date until 6 a.m. in the browser's time zone. */
-export const getCurrentNightDate = (now: Date): Date => {
-  const date = addDays(now, now.getHours() < 6 ? -1 : 0);
+/** Keep the previous night's date until 6 a.m. in the observing time zone. */
+export const getCurrentNightDate = (now: Date, zone?: string): Date => {
+  const wall = local(now, zone);
+  const date = addDays(wall, wall.getHours() < 6 ? -1 : 0);
   date.setHours(12, 0, 0, 0);
   return date;
 };
@@ -41,14 +47,14 @@ export const parseSharedMoonIndex = (value: string | null): number | null =>
   value && /^(?:[1-9]|[12][0-9]|30)$/.test(value) ? Number(value) : null;
 
 /** Muku is the local date of the astronomical new moon. Hilo follows the next day. */
-export const getPinnedLunarIndex = (date: Date): number => {
+export const getPinnedLunarIndex = (date: Date, zone?: string): number => {
   const end = addDays(startOfDay(date), 1);
   // Exclude midnight at the start of the following local date.
-  const newMoon = phasesBetween(addDays(end, -32), end).reverse().find(p => p.quarter === 0);
+  const newMoon = phasesBetween(instant(addDays(end, -32), zone), instant(end, zone)).reverse().find(p => p.quarter === 0);
   if (!newMoon) return estimateLunarIndex(date);
 
   // In a 29-night cycle the new moon arrives before the sequence reaches Mauli.
-  const elapsedNights = differenceInCalendarDays(date, newMoon.date);
+  const elapsedNights = differenceInCalendarDays(date, local(newMoon.date, zone));
   return elapsedNights % 30 || 30;
 };
 
@@ -69,13 +75,14 @@ export const getMoonAppearance = (date: Date) => {
 const MAJOR_PHASE_NAMES = ['New moon', 'First quarter', 'Full moon', 'Last quarter'] as const;
 const MAJOR_PHASE_SHORT_NAMES = ['NEW', 'FIRST', 'FULL', 'LAST'] as const;
 
-export const getMajorMoonPhasesForMonth = (date: Date) => {
+export const getMajorMoonPhasesForMonth = (date: Date, zone?: string) => {
   const start = startOfMonth(date);
   const end = addMonths(start, 1);
-  return phasesBetween(start, end).map(({ date, quarter, source }) => ({
+  return phasesBetween(instant(start, zone), instant(end, zone)).map(({ date, quarter, source }) => ({
     name: MAJOR_PHASE_NAMES[quarter],
     shortName: MAJOR_PHASE_SHORT_NAMES[quarter],
     date,
+    calendarDate: local(date, zone),
     source,
     appearance: {
       illuminatedFraction: [0, 0.5, 1, 0.5][quarter],
@@ -84,14 +91,15 @@ export const getMajorMoonPhasesForMonth = (date: Date) => {
   }));
 };
 
-export const getMajorMoonPhase = (date: Date) => {
-  const start = startOfDay(date);
+export const getMajorMoonPhase = (date: Date, zone?: string) => {
+  const start = instant(startOfDay(date), zone);
   const [phase] = phasesBetween(start, addDays(start, 12));
   return { name: MAJOR_PHASE_NAMES[phase.quarter], date: phase.date };
 };
 
-export const getCalendarMoonAppearance = (date: Date, phase = getMajorMoonPhase(date)) => {
-  if (!isSameDay(date, phase.date)) return getMoonAppearance(date);
+export const getCalendarMoonAppearance = (date: Date, phase?: ReturnType<typeof getMajorMoonPhase>, zone?: string) => {
+  phase ??= getMajorMoonPhase(date, zone);
+  if (!isSameDay(date, local(phase.date, zone))) return getMoonAppearance(instant(date, zone));
 
   const appearance = getMoonAppearance(phase.date);
   if (phase.name === "First quarter" || phase.name === "Last quarter") {
@@ -101,13 +109,13 @@ export const getCalendarMoonAppearance = (date: Date, phase = getMajorMoonPhase(
 };
 
 /** Find the nearest browsable date for each slot, preferring the later date on a tie. */
-export const getNearestDatesByIndex = (relativeDate: Date): Map<number, Date> => {
-  const dates = new Map<number, Date>([[getPinnedLunarIndex(relativeDate), relativeDate]]);
+export const getNearestDatesByIndex = (relativeDate: Date, zone?: string): Map<number, Date> => {
+  const dates = new Map<number, Date>([[getPinnedLunarIndex(relativeDate, zone), relativeDate]]);
   // Mauli can be absent from a 29-night cycle, so look beyond the current cycle.
   for (let distance = 1; distance <= 60 && dates.size < 30; distance++) {
     for (const offset of [distance, -distance]) {
       const date = addDays(relativeDate, offset);
-      const index = getPinnedLunarIndex(date);
+      const index = getPinnedLunarIndex(date, zone);
       if (!dates.has(index)) dates.set(index, date);
     }
   }

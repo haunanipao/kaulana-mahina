@@ -20,49 +20,41 @@ import { MoonObservations } from "../components/MoonObservations";
 import { NightDetails } from "../components/NightDetails";
 import { MoonHeart } from "../components/MoonHeart";
 // import { MoonInfoCards } from "../components/MoonInfoCards";
-import { useMoonObservations } from "../hooks/useMoonObservations";
+import { usePreference } from "../hooks/usePreference";
+import { useMoonObservations, useObserver } from "../hooks/useMoonObservations";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { addDays, format, isSameDay, subDays } from "date-fns";
 import { useSearchParams } from "react-router";
-
-const getLiveDates = () => {
-  const now = new Date();
-  return { now, night: getCurrentNightDate(now) };
-};
 
 export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & PaletteControls) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const dateParam = searchParams.get("date");
   const browsedDate = useMemo(() => parseCalendarDate(dateParam), [dateParam]);
-  const [liveDates, setLiveDates] = useState(() => getLiveDates());
-  const selectedDate = browsedDate ?? liveDates.night;
-  const formattedDate = format(selectedDate, "yyyy-MM-dd");
-
-  const {
-    isDetectedSouthern, location, moonriseTime, moonsetTime,
-    hasObservationData, observationsLoading, observationsFailed, requestObservations,
-  } = useMoonObservations(selectedDate, browsedDate === null);
-  const calendarIndex = useMemo(() => getPinnedLunarIndex(selectedDate), [selectedDate]);
+  const [timeFormat, setTimeFormat] = usePreference(
+    "localStorage", "kaulana.timeFormat", ["12", "24"] as const, "12",
+  );
+  const observer = useObserver();
+  const { place, zone } = observer;
+  const [now, setNow] = useState(() => new Date());
+  const liveKey = format(getCurrentNightDate(now, zone), 'yyyy-MM-dd');
+  const selectedDate = useMemo(() => browsedDate ?? parseCalendarDate(liveKey)!, [browsedDate, liveKey]);
+  const formattedDate = format(selectedDate, 'yyyy-MM-dd');
+  const times = useMoonObservations(selectedDate, place);
+  const calendarIndex = useMemo(() => getPinnedLunarIndex(selectedDate, zone), [selectedDate, zone]);
   const index = browsedDate
     ? parseSharedMoonIndex(searchParams.get("moon")) ?? calendarIndex
     : calendarIndex;
 
   useEffect(() => {
     if (browsedDate) return;
-    const refresh = () => {
-      const dates = getLiveDates();
-      setLiveDates((previous) => ({
-        ...dates,
-        night: isSameDay(previous.night, dates.night) ? previous.night : dates.night,
-      }));
-    };
+    const refresh = () => setNow(new Date());
     refresh();
     const timer = window.setInterval(refresh, 15_000);
     return () => window.clearInterval(timer);
   }, [browsedDate]);
 
   const goToTonight = () => {
-    setLiveDates(getLiveDates());
+    setNow(new Date());
     if (!searchParams.has("date") && !searchParams.has("moon")) return;
     const params = new URLSearchParams(searchParams);
     params.delete("date");
@@ -70,9 +62,9 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
     setSearchParams(params);
   };
   
-  // A manual choice takes priority even if a location lookup finishes later.
+  // Manual orientation lasts until the observer changes place.
   const [hemisphereOverride, setHemisphere] = useState<boolean>();
-  const isSouthernHemisphere = hemisphereOverride ?? isDetectedSouthern;
+  const isSouthernHemisphere = hemisphereOverride ?? ((place?.lat ?? 0) < 0);
 
   const setSelectedDate = (date: Date) => {
     const nextDate = format(date, "yyyy-MM-dd");
@@ -121,23 +113,23 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
   useEffect(() => {
     setOrbitAngle(previous => angle + 360 * Math.round((previous - angle) / 360));
   }, [angle]);
-  const majorPhase = useMemo(() => getMajorMoonPhase(selectedDate), [selectedDate]);
+  const majorPhase = useMemo(() => getMajorMoonPhase(selectedDate, zone), [selectedDate, zone]);
   const month = selectedDate.getMonth();
   const year = selectedDate.getFullYear();
-  const monthPhases = useMemo(() => getMajorMoonPhasesForMonth(new Date(year, month, 1)), [year, month]);
+  const monthPhases = useMemo(() => getMajorMoonPhasesForMonth(new Date(year, month, 1), zone), [year, month, zone]);
   const appearance = useMemo(() => browsedDate
-    ? getCalendarMoonAppearance(browsedDate, majorPhase)
-    : getMoonAppearance(liveDates.now), [browsedDate, liveDates.now, majorPhase]);
+    ? getCalendarMoonAppearance(browsedDate, majorPhase, zone)
+    : getMoonAppearance(now), [browsedDate, now, majorPhase, zone]);
   const moonPreviews = useMemo(() => {
     if (isMobile) return undefined;
-    return new Map(Array.from(getNearestDatesByIndex(selectedDate), ([id, date]) =>
-      [id, { date, appearance: getCalendarMoonAppearance(date) }] as const));
-  }, [isMobile, selectedDate]);
+    return new Map(Array.from(getNearestDatesByIndex(selectedDate, zone), ([id, date]) =>
+      [id, { date, appearance: getCalendarMoonAppearance(date, undefined, zone) }] as const));
+  }, [isMobile, selectedDate, zone]);
   const handleMoonClick = (id: number) => {
     if (id === index) return;
     const newDate = moonPreviews
       ? moonPreviews.get(id)?.date
-      : getNearestDatesByIndex(selectedDate).get(id);
+      : getNearestDatesByIndex(selectedDate, zone).get(id);
     if (newDate) setSelectedDate(newDate);
   };
 
@@ -151,6 +143,8 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
       mobile={isMobile}
       south={isSouthernHemisphere}
       onHemisphere={setHemisphere}
+      timeFormat={timeFormat}
+      onTimeFormat={setTimeFormat}
       date={selectedDate}
       moon={activeMoon}
       angle={angle}
@@ -187,6 +181,7 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
         >
           <MajorPhaseShortcuts
             phases={monthPhases}
+            timeFormat={timeFormat}
             selectedDate={selectedDate}
             isSouthernHemisphere={isSouthernHemisphere}
             onSelectDate={setSelectedDate}
@@ -251,13 +246,19 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
             <MoonObservations
               activeMoon={activeMoon}
               dateParam={formattedDate}
-              location={location}
-              moonriseTime={moonriseTime}
-              moonsetTime={moonsetTime}
-              showObservationTimes={browsedDate === null || hasObservationData}
-              observationsLoading={observationsLoading}
-              observationsFailed={observationsFailed}
-              onRequestObservations={requestObservations}
+              place={place}
+              remembered={observer.remembered}
+              times={times}
+              timeFormat={timeFormat}
+              onChoose={(next, remember) => {
+                observer.choose(next, remember);
+                setHemisphere(undefined);
+                if (searchParams.has('moon')) {
+                  const params = new URLSearchParams(searchParams);
+                  params.delete('moon');
+                  setSearchParams(params);
+                }
+              }}
             />
           </MoonHeart>
         </motion.div>

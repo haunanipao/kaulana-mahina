@@ -1,3 +1,4 @@
+import { formatTime, type TimeFormat } from "../utils/timeUtils";
 import { format, isSameDay } from "date-fns";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { getMajorMoonPhasesForMonth } from "../utils/lunarMath";
@@ -11,6 +12,7 @@ const shortcutAccessibleDateFormat = new Intl.DateTimeFormat("en-GB", {
 interface MajorPhaseShortcutsProps {
   phases: ReturnType<typeof getMajorMoonPhasesForMonth>;
   selectedDate: Date;
+  timeFormat: TimeFormat;
   isSouthernHemisphere: boolean;
   onSelectDate: (date: Date) => void;
 }
@@ -18,6 +20,7 @@ interface MajorPhaseShortcutsProps {
 export function MajorPhaseShortcuts({
   phases,
   selectedDate,
+  timeFormat,
   isSouthernHemisphere,
   onSelectDate,
 }: MajorPhaseShortcutsProps) {
@@ -25,12 +28,13 @@ export function MajorPhaseShortcuts({
 
   return (
     <div role="group" aria-label="Major phases this month" className="phase-shortcuts flex w-full flex-wrap justify-center gap-2 sm:gap-3">
-      {phases.map(({ name, shortName, date, appearance, source }) => {
-        const reference = date.toISOString().slice(0, 16).replace('T', ' ') + ' UT · ' + source;
+      {phases.map(({ name, shortName, date: instant, calendarDate: date, appearance, source }) => {
+        const iso = instant.toISOString();
+        const reference = iso.slice(0, 10) + ' ' + formatTime(iso.slice(11, 16), timeFormat) + ' UT · ' + source;
         const active = isSameDay(selectedDate, date);
         return (
           <button
-            key={date.toISOString()}
+            key={instant.toISOString()}
             type="button"
             title={reference}
             aria-label={`${name}, ${shortcutAccessibleDateFormat.format(date)}, ${reference}`}

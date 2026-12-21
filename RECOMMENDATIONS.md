@@ -23,7 +23,7 @@ Use this checklist to track the recommendations from the project review.
 
 ## Backlog
 
-- [ ] If IPGeolocation usage starts approaching the 1,000-credit limit, evaluate calculating the lunar phase angle locally with Astronomy Engine. Check the results against the API for a few dates and estimate the savings. Start with phase selection and consider location and rise/set separately.
+- [x] Compute rise, set, illumination and lunar phase locally using a shared observing place.
 - [ ] Install and connect the Figma plugin, then review the first-quarter artwork in Figma before the next first quarter if possible. Compare the updated export with the neighboring phases before replacing `public/moons/8.png`.
 - [ ] Prototype an SVG Moon using the existing full-moon texture and a mask driven by the astronomical phase angle. Compare the curved waxing and waning shadows with the current artwork and check the half-lit first and last quarters.
 - [ ] Consider calculating the Moon image’s tilt for the observer’s location and time. Keep this below phase and illumination accuracy in priority.

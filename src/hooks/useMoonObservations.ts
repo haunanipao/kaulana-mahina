@@ -1,42 +1,32 @@
-import { useState, useEffect, useMemo } from 'react';
-import { fetchMoonData, LunarLocationData, readCachedMoonData, readCachedMoonLocation } from '../services/fetchMoonset';
+import { useMemo, useState } from 'react';
+import { observe, places, validPlace, type Place } from '../services/observations';
 
-export const useMoonObservations = (selectedDate: Date, fetchAutomatically: boolean) => {
-  const dateKey = selectedDate.toDateString();
-  const cached = useMemo(() => readCachedMoonData(selectedDate), [dateKey]);
-  const [request, setRequest] = useState<{ dateKey: string } | null>(null);
-  const [result, setResult] = useState<{ dateKey: string; data: LunarLocationData | null } | null>(null);
-  const [recentLocation, setRecentLocation] = useState(readCachedMoonLocation);
-  const currentResult = result?.dateKey === dateKey ? result : null;
-  const observations = currentResult?.data ?? cached;
-  const location = observations?.location ?? recentLocation;
-  const requesting = request?.dateKey === dateKey;
+const key = 'kaulana.observer';
+export const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 
-  useEffect(() => {
-    if (!fetchAutomatically && !requesting) return;
-    let ignore = false;
-    const loadData = async () => {
-      const data = await fetchMoonData(selectedDate);
-      if (ignore) return;
-      setResult({ dateKey, data });
-      if (data?.location) setRecentLocation(data.location);
-      if (requesting) setRequest(null);
-    };
-    loadData();
-    return () => { ignore = true; };
-  }, [dateKey, fetchAutomatically, requesting]);
+function initialPlace(): { place: Place | null; remembered: boolean } {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || 'null');
+    if (validPlace(saved)) return { place: saved, remembered: true };
+  } catch { /* Storage is optional. */ }
+  // A visible regional reference, never a claim to know the user's position.
+  return { place: places.find(p => p.zone === deviceZone) ?? null, remembered: false };
+}
 
-  return {
-    moonriseTime: observations?.moonrise || null,
-    moonsetTime: observations?.moonset || null,
-    isDetectedSouthern: location ? location.lat < 0 : false,
-    location,
-    hasObservationData: observations !== null,
-    observationsLoading: !observations && !currentResult && (fetchAutomatically || requesting),
-    observationsFailed: currentResult?.data === null,
-    requestObservations: () => {
-      setResult(null);
-      setRequest({ dateKey });
-    },
-  };
-};
+export function useObserver() {
+  const [{ place, remembered }, setPlace] = useState(initialPlace);
+  function choose(next: Place | null, remember: boolean) {
+    let saved = false;
+    try {
+      if (next && remember) localStorage.setItem(key, JSON.stringify(next));
+      else localStorage.removeItem(key);
+      saved = !!next && remember;
+    } catch { /* Keep using the selection in memory. */ }
+    setPlace({ place: next, remembered: saved });
+  }
+  return { place, remembered, zone: place?.zone ?? deviceZone, choose };
+}
+
+export function useMoonObservations(date: Date, place: Place | null) {
+  return useMemo(() => place ? observe(date, place) : null, [date, place]);
+}

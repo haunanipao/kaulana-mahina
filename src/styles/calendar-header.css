@@ -31,9 +31,9 @@
 .calendar-date .date-field {
   flex: 1;
   min-width: 0;
-  --date-size: clamp(14px, 4vw, 18px);
+  --date-size: clamp(18px, 5vw, 22px);
 }
-[data-study] .calendar-date .date-field { --date-size: 18px; }
+[data-study] .calendar-date .date-field { --date-size: 22px; }
 .calendar-date .date-field > button,
 .calendar-date .date-field input {
   width: 100%;
