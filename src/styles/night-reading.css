@@ -1,0 +1,113 @@
+#moondial .mobile-orbit { --disc: clamp(140px, min(52vw, calc(100vw - 176px)), 236px); }
+#moondial .heart-caption { max-width: min(86vw, 370px); }
+#moondial .heart-caption h2 { font-size:clamp(28px, 8vw, 40px); }
+
+.calendar-page {
+  --moon-ivory: #fff5e8;
+  --moon-caption: #e2d8e5;
+}
+#moondial {
+  --earth-height: clamp(64px, 10svh, 112px);
+  --verse-height: 46px;
+}
+#moondial.calendar-hero:is([data-study], [data-floating]) {
+  padding-bottom: calc(var(--earth-height) + var(--verse-height) + 16px);
+}
+#moondial .sky-papa {height: var(--earth-height)}
+#moondial .calendar-date, .sky-verse, .papa-verse, #night-details {
+  font-family: "Montserrat Alternates", sans-serif;
+  color: var(--moon-ivory);
+}
+.sky-verse, .papa-verse {
+  position:absolute; left:50%; transform:translateX(-50%);
+  display:grid; place-content:center; justify-items:center; gap:2px;
+  height:var(--verse-height); margin:0; white-space:nowrap;
+  font-weight:600; font-size:10px; line-height:1.4;
+  color:var(--moon-ivory); text-transform:uppercase; letter-spacing:.18em;
+  text-shadow:0 1px 5px #120820;
+}
+.sky-verse {bottom:var(--earth-height)}
+.papa-verse {bottom:calc((var(--earth-height) * .88 - var(--verse-height)) / 2)}
+.sky-verse span, .papa-verse span {
+  font-size:16px;letter-spacing:.05em;text-transform:none;color:var(--moon-ivory)
+}
+#moondial .heart-caption > span {color:var(--moon-ivory)}
+#moondial .group:hover .heart-caption h2 {color:#ffacd8}
+#night-details {
+  scroll-margin-top:88px;
+  background:linear-gradient(#06040d,#140c21 50%,#06040d);
+  padding:clamp(38px,6vw,84px) 6vw;
+  text-align:left;
+}
+.night-reading {max-width:660px;margin-inline:auto}
+.night-overview {
+  display:grid;
+  grid-template-columns:clamp(84px,25vw,150px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(16px,5vw,36px);
+}
+.night-overview > svg {width:100%;height:auto}
+@media(max-width:540px){
+  .night-overview .night-meta {font-size:13px;margin-top:6px}
+  .night-overview .night-label {font-size:12px}
+  .night-overview #night-title {font-size:clamp(21px,6vw,28px);padding-bottom:10px}
+}
+#night-title {
+  font-size:clamp(26px,4vw,40px);font-weight:600;line-height:1.2;
+  color:var(--moon-ivory);letter-spacing:.02em;
+  padding-bottom:16px;border-bottom:1px solid #ffda993d;
+}
+.night-meta {margin-top:10px;font-size:15px;line-height:1.6;color:var(--moon-caption);font-weight:400}
+.night-label {text-transform:uppercase;letter-spacing:.06em;font-size:14px;font-weight:600}
+.night-copy {
+  margin-top:20px;padding-block:20px;border-top:1px solid #ffda993d;
+  font-size:clamp(17px,2vw,20px);line-height:1.7;white-space:pre-line;
+}
+.moon-times {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: min(100%, 288px);
+  padding-block: 10px;
+  border-top: 1px solid rgb(255 245 232 / 18%);
+  text-align: left;
+  font-family: "Montserrat Alternates", sans-serif;
+  color: var(--moon-ivory);
+}
+.moon-times > div { padding-left: clamp(10px, 4vw, 20px); }
+.moon-times > div + div { border-left: 1px solid rgb(255 245 232 / 24%); }
+.moon-times dt {
+  color: var(--moon-caption);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.moon-times dd {
+  font-size: calc(clamp(18px, 5vw, 22px) - 2pt);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+@media(min-width:768px){
+  #moondial .observation-summary {gap:5px;margin-top:10px;padding-top:7px;max-width:340px}
+  #moondial .observation-summary > div:first-child {white-space:normal;letter-spacing:.2em;line-height:1.3}
+  #moondial .observation-summary .flex-col {gap:2px}
+  #moondial .heart-caption {gap:3px;margin-top:10px}
+  #moondial .moon-heart-surface {padding:0}
+  #moondial .heart-art {width:clamp(180px,22svh,264px)}
+  #moondial .moon-heart-surface {justify-content:center}
+  #moondial .moon-heart-surface > :first-child {flex:none;padding-top:0}
+}
+@media(max-width:767px){
+  #moondial {--earth-height:76px}
+}
+
+@media (min-width: 768px) and (max-height: 900px) {
+  #moondial[data-study=c] {padding-top:80px; gap:8px}
+  [data-study=c] .return-night {margin-top:4px}
+  [data-study=c] .calendar-stack:has(.return-night) .phase-shortcuts {margin-top:4px}
+  [data-study=c] .orientation {top:-55px}
+  [data-study=c] .calendar-stack .return-night .tonight {height:36px;min-height:36px}
+  #moondial {--earth-height:62px}
+}

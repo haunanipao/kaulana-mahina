@@ -14,6 +14,8 @@ import { Background } from "../components/Background";
 import { MoonHeader } from "../components/MoonHeader";
 import { MoonLei } from "../components/MoonLei";
 import { MajorPhaseShortcuts } from "../components/MajorPhaseShortcuts";
+import { MoonObservations } from "../components/MoonObservations";
+import { NightDetails } from "../components/NightDetails";
 import { MoonHeart } from "../components/MoonHeart";
 // import { MoonInfoCards } from "../components/MoonInfoCards";
 import { useMoonObservations } from "../hooks/useMoonObservations";
@@ -107,9 +109,14 @@ export const MoonDial = ({floating, menuSlot}: {floating: boolean; menuSlot: HTM
   }, []);
 
   // Reserve space for the controls and Papa without compressing the lei into the heart.
+  const headerHeight = {
+    a: 214,
+    b: windowWidth >= 1100 ? 144 : 214,
+    c: windowHeight <= 900 ? 227 : 279,
+  };
   const dynamicRadius = study
-    ? Math.min(360, windowWidth / 2 - 54, Math.max(216, (windowHeight * .90 - (study === "b" && windowWidth >= 1100 ? 136 : 206)) / 2.2))
-    : Math.min(360, windowWidth / 2 - 48, Math.max(280, (windowHeight - 375) / 2.2));
+    ? Math.min(360, windowWidth / 2 - 54, Math.max(209, (windowHeight * .9 - headerHeight[study]) / 2.2))
+    : 0; // Mobile uses Orbit instead of a lei.
   const activeMoon = MOON_DATA.find((moon) => moon.id === index) || MOON_DATA[0];
   // Animate the short arc across the night 30 to 1 boundary.
   const angle = (activeMoon.id - 15) * 12;
@@ -141,6 +148,7 @@ export const MoonDial = ({floating, menuSlot}: {floating: boolean; menuSlot: HTM
   const prevDay = () => setSelectedDate(subDays(selectedDate, 1));
 
   return (
+    <>
     <section data-floating={floating && isMobile || undefined} data-study={study} id="moondial" className="calendar-hero relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-4 md:gap-8 overflow-hidden">
       <Background />
       {import.meta.env.DEV && variant && study && (
@@ -235,29 +243,31 @@ export const MoonDial = ({floating, menuSlot}: {floating: boolean; menuSlot: HTM
             />
           )}
 
-          <MoonHeart 
-            activeMoon={activeMoon}
-            appearance={appearance}
-            dateParam={formattedDate}
-            isSouthernHemisphere={isSouthernHemisphere}
-            location={location}
-            moonriseTime={moonriseTime}
-            moonsetTime={moonsetTime}
-            showObservationTimes={browsedDate === null || hasObservationData}
-            observationsLoading={observationsLoading}
-            observationsFailed={observationsFailed}
-            onRequestObservations={requestObservations}
-          />
-          
-          {/* BACKGROUND GLOW */}
-          {/* <div className="absolute inset-[-50%] z-0 rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none" /> */}
+          <MoonHeart activeMoon={activeMoon} appearance={appearance} isSouthernHemisphere={isSouthernHemisphere}>
+            <MoonObservations
+              activeMoon={activeMoon}
+              dateParam={formattedDate}
+              location={location}
+              moonriseTime={moonriseTime}
+              moonsetTime={moonsetTime}
+              showObservationTimes={browsedDate === null || hasObservationData}
+              observationsLoading={observationsLoading}
+              observationsFailed={observationsFailed}
+              onRequestObservations={requestObservations}
+            />
+          </MoonHeart>
         </motion.div>
       </div>
-
-      {/* Moʻolelo stories are paused while we work on the coloured sky. */}
-      {/* <div className="flex w-full justify-center mt-10 md:mt-20">
-        <MoonInfoCards moon={activeMoon} onNavigate={handleMoonClick} />
-      </div> */}
+      <p className="sky-verse">
+        Observe above
+        <span lang="haw">Kilo i luna</span>
+      </p>
+      <p className="papa-verse">
+        <span lang="haw">ʻIke i lalo</span>
+        Discover below
+      </p>
     </section>
+    <NightDetails activeMoon={activeMoon} appearance={appearance} isSouthernHemisphere={isSouthernHemisphere} />
+    </>
   );
 };

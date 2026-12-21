@@ -151,7 +151,7 @@ export const MoonHeader = ({
         onTonight();
         if (study || floating) editDateButtonRef.current?.focus();
       }}
-      icon="target"
+      icon="undo"
       variant="ghost"
       size="md"
       className={`tonight w-full h-full min-h-[70px] !rounded-2xl whitespace-nowrap cursor-pointer text-sm md:text-base font-bold tracking-widest ${headerGlass}`}
