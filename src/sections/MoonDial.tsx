@@ -104,7 +104,7 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
     c: windowHeight <= 900 ? 227 : 279,
   };
   const dynamicRadius = study
-    ? Math.min(360, windowWidth / 2 - 54, Math.max(209, (windowHeight * .9 - headerHeight[study]) / 2.2))
+    ? Math.min(400, windowWidth / 2 - 54, Math.max(310, (windowHeight * .9 - headerHeight[study]) / 2.2))
     : 0; // Mobile uses Orbit instead of a lei.
   const activeMoon = MOON_DATA.find((moon) => moon.id === index) || MOON_DATA[0];
   // Animate the short arc across the night 30 to 1 boundary.
@@ -197,7 +197,8 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
           className="relative flex items-center justify-center" 
           style={{ 
             width: isMobile ? '100%' : dynamicRadius * 2.2, 
-            height: isMobile ? "auto" : dynamicRadius * 2.2
+            height: isMobile ? "auto" : dynamicRadius * 2.2,
+            ...(!isMobile && { "--heart-scale": dynamicRadius / 360 }),
           }}
           // Swipe Gestures for Mobile
           drag={isMobile ? "x" : false}

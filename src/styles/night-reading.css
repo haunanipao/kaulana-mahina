@@ -78,6 +78,7 @@
   margin-top:20px;padding-block:20px;border-top:1px solid #ffda993d;
   font-size:clamp(17px,2vw,20px);line-height:1.7;white-space:pre-line;
 }
+.observation-summary > :is(p, span) { color: var(--text, var(--moon-ivory)); }
 .moon-times {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -109,9 +110,15 @@
   #moondial .observation-summary > div:first-child {white-space:normal;letter-spacing:.2em;line-height:1.3}
   #moondial .observation-summary .flex-col {gap:2px}
   #moondial .heart-caption {gap:3px;margin-top:10px}
-  #moondial .moon-heart-surface {padding:0}
-  #moondial .heart-art {width:clamp(180px,22svh,264px)}
-  #moondial .moon-heart-surface {justify-content:center}
+  /* Keep the disc clear of the selected moon and scale its contents together. */
+  #moondial .moon-heart-surface {
+    width: 616px;
+    height: 616px;
+    scale: var(--heart-scale, 1);
+    padding: 0;
+    justify-content: center;
+  }
+  #moondial .heart-art {width:236px;height:auto}
   #moondial .moon-heart-surface > :first-child {flex:none;padding-top:0}
 }
 @media(max-width:767px){

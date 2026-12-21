@@ -9,7 +9,7 @@ The [USNO reference](docs/usno.md) supplies primary phase times from 1700 throug
 
 Use the map pin below the moon name to choose a place, enter signed coordinates and a time zone, or request browser location. The device zone initially selects a matching reference city where available. Elsewhere the calendar uses the device zone and waits for a place before showing local times. Browser coordinates use the device zone, which can be changed before applying. Saved places use local storage. Choosing a new place resets the manual hemisphere override and any shared moon number.
 
-Astronomy Engine calculates daily illumination, moonrise, moonset and sunset locally with no API key. Times are for the displayed civil day at sea level. A missing crossing means there is no such event that day. Historical times use the installed time-zone database and are estimates. Local terrain and historical timekeeping practices may differ.
+Astronomy Engine calculates daily illumination, moonrise, moonset and sunset locally with no API key. Times are for the displayed civil day at sea level. When a rise or set falls outside the selected day, the display gives the next available date and time. Both geographic pole presets use UTC for comparison. Alert, Longyearbyen and McMurdo Station use local time. Historical times use the installed time-zone database and are estimates. Local terrain and historical timekeeping practices may differ.
 
 ## Tech Stack
 - **React + Vite** (Frontend)
