@@ -3,16 +3,18 @@
 
 
 ## The Concept
-The calendar uses the Moon’s angle from the IPGeolocation Astronomy API to select the closest of 30 entries. The selected entry supplies the image, name, and description. In the browser’s time zone, the calendar uses slot 15 on the date of full moon and slot 16 on the following date. The API also provides moonrise and moonset for the detected location.
+The [USNO reference](docs/usno.md) supplies primary phase times from 1700 through 2100. The calendar labels the local new moon date Muku. Hilo follows the next day. Live mode and Tonight keep the previous night until 6 a.m. at the selected place. Shared links carry the selected date and moon number without coordinates.
 
-The live calendar and Tonight button keep the previous night's date from midnight until 6 a.m. in the browser’s time zone. At 6 a.m., they select the night of the current date. When the API angle is unavailable in the live view, the app uses its original average-cycle estimate.
+## Observing location
 
-Date-only links calculate the entry at noon in the visitor’s time zone. The Share button records the date and the displayed moon entry together, so recipients can reopen that entry across time zones. The live view loads local moonrise and moonset automatically. Browsing a date reuses cached times when available and offers to load them on request otherwise.
+Use the map pin below the moon name to choose a place, enter signed coordinates and a time zone, or request browser location. The device zone initially selects a matching reference city where available. Elsewhere the calendar uses the device zone and waits for a place before showing local times. Browser coordinates use the device zone, which can be changed before applying. Saved places use local storage. Choosing a new place resets the manual hemisphere override and any shared moon number.
+
+Astronomy Engine calculates daily illumination, moonrise, moonset and sunset locally with no API key. Times are for the displayed civil day at sea level. A missing crossing means there is no such event that day. Historical times use the installed time-zone database and are estimates. Local terrain and historical timekeeping practices may differ.
 
 ## Tech Stack
 - **React + Vite** (Frontend)
 - **Tailwind CSS** (Styling)
-- **IPGeolocation API** (Celestial Data)
+- **Astronomy Engine + USNO** (Local astronomical calculations and phase reference)
 - **Custom Lunar Engine** (Astronomy Math)
 
 ## Getting Started
@@ -23,7 +25,7 @@ npm install
 npm run dev
 
 ### Architecture
-/src/services: API fetching logic.
+/src/services: Local observations and other services.
 
 /src/utils: Pure mathematical calculations for lunar phases.
 

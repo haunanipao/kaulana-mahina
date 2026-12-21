@@ -16,7 +16,7 @@ The importer requests one missing year at a time and checks calendar fields, pha
 
 Each year in src/data/astronomy/usno.json stores the API version, index of the first phase and ordered minute offsets from January 1 at 00:00 UT. The repeating sequence is 0 new, 1 first quarter, 2 full, 3 last quarter. The CSV export reconstructs UT dates, times and source URLs.
 
-The app represents published UT fields using JavaScript UTC methods at minute precision. It groups phases by browser-local date and reads adjacent UT years as needed. Astronomy Engine supplies missing years and daily illumination. The phase shortcut title and accessible label identify the source and UT time. No live API request is required for the reference. Other app features may need a network connection.
+The app represents published UT fields using JavaScript UTC methods at minute precision. It groups phases by date in the observing time zone and reads adjacent UT years as needed. Astronomy Engine supplies missing years and daily illumination. The phase shortcut title and accessible label identify the source and UT time. No live API request is required for the reference. Other app features may need a network connection.
 
 ## Comparing names
 

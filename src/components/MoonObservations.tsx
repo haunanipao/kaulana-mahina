@@ -2,30 +2,21 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { Share2 } from "lucide-react";
 import type { Moon } from "../data/moons";
-import { formatTime } from "../utils/timeUtils";
+import { formatTime, type TimeFormat } from "../utils/timeUtils";
 
-interface MoonObservationsProps {
+import { ObservationPlace, type PlaceProps } from "./ObservationPlace";
+import type { observe } from "../services/observations";
+
+interface MoonObservationsProps extends PlaceProps {
   activeMoon: Moon;
   dateParam: string;
-  location: {
-    city: string;
-    country: string;
-  } | null;
-  moonriseTime?: string | null;
-  moonsetTime?: string | null;
-  showObservationTimes: boolean;
-  observationsLoading: boolean;
-  observationsFailed: boolean;
-  onRequestObservations: () => void;
+  timeFormat: TimeFormat;
+  times: ReturnType<typeof observe> | null;
 }
 
 export function MoonObservations({
-  activeMoon, dateParam, location, moonriseTime, moonsetTime, showObservationTimes,
-  observationsLoading, observationsFailed, onRequestObservations,
+  activeMoon, dateParam, place, remembered, timeFormat, times, onChoose,
 }: MoonObservationsProps) {
-  const displayRise = formatTime(moonriseTime);
-  const displaySet = formatTime(moonsetTime);
-
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
@@ -63,40 +54,22 @@ export function MoonObservations({
   return (
       <div className="flex flex-col items-center pointer-events-auto w-full">
         <div className="mt-[20px] observation-summary flex flex-col items-center pt-[20px] gap-[20px] w-full">
-          {location && (
-            <div className="text-[11px] md:text-xs uppercase tracking-[0.6em] text-white/60 font-body font-bold text-center px-4 leading-loose whitespace-nowrap">
-              {location.city}{location.country ? `, ${location.country}` : ""}
-            </div>
-          )}
-
-          {showObservationTimes ? (
+          <ObservationPlace place={place} remembered={remembered} onChoose={onChoose} />
+          {times && (
             <dl className="moon-times">
-              {[["Moonrise", displayRise], ["Moonset", displaySet]].map(([label, time]) => (
+              {[["Moonrise", times.moonrise], ["Moonset", times.moonset]].map(([label, time]) => (
                 <div key={label}>
                   <dt>{label}</dt>
-                  <motion.dd
-                    key={time}
-                    initial={{ opacity: 0.5 }}
-                    animate={{ opacity: 1 }}
-                  >
-                    {time}
+                  <motion.dd key={time ?? "none"} initial={{ opacity: 0.5 }} animate={{ opacity: 1 }}>
+                    {time ? formatTime(time, timeFormat) : "None today"}
                   </motion.dd>
                 </div>
               ))}
             </dl>
-          ) : (
-            <div className="flex min-h-[70px] flex-col items-center justify-center gap-2 font-body">
-              <button
-                type="button"
-                aria-disabled={observationsLoading}
-                onClick={observationsLoading ? undefined : onRequestObservations}
-                className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/90 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                {observationsLoading ? "Loading local times…" : "Show local rise and set times"}
-              </button>
-              {observationsFailed && <p role="status" className="text-xs text-white/80">Local times unavailable. Try again.</p>}
-            </div>
           )}
+          {times && <span className="font-body text-xs text-white/75">
+            {times.sunset ? "Sunset · " + formatTime(times.sunset, timeFormat) : "No sunset today"}
+          </span>}
 
           <div className="flex justify-center w-full -mt-[10px] pt-[5px] pb-[20px]">
             <button

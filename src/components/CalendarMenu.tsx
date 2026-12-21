@@ -1,3 +1,4 @@
+import type { TimeFormat } from "../utils/timeUtils";
 import { usePreference } from "../hooks/usePreference";
 import { useRef, type CSSProperties } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -26,6 +27,8 @@ type Preview = {
 export type MenuProps = PaletteControls &
   Preview & {
     mobile: boolean;
+    timeFormat: TimeFormat;
+    onTimeFormat: (value: TimeFormat) => void;
     onHemisphere: (south: boolean) => void;
   };
 export const sections = [
@@ -155,6 +158,19 @@ export function CalendarMenu({
                 style={{ transform: i ? "rotate(-90deg)" : "rotate(90deg)" }}
               />
               {name}
+            </button>
+          ))}
+        </div>
+        <h2 id="time-format-title">Time format</h2>
+        <div className="hemi-toggle" role="group" aria-labelledby="time-format-title">
+          {(["12", "24"] as const).map(mode => (
+            <button
+              key={mode}
+              type="button"
+              aria-pressed={controls.timeFormat === mode}
+              onClick={() => controls.onTimeFormat(mode)}
+            >
+              {mode}-hour
             </button>
           ))}
         </div>
