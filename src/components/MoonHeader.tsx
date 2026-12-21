@@ -2,6 +2,7 @@
 // MoonHeader.tsx
 /* ======================================================== */
 
+import { createPortal } from "react-dom";
 import React, { useRef, useState, useEffect } from "react";
 import { format, addDays, subDays, isValid, parse } from "date-fns";
 import { motion } from "motion/react";
@@ -11,6 +12,9 @@ import { Button } from './Button';
 const headerGlass = "border border-white/25 bg-white/5";
 
 interface MoonHeaderProps {
+  children: React.ReactNode;
+  floating: boolean;
+  menuSlot: HTMLDivElement | null;
   study?: "a" | "b" | "c";
   browsing: boolean;
   selectedDate: Date;
@@ -21,7 +25,7 @@ interface MoonHeaderProps {
 }
 
 export const MoonHeader = ({
-  study, browsing, selectedDate,
+  children, floating, menuSlot, study, browsing, selectedDate,
   setSelectedDate,
   onTonight,
   isSouthernHemisphere,
@@ -86,26 +90,81 @@ export const MoonHeader = ({
     }
   };
 
+  const orientation = (
+        <div ref={region} className="orientation flex-1 md:flex-1 flex order-3">
+          {compact && <button type="button" className="study-menu" ref={trigger}
+            aria-expanded={open} aria-controls="orientation-options" aria-label="Moon orientation and navigation"
+            onClick={() => setOpen(!open)}>
+            <svg width="28" height="24" aria-hidden="true" stroke="currentColor"><path d="M1 7h26M9 16h18"/></svg>
+          </button>}
+          <div className="study-options" id="orientation-options" hidden={compact && !open}>
+          <div className={`hemispheres relative flex items-center w-full h-full min-h-[70px] p-1.5 rounded-2xl gap-[5px] ${headerGlass}`}>
+            <motion.div
+              className="absolute top-1.5 bottom-1.5 left-1.5 rounded-xl border border-[var(--color-accent-soft)]/40 bg-[var(--color-accent-soft)]/15 shadow-[0_0_10px_rgba(212,80,150,0.2)] pointer-events-none"
+              animate={{
+                x: isSouthernHemisphere ? "calc(100% + 5px)" : "0%",
+                width: "calc(50% - 7.5px)"
+              }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            />
+
+            <Button
+              variant="toggle"
+              label="North"
+              aria-pressed={!isSouthernHemisphere}
+              icon="moon"
+              onClick={() => setIsSouthernHemisphere(false)}
+              iconClassName={`rotate-90 scale-x-[-1] transition-transform ${!isSouthernHemisphere ? "drop-shadow-[0_0_8px_rgba(212,80,150,0.5)]" : ""}`}
+              className={`flex-1 flex-col py-2 !gap-0 ${!isSouthernHemisphere ? 'text-white' : 'text-white/75 hover:text-white'}`}
+              style={{ fontSize: '10px' }}
+            />
+
+            <Button
+              variant="toggle"
+              label="South"
+              aria-pressed={isSouthernHemisphere}
+              icon="moon"
+              onClick={() => setIsSouthernHemisphere(true)}
+              iconClassName={`-rotate-90 transition-transform ${isSouthernHemisphere ? "drop-shadow-[0_0_8px_rgba(212,80,150,0.5)]" : ""}`}
+              className={`flex-1 flex-col py-2 !gap-0 ${isSouthernHemisphere ? 'text-white' : 'text-white/75 hover:text-white'}`}
+              style={{ fontSize: '10px' }}
+            />
+          </div>
+          {compact && <div className="study-links">
+            {["about", "contact"].map(id => (
+              <button type="button" key={id} onClick={() => {
+                setOpen(false);
+                document.getElementById(id)?.scrollIntoView({behavior: "smooth"});
+              }}>{id}</button>
+            ))}
+          </div>}
+          </div>
+        </div>
+  );
+
+  const belowShortcuts = floating || study === "c";
+  const tonight = (
+    <Button
+      label={study || floating ? "Back to tonight" : "Tonight"}
+      style={(study || floating) && !browsing ? { visibility: "hidden" } : undefined}
+      onClick={() => {
+        onTonight();
+        if (study || floating) editDateButtonRef.current?.focus();
+      }}
+      icon="target"
+      variant="ghost"
+      size="md"
+      className={`tonight w-full h-full min-h-[70px] !rounded-2xl whitespace-nowrap cursor-pointer text-sm md:text-base font-bold tracking-widest ${headerGlass}`}
+    />
+  );
+
   return (
+    <>
     <div className="calendar-top relative z-30 flex flex-col items-center w-full max-w-7xl mb-0 md:px-6 md:pt-10 gap-4 md:gap-6 transition-all">
 
       <div className="calendar-controls flex flex-col md:flex-row items-stretch w-full max-w-4xl gap-4 md:gap-6">
 
-        {/* 1. TONIGHT BUTTON (Left) */}
-        <div className="flex-1 flex order-2 md:order-1">
-          <Button
-            label={study ? "Back to tonight" : "Tonight"}
-            style={study && !browsing ? { visibility: "hidden" } : undefined}
-            onClick={() => {
-              onTonight();
-              if (study) editDateButtonRef.current?.focus();
-            }}
-            icon="target"
-            variant="ghost"
-            size="md"
-            className={`tonight w-full h-full min-h-[70px] !rounded-2xl whitespace-nowrap cursor-pointer text-sm md:text-base font-bold tracking-widest ${headerGlass}`}
-          />
-        </div>
+        {!belowShortcuts && <div className="flex-1 flex order-2 md:order-1">{tonight}</div>}
 
         {/* 2. DATE NAVIGATION (Center - Primary Focus) */}
         <div className={`calendar-date relative flex-[1.5] md:flex-[1.5] flex items-center justify-between w-full rounded-2xl px-4 py-3 md:px-6 md:py-2 gap-4 order-1 md:order-2 ${headerGlass}`}>
@@ -117,7 +176,7 @@ export const MoonHeader = ({
             {study === "c" ? <ArrowLeft size={36} strokeWidth={1.4} aria-hidden="true" /> : <ChevronLeft size={28} aria-hidden="true" />}
           </button>)}
 
-          <div className="relative flex flex-col items-center group min-w-[180px]">
+          <div className="date-field relative flex flex-col items-center group">
             <span className="text-[#ffc2e2] text-xs font-bold uppercase tracking-[0.4em] mb-1">
               Night of {format(selectedDate, "EEEE")}
             </span>
@@ -172,7 +231,7 @@ export const MoonHeader = ({
                 onClick={() => setIsEditing(true)}
               >
                 {format(selectedDate, "d MMMM yyyy")}
-                {study !== "c" && <Edit3 size={20} className="opacity-60 group-hover:opacity-100 transition-opacity" />}
+                {!floating && study !== "c" && <Edit3 size={20} className="opacity-60 group-hover:opacity-100 transition-opacity" />}
               </button>
             )}
           </div>
@@ -187,57 +246,12 @@ export const MoonHeader = ({
         </div>
 
         {/* 3. HEMISPHERE TOGGLE (Right) */}
-        <div ref={region} className="orientation flex-1 md:flex-1 flex order-3">
-          {compact && <button type="button" className="study-menu" ref={trigger}
-            aria-expanded={open} aria-controls="orientation-options" aria-label="Moon orientation and navigation"
-            onClick={() => setOpen(!open)}>
-            <svg width="28" height="24" aria-hidden="true" stroke="currentColor"><path d="M1 7h26M9 16h18"/></svg>
-          </button>}
-          <div className="study-options" id="orientation-options" hidden={compact && !open}>
-          <div className={`hemispheres relative flex items-center w-full h-full min-h-[70px] p-1.5 rounded-2xl gap-[5px] ${headerGlass}`}>
-            <motion.div
-              className="absolute top-1.5 bottom-1.5 left-1.5 rounded-xl border border-[var(--color-accent-soft)]/40 bg-[var(--color-accent-soft)]/15 shadow-[0_0_10px_rgba(212,80,150,0.2)] pointer-events-none"
-              animate={{
-                x: isSouthernHemisphere ? "calc(100% + 5px)" : "0%",
-                width: "calc(50% - 7.5px)"
-              }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            />
-
-            <Button
-              variant="toggle"
-              label="North"
-              aria-pressed={!isSouthernHemisphere}
-              icon="moon"
-              onClick={() => setIsSouthernHemisphere(false)}
-              iconClassName={`rotate-90 scale-x-[-1] transition-transform ${!isSouthernHemisphere ? "drop-shadow-[0_0_8px_rgba(212,80,150,0.5)]" : ""}`}
-              className={`flex-1 flex-col py-2 !gap-0 ${!isSouthernHemisphere ? 'text-white' : 'text-white/75 hover:text-white'}`}
-              style={{ fontSize: '10px' }}
-            />
-
-            <Button
-              variant="toggle"
-              label="South"
-              aria-pressed={isSouthernHemisphere}
-              icon="moon"
-              onClick={() => setIsSouthernHemisphere(true)}
-              iconClassName={`-rotate-90 transition-transform ${isSouthernHemisphere ? "drop-shadow-[0_0_8px_rgba(212,80,150,0.5)]" : ""}`}
-              className={`flex-1 flex-col py-2 !gap-0 ${isSouthernHemisphere ? 'text-white' : 'text-white/75 hover:text-white'}`}
-              style={{ fontSize: '10px' }}
-            />
-          </div>
-          {compact && <div className="study-links">
-            {["about", "contact"].map(id => (
-              <button type="button" key={id} onClick={() => {
-                setOpen(false);
-                document.getElementById(id)?.scrollIntoView({behavior: "smooth"});
-              }}>{id}</button>
-            ))}
-          </div>}
-          </div>
-        </div>
+        {floating ? (menuSlot && createPortal(orientation, menuSlot)) : orientation}
 
       </div>
     </div>
+    {children}
+    {belowShortcuts && <div className="return-night">{tonight}</div>}
+    </>
   );
 };

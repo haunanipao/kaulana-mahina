@@ -26,7 +26,7 @@ const getLiveDates = () => {
   return { now, night: getCurrentNightDate(now) };
 };
 
-export const MoonDial = () => {
+export const MoonDial = ({floating, menuSlot}: {floating: boolean; menuSlot: HTMLDivElement | null}) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const dateParam = searchParams.get("date");
   const browsedDate = useMemo(() => parseCalendarDate(dateParam), [dateParam]);
@@ -141,7 +141,7 @@ export const MoonDial = () => {
   const prevDay = () => setSelectedDate(subDays(selectedDate, 1));
 
   return (
-    <section data-study={study} id="moondial" className="calendar-hero relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-4 md:gap-8 overflow-hidden">
+    <section data-floating={floating && isMobile || undefined} data-study={study} id="moondial" className="calendar-hero relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-4 md:gap-8 overflow-hidden">
       <Background />
       {import.meta.env.DEV && variant && study && (
         <div className="study-switch" role="group" aria-label="Compare headers">
@@ -161,8 +161,10 @@ export const MoonDial = () => {
         {`Current selected moon phase: ${activeMoon.name || activeMoon.englishName}. Night of ${format(selectedDate, "d MMMM yyyy")}.`}
       </div>
       
-      <div className="z-30 flex w-full scale-95 flex-col items-center gap-3 md:scale-100">
+      <div className="calendar-stack z-30 flex w-full scale-95 flex-col items-center gap-3 md:scale-100">
         <MoonHeader
+          floating={floating && isMobile}
+          menuSlot={menuSlot}
           study={study}
           browsing={!!browsedDate || searchParams.has("moon")}
           selectedDate={selectedDate}
@@ -170,13 +172,14 @@ export const MoonDial = () => {
           onTonight={goToTonight}
           isSouthernHemisphere={isSouthernHemisphere}
           setIsSouthernHemisphere={setIsSouthernHemisphere}
-        />
-        <MajorPhaseShortcuts
-          phases={monthPhases}
-          selectedDate={selectedDate}
-          isSouthernHemisphere={isSouthernHemisphere}
-          onSelectDate={setSelectedDate}
-        />
+        >
+          <MajorPhaseShortcuts
+            phases={monthPhases}
+            selectedDate={selectedDate}
+            isSouthernHemisphere={isSouthernHemisphere}
+            onSelectDate={setSelectedDate}
+          />
+        </MoonHeader>
       </div>
 
       {/* Main Content Area */}
