@@ -10,7 +10,7 @@ function initialPlace(): { place: Place | null; remembered: boolean } {
     if (validPlace(saved)) return { place: saved, remembered: true };
   } catch { /* Storage is optional. */ }
   // A visible regional reference, never a claim to know the user's position.
-  return { place: places.find(p => p.zone === deviceZone) ?? null, remembered: false };
+  return { place: places.find(p => p.zone === deviceZone && Math.abs(p.lat) < 90) ?? null, remembered: false };
 }
 
 export function useObserver() {

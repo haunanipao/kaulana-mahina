@@ -18,7 +18,7 @@ export function MoonHeart({
 }: MoonHeartProps) {
   const illumination = Math.round(appearance.illuminatedFraction * 100);
   return (
-    <div className="absolute z-5 flex flex-col items-center justify-center text-center w-[360px] h-[360px] sm:w-[380px] sm:h-[380px] md:w-[450px] md:h-[450px] p-6 md:p-10 rounded-full border moon-heart-surface pointer-events-none">
+    <div className="absolute z-5 flex flex-col items-center justify-center text-center p-6 rounded-full border moon-heart-surface pointer-events-none">
       <div className="relative flex-1 w-full flex items-center justify-center pt-[10px]">
         <MoonTransition
           identity={activeMoon.id + "-" + isSouthernHemisphere}

@@ -93,7 +93,6 @@
   [data-study=b] .orientation{grid-column:3;grid-row:1;justify-self:end}
 }
 @media(max-height:900px){
-  #moondial[data-study] .moon-heart-surface{scale:.8}
   #moondial[data-study] [data-moon-id]>svg{width:39px}
 }
 @media(max-width:930px){

@@ -52,6 +52,16 @@ export const placeGroups: { label: string; options: Preset[] }[] = [
       { name: 'London', lat: 51.51, lon: -0.13, zone: 'Europe/London', country: 'United Kingdom' },
     ],
   },
+  {
+    label: 'Polar Regions',
+    options: [
+      { name: 'Alert', lat: 82.5, lon: -62.35, zone: 'America/Iqaluit', country: 'Canada' },
+      { name: 'Longyearbyen', lat: 78.22, lon: 15.65, zone: 'Arctic/Longyearbyen', country: 'Svalbard' },
+      { name: 'McMurdo Station', lat: -77.85, lon: 166.67, zone: 'Antarctica/McMurdo', country: 'Antarctica' },
+      { name: 'North Pole', lat: 90, lon: 0, zone: 'UTC', country: 'UTC' },
+      { name: 'South Pole', lat: -90, lon: 0, zone: 'UTC', country: 'UTC' },
+    ],
+  },
 ];
 
 // Keep reference cities first in each time zone, independent of display order.
@@ -78,28 +88,49 @@ export function validPlace(place: Place | null): place is Place {
 
 // The date picker carries civil calendar fields. Resolve both midnights
 // separately because the local day can be shorter or longer than 24 hours.
-export function crossings(date: Date, place: Place) {
+function horizon(date: Date, place: Place) {
   const observer = new Observer(place.lat, place.lon, 0);
   const midnight = startOfDay(date);
   const from = fromZonedTime(midnight, place.zone);
   const until = fromZonedTime(addDays(midnight, 1), place.zone);
-  function crossing(body: Body, direction: 1 | -1) {
-    const event = SearchRiseSet(body, observer, direction, from, 2)?.date;
-    return event && event >= from && event < until ? event : null;
+  function search(body: Body, direction: 1 | -1) {
+    return SearchRiseSet(body, observer, direction, from, body === Body.Sun ? 370 : 40)?.date;
   }
-  return {
-    moonrise: crossing(Body.Moon, 1),
-    moonset: crossing(Body.Moon, -1),
-    sunset: crossing(Body.Sun, -1),
-  };
+  const today = (event?: Date) => event && event >= from && event < until ? event : null;
+  const rise = search(Body.Moon, 1);
+  const set = search(Body.Moon, -1);
+  const dusk = search(Body.Sun, -1);
+  // With no crossings today, the direction of the next crossing tells us
+  // which side of the apparent horizon the body occupies all day.
+  const dawn = today(dusk) ? undefined : search(Body.Sun, 1);
+  return { today, rise, set, dusk, dawn, validDay: until > from };
 }
 
+export function crossings(date: Date, place: Place) {
+  const { today, rise, set, dusk } = horizon(date, place);
+  return { moonrise: today(rise), moonset: today(set), sunset: today(dusk) };
+}
 
 export function observe(date: Date, place: Place) {
-  const { moonrise, moonset, sunset } = crossings(date, place);
+  const { today, rise, set, dusk, dawn, validDay } = horizon(date, place);
   const clock = new Intl.DateTimeFormat('en-GB', {
     timeZone: place.zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
   });
-  const time = (instant: Date | null) => instant && clock.format(instant);
-  return { moonrise: time(moonrise), moonset: time(moonset), sunset: time(sunset) };
+  const calendar = new Intl.DateTimeFormat('en-GB', {
+    timeZone: place.zone, day: 'numeric', month: 'short', year: 'numeric',
+  });
+  const time = (event?: Date) => event && today(event) ? clock.format(event) : null;
+  function upcoming(event?: Date) {
+    if (!validDay || !event || today(event)) return null;
+    return { day: calendar.format(event), time: clock.format(event) };
+  }
+  const moon = validDay && rise && set && !today(rise) && !today(set)
+    ? (rise < set ? 'below' : 'above') : null;
+  const sun = validDay && dawn && dusk && !today(dawn) && !today(dusk)
+    ? (dawn < dusk ? 'Polar night' : 'Midnight sun') : null;
+  return {
+    moonrise: time(rise), moonset: time(set), sunset: time(dusk),
+    moon, sun, nextRise: upcoming(rise), nextSet: upcoming(set),
+    nextSun: sun === 'Polar night' ? upcoming(dawn) : upcoming(dusk),
+  };
 }

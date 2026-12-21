@@ -19,6 +19,12 @@ export function MoonObservations({
 }: MoonObservationsProps) {
   const [copied, setCopied] = useState(false);
 
+  const rise = ["Moonrise", times?.moonrise, times?.nextRise] as const;
+  const set = ["Moonset", times?.moonset, times?.nextSet] as const;
+  // When the Moon stays up all day, its next crossing is a set.
+  const moonEvents = times?.moon === "above" || (times?.moonset && times.nextRise)
+    ? [set, rise] : [rise, set];
+
   const handleShare = async () => {
     const url = new URL(window.location.href);
     url.hash = "";
@@ -55,21 +61,32 @@ export function MoonObservations({
       <div className="flex flex-col items-center pointer-events-auto w-full">
         <div className="mt-[20px] observation-summary flex flex-col items-center pt-[20px] gap-[20px] w-full">
           <ObservationPlace place={place} remembered={remembered} onChoose={onChoose} />
-          {times && (
+          {times && <>
+            {times.moon && <p className="font-body text-sm text-center">
+              Moon {times.moon} the horizon all day
+            </p>}
             <dl className="moon-times">
-              {[["Moonrise", times.moonrise], ["Moonset", times.moonset]].map(([label, time]) => (
+              {moonEvents.map(([label, time, next]) => (
                 <div key={label}>
-                  <dt>{label}</dt>
-                  <motion.dd key={time ?? "none"} initial={{ opacity: 0.5 }} animate={{ opacity: 1 }}>
-                    {time ? formatTime(time, timeFormat) : "None today"}
+                  <dt>{next ? "Next " + label.toLowerCase() : label}</dt>
+                  <motion.dd key={time ?? next?.day} initial={{ opacity: 0.5 }} animate={{ opacity: 1 }}>
+                    {time ? formatTime(time, timeFormat) : next ? <>
+                      {formatTime(next.time, timeFormat)}
+                      <span className="block font-body text-xs">{next.day}</span>
+                    </> : "Unavailable"}
                   </motion.dd>
                 </div>
               ))}
             </dl>
-          )}
-          {times && <span className="font-body text-xs text-white/75">
-            {times.sunset ? "Sunset · " + formatTime(times.sunset, timeFormat) : "No sunset today"}
-          </span>}
+            <span className="font-body text-xs text-center">
+              {times.sunset ? "Sunset · " + formatTime(times.sunset, timeFormat) : <>
+                <strong className="block text-sm">{times.sun ?? "No sunset on this date"}</strong>
+                {times.nextSun && <>
+                  Next {times.sun === "Polar night" ? "sunrise" : "sunset"} · {times.nextSun.day} · {formatTime(times.nextSun.time, timeFormat)}
+                </>}
+              </>}
+            </span>
+          </>}
 
           <div className="flex justify-center w-full -mt-[10px] pt-[5px] pb-[20px]">
             <button
