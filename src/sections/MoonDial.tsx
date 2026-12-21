@@ -14,10 +14,12 @@ import { Background } from "../components/Background";
 import { MoonHeader } from "../components/MoonHeader";
 import { MoonLei } from "../components/MoonLei";
 import { MajorPhaseShortcuts } from "../components/MajorPhaseShortcuts";
+import { MoonObservations } from "../components/MoonObservations";
+import { NightDetails } from "../components/NightDetails";
 import { MoonHeart } from "../components/MoonHeart";
 // import { MoonInfoCards } from "../components/MoonInfoCards";
 import { useMoonObservations } from "../hooks/useMoonObservations";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { addDays, format, isSameDay, subDays } from "date-fns";
 import { useSearchParams } from "react-router";
 
@@ -26,7 +28,7 @@ const getLiveDates = () => {
   return { now, night: getCurrentNightDate(now) };
 };
 
-export const MoonDial = () => {
+export const MoonDial = ({floating, menuSlot}: {floating: boolean; menuSlot: HTMLDivElement | null}) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const dateParam = searchParams.get("date");
   const browsedDate = useMemo(() => parseCalendarDate(dateParam), [dateParam]);
@@ -94,7 +96,7 @@ export const MoonDial = () => {
 
   const isMobile = windowWidth < 768;
   const variant = import.meta.env.DEV && !isMobile ? searchParams.get("header") : null;
-  const study = variant === "a" || variant === "b" || variant === "c" ? variant : undefined;
+  const study = isMobile ? undefined : variant === "a" || variant === "b" ? variant : "c";
 
    // RESPONSIVE RADIUS
   useEffect(() => {
@@ -107,9 +109,14 @@ export const MoonDial = () => {
   }, []);
 
   // Reserve space for the controls and Papa without compressing the lei into the heart.
+  const headerHeight = {
+    a: 214,
+    b: windowWidth >= 1100 ? 144 : 214,
+    c: windowHeight <= 900 ? 227 : 279,
+  };
   const dynamicRadius = study
-    ? Math.min(360, windowWidth / 2 - 54, Math.max(216, (windowHeight * .90 - (study === "b" && windowWidth >= 1100 ? 136 : 206)) / 2.2))
-    : Math.min(360, windowWidth / 2 - 48, Math.max(280, (windowHeight - 375) / 2.2));
+    ? Math.min(360, windowWidth / 2 - 54, Math.max(209, (windowHeight * .9 - headerHeight[study]) / 2.2))
+    : 0; // Mobile uses Orbit instead of a lei.
   const activeMoon = MOON_DATA.find((moon) => moon.id === index) || MOON_DATA[0];
   // Animate the short arc across the night 30 to 1 boundary.
   const angle = (activeMoon.id - 15) * 12;
@@ -141,9 +148,10 @@ export const MoonDial = () => {
   const prevDay = () => setSelectedDate(subDays(selectedDate, 1));
 
   return (
-    <section data-study={study} id="moondial" className="calendar-hero relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-4 md:gap-8 overflow-hidden">
+    <>
+    <section data-floating={floating && isMobile || undefined} data-study={study} id="moondial" className="calendar-hero relative flex flex-col items-center w-full min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-4 md:gap-8 overflow-hidden">
       <Background />
-      {study && (
+      {import.meta.env.DEV && variant && study && (
         <div className="study-switch" role="group" aria-label="Compare headers">
           {(["a", "b", "c"] as const).map(id => (
             <button key={id} aria-pressed={study === id} onClick={() => {
@@ -161,8 +169,10 @@ export const MoonDial = () => {
         {`Current selected moon phase: ${activeMoon.name || activeMoon.englishName}. Night of ${format(selectedDate, "d MMMM yyyy")}.`}
       </div>
       
-      <div className="z-30 flex w-full scale-95 flex-col items-center gap-3 md:scale-100">
+      <div className="calendar-stack z-30 flex w-full scale-95 flex-col items-center gap-3 md:scale-100">
         <MoonHeader
+          floating={floating && isMobile}
+          menuSlot={menuSlot}
           study={study}
           browsing={!!browsedDate || searchParams.has("moon")}
           selectedDate={selectedDate}
@@ -170,13 +180,14 @@ export const MoonDial = () => {
           onTonight={goToTonight}
           isSouthernHemisphere={isSouthernHemisphere}
           setIsSouthernHemisphere={setIsSouthernHemisphere}
-        />
-        <MajorPhaseShortcuts
-          phases={monthPhases}
-          selectedDate={selectedDate}
-          isSouthernHemisphere={isSouthernHemisphere}
-          onSelectDate={setSelectedDate}
-        />
+        >
+          <MajorPhaseShortcuts
+            phases={monthPhases}
+            selectedDate={selectedDate}
+            isSouthernHemisphere={isSouthernHemisphere}
+            onSelectDate={setSelectedDate}
+          />
+        </MoonHeader>
       </div>
 
       {/* Main Content Area */}
@@ -208,7 +219,7 @@ export const MoonDial = () => {
                 onClick={prevDay}
                 className="orbit-step absolute left-0 z-40 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-95"
               >
-                <ChevronLeft size={32} aria-hidden="true" />
+                <ArrowLeft size={36} strokeWidth={1.4} aria-hidden="true" />
               </button>
               <button 
                 type="button"
@@ -216,7 +227,7 @@ export const MoonDial = () => {
                 onClick={nextDay}
                 className="orbit-step absolute right-0 z-40 rounded-full text-[var(--color-accent-soft)] transition-colors hover:bg-white/10 active:scale-95"
               >
-                <ChevronRight size={32} aria-hidden="true" />
+                <ArrowRight size={36} strokeWidth={1.4} aria-hidden="true" />
               </button>
             </>
           )}
@@ -232,31 +243,31 @@ export const MoonDial = () => {
             />
           )}
 
-          <MoonHeart 
-            activeMoon={activeMoon}
-            appearance={appearance}
-            dateParam={formattedDate}
-            isSouthernHemisphere={isSouthernHemisphere}
-            location={location}
-            moonriseTime={moonriseTime}
-            moonsetTime={moonsetTime}
-            showObservationTimes={browsedDate === null || hasObservationData}
-            observationsLoading={observationsLoading}
-            observationsFailed={observationsFailed}
-            onRequestObservations={requestObservations}
-          />
-          
-          {/* BACKGROUND GLOW */}
-          {/* <div className="absolute inset-[-50%] z-0 rounded-full bg-[radial-gradient(circle,var(--color-accent-soft)_0%,transparent_70%)] opacity-10 blur-[120px] pointer-events-none" /> */}
+          <MoonHeart activeMoon={activeMoon} appearance={appearance} isSouthernHemisphere={isSouthernHemisphere}>
+            <MoonObservations
+              activeMoon={activeMoon}
+              dateParam={formattedDate}
+              location={location}
+              moonriseTime={moonriseTime}
+              moonsetTime={moonsetTime}
+              showObservationTimes={browsedDate === null || hasObservationData}
+              observationsLoading={observationsLoading}
+              observationsFailed={observationsFailed}
+              onRequestObservations={requestObservations}
+            />
+          </MoonHeart>
         </motion.div>
       </div>
-
-      {/* Moʻolelo stories are paused while we work on the coloured sky. */}
-      {/* <div className="flex w-full justify-center mt-10 md:mt-20">
-        <MoonInfoCards moon={activeMoon} onNavigate={handleMoonClick} />
-      </div> */}
+      <p className="sky-verse">
+        Observe above
+        <span lang="haw">Kilo i luna</span>
+      </p>
+      <p className="papa-verse">
+        <span lang="haw">ʻIke i lalo</span>
+        Discover below
+      </p>
     </section>
+    <NightDetails activeMoon={activeMoon} appearance={appearance} isSouthernHemisphere={isSouthernHemisphere} />
+    </>
   );
 };
-
-if (import.meta.env.DEV) void import("../dev/header-study.css");

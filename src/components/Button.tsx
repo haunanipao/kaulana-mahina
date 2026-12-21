@@ -5,13 +5,13 @@
 - Ref forwarding for compatibility with Radix UI / Dialog Trigger
 */
 import React, { forwardRef } from "react";
-import { Calendar, ArrowUpRight, Moon, Target, ChevronLeft, ChevronRight } from "lucide-react";
+import { Calendar, ArrowUpRight, Moon, Undo2, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   label: string; // The text to display on the button
   href?: string; // Link URL (if provided, renders an anchor tag instead of onClick button)
   variant?: 'primary' | 'secondary' | 'ghost'; 
-  icon?: 'calendar' | 'arrow' | 'moon' | 'chevronleft' | 'chevronright' | 'target'; 
+  icon?: 'calendar' | 'arrow' | 'moon' | 'chevronleft' | 'chevronright' | 'undo';
   iconClassName?: string;
   size?: 'sm' | 'md' | 'lg'; // Added size prop for button dimensions
   isCircle?: boolean; // For circle buttons
@@ -23,7 +23,7 @@ const icons = {
   chevronleft: ChevronLeft,
   chevronright: ChevronRight,
   moon: Moon,
-  target: Target,
+  undo: Undo2,
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(({

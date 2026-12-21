@@ -10,7 +10,7 @@ import { Button } from "./Button";
 
 const navLabel = ["about", "contact"];
 
-export const Navigation = () => {
+export const Navigation = ({menuSlot}: {menuSlot?: (el: HTMLDivElement | null) => void}) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -127,6 +127,7 @@ export const Navigation = () => {
             exit={{ opacity: 0, y: -20 }}
             className="md:hidden absolute top-full left-0 right-0 py-4 px-6 space-y-3 nav-glass border-t border-white/5 shadow-2xl"
           >
+            {menuSlot && <div ref={menuSlot} className="mobile-orientation" />}
             {navLabel.map((item) => (
               <button
                 key={item}

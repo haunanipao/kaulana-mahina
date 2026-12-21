@@ -1,7 +1,7 @@
 // App.tsx 
 // This calls the whole thing together for the user.
 
-import { lazy, Suspense, type CSSProperties } from 'react';
+import { useState, lazy, Suspense, type CSSProperties } from 'react';
 import { Navigation } from './components/Navigation';
 import { MoonDial } from './sections/MoonDial'; 
 import { About } from './sections/About';
@@ -27,13 +27,15 @@ export default function App() {
 
 function CalendarPage({ skyStyle }: { skyStyle?: CSSProperties }) {
 
+  const [menuSlot, setMenuSlot] = useState<HTMLDivElement | null>(null);
+  const floating = !import.meta.env.DEV || new URLSearchParams(location.search).get("mobile") !== "current";
   return (
     <TooltipProvider delayDuration={200}>
       <div className="calendar-page min-h-screen overflow-x-hidden" style={skyStyle}>
-        <Navigation />
+        <Navigation menuSlot={floating ? setMenuSlot : undefined} />
         <main>
 
-          <MoonDial />
+          <MoonDial floating={floating} menuSlot={menuSlot} />
           <div className="calendar-page-body">
             <About />
             {/* <Sources /> */}
