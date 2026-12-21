@@ -25,13 +25,15 @@ export function MajorPhaseShortcuts({
 
   return (
     <div role="group" aria-label="Major phases this month" className="phase-shortcuts flex w-full flex-wrap justify-center gap-2 sm:gap-3">
-      {phases.map(({ name, shortName, date, appearance }) => {
+      {phases.map(({ name, shortName, date, appearance, source }) => {
+        const reference = date.toISOString().slice(0, 16).replace('T', ' ') + ' UT · ' + source;
         const active = isSameDay(selectedDate, date);
         return (
           <button
             key={date.toISOString()}
             type="button"
-            aria-label={`${name}, ${shortcutAccessibleDateFormat.format(date)}`}
+            title={reference}
+            aria-label={`${name}, ${shortcutAccessibleDateFormat.format(date)}, ${reference}`}
             aria-current={active ? "date" : undefined}
             onClick={() => onSelectDate(date)}
             className={`flex min-w-[3.25rem] flex-col items-center gap-1 rounded-xl border px-2 py-2
