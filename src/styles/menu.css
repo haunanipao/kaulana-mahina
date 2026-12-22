@@ -224,11 +224,8 @@
   letter-spacing: 1px;
   margin-right: auto;
 }
-.calendar-menu button,
-.calendar-menu summary {
-  cursor: pointer;
-}
 .calendar-menu button {
+  cursor: pointer;
   color: var(--pink);
   min-height: 44px;
   min-width: 44px;
@@ -380,120 +377,16 @@
 .menu-rule:after {
   transform: rotate(180deg);
 }
-.menu-scroll :is(summary, a) {
+.menu-scroll a {
   display: flex;
   align-items: center;
-  min-height: 44px;
-  font-size: 13px;
-}
-.menu-scroll summary::-webkit-details-marker {
-  display: none;
-}
-.menu-scroll summary:after {
-  content: "";
-  border: solid var(--pink);
-  border-width: 1px 1px 0 0;
-  width: 7px;
-  height: 7px;
-  transform: rotate(45deg);
-  margin-left: auto;
-  margin-right: 5px;
-}
-.menu-scroll details[open] > summary:after {
-  transform: rotate(135deg);
-}
-.menu-scroll a {
   min-height: 49px;
+  font-size: 13px;
 }
 .menu-scroll a + a {
   border-top: 1px solid var(--edge);
 }
-.menu-scroll :is(a, summary):hover,
+.menu-scroll a:hover,
 .menu-scroll [aria-current] {
   color: var(--pink);
-}
-.orbit-preview {
-  display: flex;
-  gap: 17px;
-  align-items: center;
-  padding: 14px 16px;
-  border-radius: 17px;
-  border: 2px solid #ffdc953b;
-  background: var(--sky);
-  color: var(--text);
-  min-height: 90px;
-}
-.orbit-preview > div:last-child {
-  flex: 1;
-  min-width: 0;
-}
-.orbit-preview strong {
-  display: block;
-  font:
-    24px "Montserrat Alternates",
-    sans-serif;
-  margin: 3px 0;
-}
-.orbit-preview small {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 12px;
-  overflow: hidden;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-}
-.orbit-preview small span {
-  white-space: nowrap;
-  position: relative;
-}
-.orbit-preview small span + span:before {
-  content: "·";
-  position: absolute;
-  left: -8px;
-}
-.moon-meaning {
-  display: block;
-  font-size: 13px;
-  line-height: 1.45;
-}
-@container (max-width:390px) {
-  .orbit-preview {
-    gap: 12px;
-    padding: 14px 10px;
-  }
-  .orbit-preview small {
-    font-size: clamp(9px, 2.6cqw, 10px);
-    letter-spacing: 0.02em;
-  }
-  .orbit-preview strong {
-    font-size: 21px;
-  }
-}
-.mini-orbit > div {
-  height: 100%;
-}
-.mini-orbit {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  padding: 5px;
-  border: 1px solid var(--marker);
-  position: relative;
-  flex: none;
-}
-.mini-orbit:after {
-  content: "";
-  position: absolute;
-  inset: -3px calc(50% - 3px) auto;
-  width: 6px;
-  height: 6px;
-  background: var(--marker);
-  box-shadow: 0 0 10px var(--marker);
-  border-radius: 50%;
-  transform-origin: center 34px;
-  transform: rotate(var(--turn));
-}
-.mini-orbit svg {
-  width: 100%;
-  height: 100%;
 }

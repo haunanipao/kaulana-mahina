@@ -1,72 +1,30 @@
 import type { TimeFormat } from "../utils/timeUtils";
 import { usePreference } from "../hooks/usePreference";
-import { useRef, type CSSProperties } from "react";
+import { useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, Info, Moon, X } from "lucide-react";
-import { format } from "date-fns";
 import { StarField } from "./Background";
 import { Matariki } from "./Matariki";
-import { MoonArtwork } from "./MoonArtwork";
-import { MoonTransition } from "./MoonTransition";
-import { moonDescription, type Moon as LunarNight } from "../data/moons";
 import { palettes, paletteIds, type Palette } from "../data/palettes";
-import type { getCalendarMoonAppearance } from "../utils/lunarMath";
 import guide from "../data/getting-started.json";
 
 export type PaletteControls = {
   palette: Palette;
   onPalette: (value: Palette) => void;
 };
-type Preview = {
-  angle: number;
-  date: Date;
-  moon: LunarNight;
-  appearance: ReturnType<typeof getCalendarMoonAppearance>;
+export type MenuProps = PaletteControls & {
   south: boolean;
+  mobile: boolean;
+  timeFormat: TimeFormat;
+  onTimeFormat: (value: TimeFormat) => void;
+  onHemisphere: (south: boolean) => void;
 };
-export type MenuProps = PaletteControls &
-  Preview & {
-    mobile: boolean;
-    timeFormat: TimeFormat;
-    onTimeFormat: (value: TimeFormat) => void;
-    onHemisphere: (south: boolean) => void;
-  };
 export const sections = [
   ["moondial", "Moon Calendar"],
   ["about", "About"],
   ["inspiration", "Inspiration"],
   ["contact", "Contact"],
 ] as const;
-
-function OrbitPreview({ angle, date, moon, appearance, south }: Preview) {
-  return (
-    <div className="orbit-preview">
-      <div
-        className="mini-orbit"
-        style={{ "--turn": angle + "deg" } as CSSProperties}
-      >
-        <MoonTransition identity={String(south)}>
-          <MoonArtwork
-            night={moon.id}
-            appearance={appearance}
-            alt=""
-            className={south ? "rotate-180" : ""}
-          />
-        </MoonTransition>
-      </div>
-      <div>
-        <small>
-          <span>
-            {format(date, "d MMM yyyy")} · Night {moon.id}
-          </span>
-          <span>{Math.round(appearance.illuminatedFraction * 100)}%</span>
-        </small>
-        <strong lang="haw">{moon.name}</strong>
-        <span className="moon-meaning">{moonDescription(moon)}</span>
-      </div>
-    </div>
-  );
-}
 
 function GettingStarted({
   mobile,
@@ -195,18 +153,6 @@ export function CalendarMenu({
             </button>
           ))}
         </div>
-        <div className="menu-rule" aria-hidden>
-          ✦
-        </div>
-        <h2>Take the moon with you</h2>
-        <OrbitPreview {...controls} />
-        <details>
-          <summary>Widgets &amp; calendar</summary>
-          <p>
-            Preview only. Website and iPhone widgets and calendar integration
-            are planned.
-          </p>
-        </details>
         <div className="menu-rule" aria-hidden>
           ✦
         </div>

@@ -145,10 +145,6 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
       onHemisphere={setHemisphere}
       timeFormat={timeFormat}
       onTimeFormat={setTimeFormat}
-      date={selectedDate}
-      moon={activeMoon}
-      angle={angle}
-      appearance={appearance}
     />
     <section data-floating={floating && isMobile || undefined} data-study={study} id="moondial" data-hemisphere={isSouthernHemisphere ? "south" : "north"} className="calendar-hero relative flex flex-col items-center min-h-screen pt-28 md:pt-32 pb-16 px-5 md:px-10 gap-4 md:gap-8 overflow-hidden">
       <Background />
