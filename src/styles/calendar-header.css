@@ -1,7 +1,6 @@
 #moondial[data-study] {
   padding: 88px 24px 10svh;
   gap: 16px;
-  --cream: #ffe1ac;
 }
 [data-study] .calendar-top { padding:0; }
 [data-study] .calendar-controls {
@@ -19,8 +18,8 @@
 }
 [data-study] .calendar-date {gap:6px;min-height:52px}
 [data-study] .calendar-date > button {
-  border:1px solid #ffda9988;
-  color:var(--cream);
+  border:1px solid color-mix(in srgb, var(--champagne) 53%, transparent);
+  color:var(--champagne);
   width:44px;height:44px;
   flex:none;display:grid;place-items:center;
 }
@@ -56,10 +55,10 @@
   height: 28px;
   display: grid;
   place-items: center;
-  color: #ffda99;
+  color: var(--champagne);
 }
 [data-study] .tonight {
-  font-size:10px; width:auto;color:var(--cream); padding:0 10px; height:44px;
+  font-size:10px; width:auto;color:var(--champagne); padding:0 10px; height:44px;
 }
 [data-study] .phase-shortcuts {gap:16px}
 [data-study] .phase-shortcuts > button {
@@ -140,7 +139,7 @@
   padding: 0 12px;
   border: none;
   background: transparent;
-  color: #ffda99;
+  color: var(--champagne);
   font-size: 10px;
   letter-spacing: .15em;
 }

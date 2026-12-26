@@ -103,7 +103,7 @@ const ProximityMoon = ({
           }`}
       >
         {isActive && (
-          <div className="absolute inset-[-5px] rounded-full border border-[#ffda99] shadow-[0_0_10px_#ffda9938]" />
+          <div className="absolute inset-[-5px] rounded-full border lei-selection" />
         )}
 
         <MoonArtwork

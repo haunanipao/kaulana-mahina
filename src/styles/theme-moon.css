@@ -3,7 +3,17 @@
 
 :root {
   --moon-bg: #050505;
-  --moon-gold: #f5da0b;
+  /* Champagne accents, shared by the calendar and the menu portal. */
+  --champagne: #ffda99;
+  --champagne-ink: #734915;
+  --champagne-glow: #ffbf66;
+  --champagne-light: #fff9e9;
+  --star-ivory: #fff1da;
+  --star-champagne: #ffd494;
+  --champagne-edge: #ffcf96;
+  --champagne-crest: #fff4d2;
+  --champagne-contour: #ffd199bf;
+  --champagne-reflection: #ffb37899;
   --moon-silver: #a1a1aa;
   --moon-accent: #3f3f46;
   

@@ -53,20 +53,26 @@
   height: 100%;
 }
 .sky-papa { height: clamp(64px, 10svh, 112px); }
+.lei-selection {
+  border-color: var(--sky-accent, var(--champagne));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--champagne) 22%, transparent);
+}
 .sky-glint {
   position: absolute;
   width: 2px;
   height: 2px;
-  background: #fff0ce;
+  background: var(--champagne-light);
   border-radius: 50%;
   opacity: .55;
-  box-shadow: 0 0 5px #ffdaa2;
+  box-shadow: 0 0 3px 1px color-mix(in srgb, var(--champagne-light), var(--champagne)),
+    0 0 8px 2px color-mix(in srgb, var(--champagne-glow) 63%, transparent),
+    0 0 16px 4px color-mix(in srgb, var(--champagne-glow) 18%, transparent);
 }
 .sky-glint::before, .sky-glint::after {
   content: "";
   position: absolute;
-  inset: -3px .5px;
-  background: linear-gradient(transparent, #fff4e0, transparent);
+  inset: -5px .4px;
+  background: linear-gradient(transparent, var(--champagne-glow) 25%, var(--champagne-light) 50%, var(--champagne-glow) 75%, transparent);
 }
 .sky-glint::after { transform: rotate(90deg); }
 @media (prefers-reduced-motion: no-preference) {
