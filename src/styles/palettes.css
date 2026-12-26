@@ -2,6 +2,10 @@
 
 /* Deep Night */
 [data-sky="deep-night"] {
+  --papa-aura: #823bd4a8;
+  --papa-glow: #d196ffad;
+  --papa-light: #ffbcbaad;
+  --papa-reflection: #8b4bae88;
   --top: #0c071f;
   --glow: #43204f;
   --horizon: #8c4f8e;
@@ -15,6 +19,10 @@
 
 /* Dusk Afterglow */
 [data-sky="dusk-afterglow"] {
+  --papa-aura: #c442728c;
+  --papa-glow: #ff917ea3;
+  --papa-light: #ffda9eca;
+  --papa-reflection: #ae455b88;
   --top: #261b42;
   --glow: #702453;
   --horizon: #b55061;
@@ -28,6 +36,10 @@
 
 /* Blue Hour */
 [data-sky="blue-hour"] {
+  --papa-aura: #4049be91;
+  --papa-glow: #829fffc0;
+  --papa-light: #fff1bef0;
+  --papa-reflection: #4665b288;
   --top: #071d35;
   --glow: #124b70;
   --horizon: #4964b3;
@@ -41,6 +53,10 @@
 
 /* Midnight */
 [data-sky="midnight"] {
+  --papa-aura: #55497680;
+  --papa-glow: #b2a6e18c;
+  --papa-light: #fff2ead0;
+  --papa-reflection: #8874ae62;
   --top: #08090e;
   --glow: #292733;
   --horizon: #22344e;
@@ -54,6 +70,10 @@
 
 /* Morning Haze */
 [data-sky="morning-haze"] {
+  --papa-aura: #99667655;
+  --papa-glow: #ac758488;
+  --papa-light: #fff2dca0;
+  --papa-reflection: #bf817562;
   --marker: #805026;
   --top: #bfd6ec;
   --glow: #f9efe1;
