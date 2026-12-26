@@ -39,12 +39,12 @@
     width: var(--target);
     height: var(--target);
     padding: 0;
-    color: #ffda99;
-    border: 4px solid #ffda994d;
+    color: var(--champagne);
+    border: 4px solid color-mix(in srgb, var(--champagne) 30%, transparent);
   }
   .mobile-orbit .orbit-step:is(:hover, :focus-visible, :active) {
-    border-color: #ffda99aa;
-    background: #ffda9922;
+    border-color: color-mix(in srgb, var(--champagne) 67%, transparent);
+    background: color-mix(in srgb, var(--champagne) 13%, transparent);
     box-shadow: 0 0 20px #d4509699;
   }
   .orbit-marker {
@@ -53,7 +53,7 @@
     pointer-events: none;
     width: var(--ring);
     height: var(--ring);
-    border: 1px solid #ffda99aa;
+    border: 1px solid color-mix(in srgb, var(--champagne) 67%, transparent);
     border-radius: 50%;
     box-shadow: 0 0 42px #d4509655, inset 0 0 26px #c1138e44;
   }
@@ -64,8 +64,8 @@
     left: calc(50% - 5px);
     width: 10px;
     height: 10px;
-    background: #ffda99;
-    box-shadow: 0 0 12px #ffbf65;
+    background: var(--champagne);
+    box-shadow: 0 0 12px var(--champagne-glow);
     border-radius: 50%;
   }
   @media (prefers-reduced-motion: no-preference) {

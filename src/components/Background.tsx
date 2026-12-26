@@ -10,7 +10,7 @@ export function StarField() {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const surface = canvas.current!;
-    const observer = new ResizeObserver(() => {
+    const paint = () => {
       const { clientWidth: width, clientHeight: height } = surface;
       const scale = Math.min(window.devicePixelRatio, 2);
       surface.width = width * scale;
@@ -19,14 +19,19 @@ export function StarField() {
       if (!ctx) return;
       ctx.scale(scale, scale);
       const random = starSequence();
-      ctx.fillStyle = "#fff1da";
+      const style = getComputedStyle(surface);
+      const ivory = style.getPropertyValue("--star-ivory").trim();
+      const champagne = style.getPropertyValue("--star-champagne").trim();
       for (let i = 0; i < width * height / 840; i++) {
         ctx.globalAlpha = .18 + random() * .62;
         ctx.beginPath();
-        ctx.arc(random() * width, random() * height, .28 + random() ** 8, 0, 2 * Math.PI);
+        const x = random() * width, y = random() * height, radius = .28 + random() ** 8;
+        ctx.fillStyle = radius >= .55 ? champagne : ivory;
+        ctx.arc(x, y, radius, 0, 2 * Math.PI);
         ctx.fill();
       }
-    });
+    };
+    const observer = new ResizeObserver(paint);
     observer.observe(surface);
     return () => observer.disconnect();
   }, []);
@@ -71,8 +76,8 @@ function Papa() {
     <svg ref={surface} className="sky-papa" style={{ overflow: "visible" }}>
       <defs>
         <clipPath id={id + "earth"}><path d={earth} /></clipPath>
-        {gradient("edge", ["#be7e87", "#ffcf96", "#fff4d2", "#ffcf96", "#be7e87"])}
-        {gradient("lines", ["#bf78ae55", "#ffd199bf", "#f5b2a330", "#ffd199bf", "#bf78ae55"])}
+        {gradient("edge", ["#be7e87", "var(--champagne-edge)", "var(--champagne-crest)", "var(--champagne-edge)", "#be7e87"])}
+        {gradient("lines", ["#bf78ae55", "var(--champagne-contour)", "#f5b2a330", "var(--champagne-contour)", "#bf78ae55"])}
       </defs>
       <g fill="none">
         <path d={arc} stroke="var(--papa-aura, #823bd4a8)" strokeWidth="80" transform="translate(0 10)" filter="blur(39px)" />
@@ -86,7 +91,7 @@ function Papa() {
               stroke={`url(#${id}lines)`} opacity={.76 * (1 - i * .14)} />
           ))}
         </g>
-        <path d={arc} stroke="#ffb37899" strokeWidth="4" filter="blur(3px)" />
+        <path d={arc} stroke="var(--champagne-reflection)" strokeWidth="4" filter="blur(3px)" />
         <path d={arc} stroke={`url(#${id}edge)`} strokeWidth="2" />
       </g>
     </svg>

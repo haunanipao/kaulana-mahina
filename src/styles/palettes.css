@@ -9,7 +9,6 @@
   --top: #0c071f;
   --glow: #43204f;
   --horizon: #8c4f8e;
-  --marker: #ffda8f;
   --text: #fff5e8;
   --action: #d45096;
   --hover: #ffacd8;
@@ -26,7 +25,6 @@
   --top: #261b42;
   --glow: #702453;
   --horizon: #b55061;
-  --marker: #ffda8f;
   --text: #fff5e8;
   --action: #ffadd5;
   --hover: #ffe1ef;
@@ -43,7 +41,6 @@
   --top: #071d35;
   --glow: #124b70;
   --horizon: #4964b3;
-  --marker: #ffda8f;
   --text: #fff5e8;
   --action: #d45096;
   --hover: #ffacd8;
@@ -60,7 +57,6 @@
   --top: #08090e;
   --glow: #292733;
   --horizon: #22344e;
-  --marker: #ffda8f;
   --text: #fff5e8;
   --action: #d45096;
   --hover: #ffacd8;
@@ -74,7 +70,7 @@
   --papa-glow: #ac758488;
   --papa-light: #fff2dca0;
   --papa-reflection: #bf817562;
-  --marker: #805026;
+  --sky-accent: var(--champagne-ink);
   --top: #bfd6ec;
   --glow: #f9efe1;
   --horizon: #d5aa87;
