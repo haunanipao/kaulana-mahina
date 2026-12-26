@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef } from "react";
+import { memo, useEffect, useRef, useState, useId } from "react";
 
 // Repeatable positions keep the sky steady when the selected night changes.
 function starSequence() {
@@ -44,16 +44,51 @@ export function StarField() {
 }
 
 function Papa() {
+  const surface = useRef<SVGSVGElement>(null);
+  const id = useId();
+  const [{ width, height }, setSize] = useState({ width: 1000, height: 100 });
+
+  useEffect(() => {
+    const observer = new ResizeObserver(([{ contentRect }]) => {
+      if (contentRect.width && contentRect.height) setSize(contentRect);
+    });
+    observer.observe(surface.current!);
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the crest between the two lines of verse, even on narrow screens.
+  const crest = height * .11;
+  const rise = Math.min(height * .87, width * .082);
+  const arc = `M0 ${crest + rise} Q${width / 2} ${crest - rise} ${width} ${crest + rise}`;
+  const earth = `${arc} V${height} H0 Z`;
+  const gradient = (name: string, colors: string[]) => (
+    <linearGradient id={id + name}>
+      {colors.map((color, i) => <stop key={i} offset={i / (colors.length - 1)} stopColor={color} />)}
+    </linearGradient>
+  );
+
   return (
-    <svg className="sky-papa" viewBox="0 0 1000 100" preserveAspectRatio="none">
-      <path fill="var(--sky-bottom)" d="M0 82 Q500 -60 1000 82 V100 H0Z" />
-      {Array.from({ length: 12 }, (_, i) => (
-        <path key={i} fill="none" stroke="var(--sky-rim)" strokeOpacity={.52 - i * .04}
-          vectorEffect="non-scaling-stroke" strokeWidth=".8"
-          d={`M0 ${86 + i * 2} Q${500 + 36 * Math.sin(i / 2)} ${-57 + i * 9} 1000 ${86 + i * 3}`} />
-      ))}
-      <path fill="none" stroke="#ffda99" strokeWidth="1" vectorEffect="non-scaling-stroke"
-        d="M0 82 Q500 -60 1000 82" />
+    <svg ref={surface} className="sky-papa" style={{ overflow: "visible" }}>
+      <defs>
+        <clipPath id={id + "earth"}><path d={earth} /></clipPath>
+        {gradient("edge", ["#be7e87", "#ffcf96", "#fff4d2", "#ffcf96", "#be7e87"])}
+        {gradient("lines", ["#bf78ae55", "#ffd199bf", "#f5b2a330", "#ffd199bf", "#bf78ae55"])}
+      </defs>
+      <g fill="none">
+        <path d={arc} stroke="var(--papa-aura, #823bd4a8)" strokeWidth="80" transform="translate(0 10)" filter="blur(39px)" />
+        <path d={arc} stroke="var(--papa-glow, #d196ffad)" strokeWidth="30" transform="translate(0 3)" filter="blur(16px)" />
+        <path d={arc} stroke="var(--papa-light, #ffbcbaad)" strokeWidth="11" transform="translate(0 1)" filter="blur(6px)" />
+        <path d={earth} fill="var(--sky-bottom)" />
+        <g clipPath={`url(#${id}earth)`}>
+          <path d={arc} stroke="var(--papa-reflection, #8b4bae88)" strokeWidth="24" filter="blur(12px)" />
+          {[6, 14, 24, 37, 53, 72].map((offset, i) => (
+            <path key={offset} d={arc} transform={`translate(0 ${offset * Math.min(1, height / 90)})`}
+              stroke={`url(#${id}lines)`} opacity={.76 * (1 - i * .14)} />
+          ))}
+        </g>
+        <path d={arc} stroke="#ffb37899" strokeWidth="4" filter="blur(3px)" />
+        <path d={arc} stroke={`url(#${id}edge)`} strokeWidth="2" />
+      </g>
     </svg>
   );
 }
