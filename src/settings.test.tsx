@@ -59,24 +59,27 @@ it('uses IP perspective and remembers menu choices across visits', async () => {
   const clock = createRoot(host);
   clock.render(<MemoryRouter initialEntries={['/?clock=1']}><App /></MemoryRouter>);
   const current = () => host.querySelector('[aria-live="polite"]')?.textContent;
-  const night = () => host.textContent?.match(/Night of [^.]*/)?.[0];
+
   await vi.waitFor(() => expect(current()).toContain('Auckland'));
-  const check = async (label: string, date: number) => {
+  const check = async (label: string, date: number, moon: 19 | 20) => {
     button(label).click();
     await vi.waitFor(() => {
       expect(current()?.toLowerCase()).toContain(label);
-      expect(night()).toContain(date + ' December 2026');
+      expect(host.querySelector('[aria-label^="Edit date,"]')?.textContent).toBe(date + ' December 2026');
+      expect(host.textContent).toContain('Moon ' + moon + ' of 30');
+      const name = moon === 19 ? 'Lāʻau Kū Lua' : 'Lāʻau Pau';
+      expect(host.querySelector('[aria-label^="Read about "]')?.getAttribute('aria-label')).toBe('Read about ' + name);
     });
   };
-  await check('11:59 pm', 28);
-  await check('12:00 am', 28);
-  await check('5:59 am', 28);
-  await check('6:00 am', 29);
+  await check('11:59 pm', 28, 19);
+  await check('12:00 am', 29, 19);
+  await check('5:59 am', 29, 19);
+  await check('6:00 am', 29, 20);
   button('Try Gregorian').click();
-  await check('11:59 pm', 28);
-  await check('12:00 am', 29);
-  await check('5:59 am', 29);
-  await check('6:00 am', 29);
+  await check('11:59 pm', 28, 19);
+  await check('12:00 am', 29, 20);
+  await check('5:59 am', 29, 20);
+  await check('6:00 am', 29, 20);
   clock.unmount();
   vi.useRealTimers();
   vi.unstubAllGlobals();

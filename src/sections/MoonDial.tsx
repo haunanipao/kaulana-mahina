@@ -57,11 +57,17 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
     });
   }, [preview, place, anchor, zone]);
   const now = moments?.[step] ?? realNow;
-  const liveKey = format(getCurrentNightDate(now, zone, tradition), "yyyy-MM-dd");
+  // The civil date always changes at midnight. Only the named moon follows
+  // the selected timekeeping tradition. Browsed dates remain explicit.
+  const liveKey = format(toZonedTime(now, zone), "yyyy-MM-dd");
+  const phaseKey = format(getCurrentNightDate(now, zone, tradition), "yyyy-MM-dd");
   const selectedDate = useMemo(() => browsedDate ?? parseCalendarDate(liveKey)!, [browsedDate, liveKey]);
   const formattedDate = format(selectedDate, 'yyyy-MM-dd');
   const times = useMoonObservations(selectedDate, place);
-  const calendarIndex = useMemo(() => getPinnedLunarIndex(selectedDate, zone), [selectedDate, zone]);
+  const calendarIndex = useMemo(
+    () => getPinnedLunarIndex(browsedDate ?? parseCalendarDate(phaseKey)!, zone),
+    [browsedDate, phaseKey, zone],
+  );
   const index = browsedDate
     ? parseSharedMoonIndex(searchParams.get("moon")) ?? calendarIndex
     : calendarIndex;
@@ -71,9 +77,12 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
     const refresh = () => setNow(new Date());
     refresh();
     const timer = window.setInterval(refresh, 15_000);
-    // Before 6 am the next Hawaiian boundary is still this morning.
-    const next = addDays(parseCalendarDate(liveKey)!, 1);
-    next.setHours(rolloverHour[tradition], 0, 0, 0);
+    // Wake at midnight for the header, then again at 6 am if the moon
+    // still belongs to the previous night.
+    const day = parseCalendarDate(liveKey)!;
+    const phasePending = phaseKey !== liveKey;
+    const next = phasePending ? day : addDays(day, 1);
+    next.setHours(phasePending ? rolloverHour[tradition] : 0, 0, 0, 0);
     const boundary = fromZonedTime(next, zone);
     const rollover = window.setTimeout(refresh, Math.max(0, +boundary - Date.now() + 1));
     document.addEventListener("visibilitychange", refresh);
@@ -82,7 +91,7 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, [preview, browsedDate, liveKey, tradition, zone]);
+  }, [preview, browsedDate, liveKey, phaseKey, tradition, zone]);
 
   const goToTonight = () => {
     setNow(new Date());

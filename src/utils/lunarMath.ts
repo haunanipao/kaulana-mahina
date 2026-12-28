@@ -12,7 +12,8 @@ const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
 // Using 12:00 PM as the anchor prevents "boundary hop" errors.
 const REFERENCE_DATE = new Date(2026, 3, 18, 12, 0, 0).getTime();
 
-// Calendar convention in the observing zone, independent of solar events.
+// Only for looking up the named moon. Never use this boundary to set
+// the civil date, observation times or the displayed calendar month.
 export const rolloverHour = { Hawaiian: 6, Gregorian: 0 } as const;
 export const getCurrentNightDate = (
   now: Date, zone?: string, tradition: keyof typeof rolloverHour = 'Hawaiian',
