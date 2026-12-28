@@ -24,7 +24,7 @@ import { usePreference } from "../hooks/usePreference";
 import { useMoonObservations, useObserver } from "../hooks/useMoonObservations";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { fromZonedTime, toZonedTime } from "date-fns-tz";
-import { crossings, liveMoonDate, places } from "../services/observations";
+import { crossings, liveMoonDate, placeLabel, places } from "../services/observations";
 import { addDays, format, isSameDay, subDays } from "date-fns";
 import { useSearchParams } from "react-router";
 
@@ -99,8 +99,10 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
   const [perspective, setPerspective] = usePreference(
     "localStorage", "kaulana.hemisphere", ["auto", "north", "south"] as const, "auto",
   );
-  const isSouthernHemisphere = perspective === "auto"
-    ? (place?.lat ?? 0) < 0 : perspective === "south";
+  const hemisphere = perspective === "auto"
+    ? (observer.automatic ? observer.automatic.lat < 0 : undefined)
+    : perspective === "south";
+  const isSouthernHemisphere = hemisphere ?? false;
 
   const setSelectedDate = (date: Date) => {
     const nextDate = format(date, "yyyy-MM-dd");
@@ -178,7 +180,7 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
       <aside aria-label="Preview clock" style={{position:"fixed",bottom:12,left:"50%",transform:"translateX(-50%)",
         zIndex:50,width:"min(96vw, 470px)",padding:12,background:"#211635",color:"white",
         border:"1px solid #a98ace",borderRadius:16,font:"14px/1.5 system-ui",textAlign:"center"}}>
-        <div aria-live="polite">{place?.name} · {format(toZonedTime(now, zone), timeFormat === "12" ? "MMM d, h:mm a" : "MMM d, HH:mm")} · {tradition}</div>
+        <div aria-live="polite">{place && placeLabel(place)} · {format(toZonedTime(now, zone), timeFormat === "12" ? "MMM d, h:mm a" : "MMM d, HH:mm")} · {tradition}</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(4, 1fr)",gap:4,margin:"8px 0"}}>
           {["Sunset −1m", "Sunset +1m", "11:59 pm", "12:01 am"].map((label,i) => (
             <button key={label} disabled={!moments[i]} aria-pressed={moments[i] === now}
@@ -201,7 +203,7 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
           paletteControls.onPalette("deep-night");
         } : undefined}
       mobile={isMobile}
-      south={isSouthernHemisphere}
+      south={hemisphere}
       onHemisphere={south => setPerspective(south ? "south" : "north")}
       tradition={tradition}
       onTradition={preview ? setTrial : setTradition}

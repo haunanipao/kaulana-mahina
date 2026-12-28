@@ -63,7 +63,7 @@ export function Navigation(controls: MenuProps) {
             aria-label="Menu"
             data-discover={discovery === "new"}
           >
-            <Matariki south={controls.south} />
+            <Matariki south={!!controls.south} />
           </Dialog.Trigger>
         </div>
       </header>
