@@ -35,7 +35,7 @@ export function MoonHeart({
 
             <div className="heart-caption flex flex-col mt-[20px] gap-[10px]">
               <span className="text-[var(--color-accent-soft)] text-xs sm:text-sm md:text-xs font-body font-bold uppercase tracking-[0.5em]">
-                Night {activeMoon.id} of 30
+                Moon {activeMoon.id} of 30
               </span>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-body font-bold text-[var(--color-accent-soft)] tracking-tight transition-colors leading-tight">
                 {activeMoon.name}

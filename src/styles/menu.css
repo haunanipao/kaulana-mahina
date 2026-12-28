@@ -78,6 +78,9 @@
     animation-duration: 12s;
     animation-iteration-count: infinite;
   }
+  .open-menu[data-discover="false"] path {
+    animation: minute-twinkle 60s infinite;
+  }
   .open-menu[data-discover="true"]:before {
     content: "";
     position: absolute;
@@ -110,6 +113,15 @@
   6% {
     opacity: 0.52;
     scale: 1;
+  }
+}
+/* Keep the same 1.8-second shimmer at the end of each minute. */
+@keyframes minute-twinkle {
+  0%, 97%, 100% { opacity: 1; filter: none; }
+  98.6% { opacity: 0.6; }
+  99.2% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px currentColor) brightness(1.9);
   }
 }
 @keyframes twinkle {
@@ -251,6 +263,27 @@
   text-transform: uppercase;
   letter-spacing: 0.17em;
   margin-bottom: 10px;
+}
+.menu-scroll .menu-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.menu-section-heading button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  font-size: 13px;
+}
+.menu-section-heading button:hover { text-decoration: underline; }
+.menu-scroll .menu-section-heading h2 {
+  font-size: 18px;
+  letter-spacing: normal;
+  text-transform: none;
+  margin-bottom: 0;
 }
 .menu-scroll h2 output {
   float: right;

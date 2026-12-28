@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { observe, places, validPlace, type Place } from '../services/observations';
 
 const key = 'kaulana.observer';
@@ -15,7 +15,22 @@ function initialPlace(): { place: Place | null; remembered: boolean } {
 
 export function useObserver() {
   const [{ place, remembered }, setPlace] = useState(initialPlace);
+  const manual = useRef(remembered);
+  useEffect(() => {
+    if (manual.current) return;
+    const controller = new AbortController();
+    fetch('/api/location', { signal: controller.signal, cache: 'no-store' })
+      .then(response => response.ok ? response.json() : null)
+      .then(location => {
+        if (!controller.signal.aborted && !manual.current && validPlace(location)) {
+          setPlace({ place: location, remembered: false });
+        }
+      })
+      .catch(() => { /* Offline or local preview: keep the regional reference. */ });
+    return () => controller.abort();
+  }, []);
   function choose(next: Place | null, remember: boolean) {
+    manual.current = true;
     let saved = false;
     try {
       if (next && remember) localStorage.setItem(key, JSON.stringify(next));

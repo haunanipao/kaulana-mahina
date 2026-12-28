@@ -9,7 +9,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { MOON_DATA } from "../data/moons";
-import { getCalendarMoonAppearance, getCurrentNightDate, getMajorMoonPhase, getMajorMoonPhasesForMonth, getMoonAppearance, getNearestDatesByIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
+import { getCalendarMoonAppearance, getMajorMoonPhase, getMajorMoonPhasesForMonth, getMoonAppearance, getNearestDatesByIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
 import { Background } from "../components/Background";
 import type { PaletteControls } from "../components/CalendarMenu";
 import { Navigation } from "../components/Navigation";
@@ -23,6 +23,8 @@ import { MoonHeart } from "../components/MoonHeart";
 import { usePreference } from "../hooks/usePreference";
 import { useMoonObservations, useObserver } from "../hooks/useMoonObservations";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { fromZonedTime, toZonedTime } from "date-fns-tz";
+import { crossings, liveMoonDate, places } from "../services/observations";
 import { addDays, format, isSameDay, subDays } from "date-fns";
 import { useSearchParams } from "react-router";
 
@@ -34,9 +36,32 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
     "localStorage", "kaulana.timeFormat", ["12", "24"] as const, "12",
   );
   const observer = useObserver();
-  const { place, zone } = observer;
-  const [now, setNow] = useState(() => new Date());
-  const liveKey = format(getCurrentNightDate(now, zone), 'yyyy-MM-dd');
+  const preview = import.meta.env.DEV && searchParams.has("clock");
+  const place = observer.place ?? (preview ? places.find(p => p.name === "Honolulu")! : null);
+  const zone = place?.zone ?? observer.zone;
+  const [realNow, setNow] = useState(() => new Date());
+  const [savedTradition, setTradition] = usePreference(
+    "localStorage", "kaulana.tradition", ["Hawaiian", "Gregorian"] as const, "Hawaiian",
+  );
+  const [trial, setTrial] = useState<"Hawaiian" | "Gregorian">("Hawaiian");
+  const tradition = preview ? trial : savedTradition;
+  const [step, setStep] = useState(0);
+  const anchor = format(toZonedTime(realNow, zone), "yyyy-MM-dd");
+  const moments = useMemo(() => {
+    if (!preview || !place) return null;
+    const day = parseCalendarDate(anchor)!;
+    const dusk = crossings(day, place).sunset;
+    const midnight = addDays(day, 1);
+    midnight.setHours(0, 0, 0, 0);
+    const start = fromZonedTime(midnight, zone);
+    return [dusk && new Date(+dusk - 60000), dusk && new Date(+dusk + 60000),
+      new Date(+start - 60000), new Date(+start + 60000)];
+  }, [preview, place, anchor, zone]);
+  const now = moments?.[step] ?? moments?.[2] ?? realNow;
+  const today = format(toZonedTime(now, zone), "yyyy-MM-dd");
+  const sunset = useMemo(() => place && tradition === "Hawaiian"
+    ? crossings(parseCalendarDate(today)!, place).sunset : null, [today, place, tradition]);
+  const liveKey = format(liveMoonDate(now, zone, tradition, sunset), "yyyy-MM-dd");
   const selectedDate = useMemo(() => browsedDate ?? parseCalendarDate(liveKey)!, [browsedDate, liveKey]);
   const formattedDate = format(selectedDate, 'yyyy-MM-dd');
   const times = useMoonObservations(selectedDate, place);
@@ -46,12 +71,21 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
     : calendarIndex;
 
   useEffect(() => {
-    if (browsedDate) return;
+    if (preview || browsedDate) return;
     const refresh = () => setNow(new Date());
     refresh();
     const timer = window.setInterval(refresh, 15_000);
-    return () => window.clearInterval(timer);
-  }, [browsedDate]);
+    const tomorrow = addDays(parseCalendarDate(today)!, 1);
+    tomorrow.setHours(tradition === "Hawaiian" && !sunset ? 6 : 0, 0, 0, 0);
+    const boundary = sunset && +sunset > Date.now() ? sunset : fromZonedTime(tomorrow, zone);
+    const rollover = window.setTimeout(refresh, Math.max(0, +boundary - Date.now() + 1));
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearTimeout(rollover);
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [preview, browsedDate, today, sunset, tradition, zone]);
 
   const goToTonight = () => {
     setNow(new Date());
@@ -62,9 +96,11 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
     setSearchParams(params);
   };
   
-  // Manual orientation lasts until the observer changes place.
-  const [hemisphereOverride, setHemisphere] = useState<boolean>();
-  const isSouthernHemisphere = hemisphereOverride ?? ((place?.lat ?? 0) < 0);
+  const [perspective, setPerspective] = usePreference(
+    "localStorage", "kaulana.hemisphere", ["auto", "north", "south"] as const, "auto",
+  );
+  const isSouthernHemisphere = perspective === "auto"
+    ? (place?.lat ?? 0) < 0 : perspective === "south";
 
   const setSelectedDate = (date: Date) => {
     const nextDate = format(date, "yyyy-MM-dd");
@@ -138,11 +174,37 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
 
   return (
     <>
+    {preview && moments && (
+      <aside aria-label="Preview clock" style={{position:"fixed",bottom:12,left:"50%",transform:"translateX(-50%)",
+        zIndex:50,width:"min(96vw, 470px)",padding:12,background:"#211635",color:"white",
+        border:"1px solid #a98ace",borderRadius:16,font:"14px/1.5 system-ui",textAlign:"center"}}>
+        <div aria-live="polite">{place?.name} · {format(toZonedTime(now, zone), timeFormat === "12" ? "MMM d, h:mm a" : "MMM d, HH:mm")} · {tradition}</div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(4, 1fr)",gap:4,margin:"8px 0"}}>
+          {["Sunset −1m", "Sunset +1m", "11:59 pm", "12:01 am"].map((label,i) => (
+            <button key={label} disabled={!moments[i]} aria-pressed={moments[i] === now}
+              style={{padding:"8px 0",borderRadius:8,background:moments[i] === now ? "#7849aa" : "#392952",opacity:moments[i]?1:0.4}}
+              onClick={() => { setStep(i); setSearchParams({clock:"1"}, {replace:true}); }}>{label}</button>
+          ))}
+        </div>
+        <button style={{textDecoration:"underline"}} onClick={() => setTrial(trial === "Hawaiian" ? "Gregorian" : "Hawaiian")}>
+          Try {trial === "Hawaiian" ? "Gregorian" : "Hawaiian"}
+        </button> · <a href="/" style={{textDecoration:"underline"}}>Return to live calendar</a>
+      </aside>
+    )}
     <Navigation
       {...paletteControls}
+      onReset={tradition !== "Hawaiian" || perspective !== "auto" || timeFormat !== "12" ||
+        paletteControls.palette !== "deep-night" ? () => {
+          (preview ? setTrial : setTradition)("Hawaiian");
+          setPerspective("auto");
+          setTimeFormat("12");
+          paletteControls.onPalette("deep-night");
+        } : undefined}
       mobile={isMobile}
       south={isSouthernHemisphere}
-      onHemisphere={setHemisphere}
+      onHemisphere={south => setPerspective(south ? "south" : "north")}
+      tradition={tradition}
+      onTradition={preview ? setTrial : setTradition}
       timeFormat={timeFormat}
       onTimeFormat={setTimeFormat}
     />
@@ -249,7 +311,6 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
               timeFormat={timeFormat}
               onChoose={(next, remember) => {
                 observer.choose(next, remember);
-                setHemisphere(undefined);
                 if (searchParams.has('moon')) {
                   const params = new URLSearchParams(searchParams);
                   params.delete('moon');
