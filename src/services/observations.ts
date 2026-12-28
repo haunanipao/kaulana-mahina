@@ -69,8 +69,23 @@ export const places = placeGroups.flatMap(group => group.options);
 
 // Resolve by preset name so older saved locations also show the country.
 export function placeLabel(place: Place) {
-  const preset = places.find(p => p.name === place.name);
-  return preset && preset.name !== preset.country ? preset.name + ', ' + preset.country : place.name;
+  // A time zone alone cannot distinguish Auckland from Wellington.
+  // Use a nearby reference for unnamed IP results only, keeping the IP coordinates.
+  let preset = places.find(p => p.name === place.name && p.zone === place.zone);
+  if (place.name === 'Approximate location') {
+    let nearestKm = 25;
+    for (const city of places) {
+      if (city.zone !== place.zone) continue;
+      const east = (city.lon - place.lon) * Math.cos(place.lat * Math.PI / 180);
+      const km = 111.2 * Math.hypot(city.lat - place.lat, east);
+      if (km < nearestKm) {
+        nearestKm = km;
+        preset = city;
+      }
+    }
+  }
+  if (!preset) return place.name;
+  return preset.name === preset.country ? preset.name : preset.name + ', ' + preset.country;
 }
 
 export function validPlace(place: Place | null): place is Place {

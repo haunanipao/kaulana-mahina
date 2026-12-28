@@ -3,8 +3,13 @@ export function GET(request) {
   const lat = read('latitude');
   const lon = read('longitude');
   const zone = read('timezone');
+  let name = 'Approximate location';
+  try {
+    const city = decodeURIComponent((read('city') || '').replace(/\+/g, ' ')).trim();
+    if (city && city.length <= 40) name = city;
+  } catch { /* Keep valid coordinates even when the city header is malformed. */ }
   const location = lat && lon && zone
-    ? { name: 'Approximate location', lat: Number(lat), lon: Number(lon), zone }
+    ? { name, lat: Number(lat), lon: Number(lon), zone }
     : null;
   return Response.json(location, { headers: { 'Cache-Control': 'private, no-store' } });
 }

@@ -5,12 +5,14 @@ import { MemoryRouter } from 'react-router';
 import App from './App';
 
 it('uses IP perspective and remembers menu choices across visits', async () => {
+  vi.useFakeTimers({toFake:['Date']});
+  vi.setSystemTime(new Date('2026-12-28T10:47:00Z'));
   const host = document.createElement('div');
   document.body.append(host);
   vi.stubGlobal('matchMedia', () => ({matches:false, addEventListener(){}, removeEventListener(){}}));
   vi.stubGlobal('IntersectionObserver', class { observe(){} disconnect(){} unobserve(){} });
   vi.stubGlobal('ResizeObserver', class { observe(){} disconnect(){} unobserve(){} });
-  vi.stubGlobal('fetch', async () => Response.json({name:'Auckland',lat:-36.8,lon:174.7,zone:'Pacific/Auckland'}));
+  vi.stubGlobal('fetch', async () => Response.json({name:'Approximate location',lat:-36.8,lon:174.7,zone:'Pacific/Auckland'}));
   const button = (label:string) => Array.from(document.querySelectorAll('button')).find(b => b.textContent?.trim() === label)!;
   const open = async () => {
     const root = createRoot(host);
@@ -23,6 +25,8 @@ it('uses IP perspective and remembers menu choices across visits', async () => {
   const root = await open();
   const selected = (label:string) => expect(button(label).getAttribute('aria-pressed')).toBe('true');
   await vi.waitFor(() => selected('South'));
+  expect(host.textContent).toContain('28 December 2026');
+  expect(host.textContent).toContain('Auckland, Aotearoa/NZ');
   selected('Hawaiian');
   selected('12-hour');
   expect(button('Reset')).toBeUndefined();
@@ -32,7 +36,7 @@ it('uses IP perspective and remembers menu choices across visits', async () => {
   button('24-hour').click();
   await vi.waitFor(() => selected('Gregorian'));
   root.unmount();
-  const savedPlace = JSON.stringify({name:'Auckland',lat:-36.8,lon:174.7,zone:'Pacific/Auckland'});
+  const savedPlace = JSON.stringify({name:'Honolulu',lat:21.31,lon:-157.86,zone:'Pacific/Honolulu'});
   localStorage.setItem('kaulana.observer', savedPlace);
   const again = await open();
   selected('Gregorian');
@@ -48,6 +52,7 @@ it('uses IP perspective and remembers menu choices across visits', async () => {
   expect(localStorage.getItem('kaulana.hemisphere')).toBe('auto');
   expect(localStorage.getItem('kaulana.observer')).toBe(savedPlace);
   again.unmount();
+  localStorage.removeItem("kaulana.observer");
   const clock = createRoot(host);
   clock.render(<MemoryRouter initialEntries={['/?clock=1']}><App /></MemoryRouter>);
   const current = () => host.querySelector('[aria-live="polite"]')?.textContent;
@@ -66,5 +71,6 @@ it('uses IP perspective and remembers menu choices across visits', async () => {
   button('11:59 pm').click();
   await vi.waitFor(() => expect(night()).toBe(evening));
   clock.unmount();
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });

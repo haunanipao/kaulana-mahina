@@ -336,6 +336,9 @@
   border-radius: 24px;
   z-index: -1;
 }
+.hemi-toggle:not(:has([aria-pressed="true"])):before {
+  display: none;
+}
 .hemi-toggle:has(button + button[aria-pressed="true"]):before {
   transform: translateX(100%);
 }

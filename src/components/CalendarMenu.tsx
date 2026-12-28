@@ -16,7 +16,7 @@ export type MenuProps = PaletteControls & {
   onReset?: () => void;
   tradition: "Hawaiian" | "Gregorian";
   onTradition: (value: "Hawaiian" | "Gregorian") => void;
-  south: boolean;
+  south: boolean | undefined;
   mobile: boolean;
   timeFormat: TimeFormat;
   onTimeFormat: (value: TimeFormat) => void;
@@ -85,7 +85,7 @@ export function CalendarMenu({
     <>
       <StarField />
       <header>
-        <Matariki south={south} />
+        <Matariki south={!!south} />
         <Dialog.Title>Menu</Dialog.Title>
         <button
           id="guide-toggle"
