@@ -28,6 +28,7 @@ it('uses IP perspective and remembers menu choices across visits', async () => {
   expect(host.textContent).toContain('28 December 2026');
   expect(host.textContent).toContain('Auckland, Aotearoa/NZ');
   selected('Hawaiian');
+  expect(document.querySelector('.menu-islands')?.getAttribute('data-tradition')).toBe('Hawaiian');
   selected('12-hour');
   expect(button('Reset')).toBeUndefined();
   document.querySelector<HTMLButtonElement>('button[data-sky="blue-hour"]')!.click();
@@ -40,12 +41,14 @@ it('uses IP perspective and remembers menu choices across visits', async () => {
   localStorage.setItem('kaulana.observer', savedPlace);
   const again = await open();
   selected('Gregorian');
+  expect(document.querySelector('.menu-islands')?.getAttribute('data-tradition')).toBe('Gregorian');
   selected('North');
   selected('24-hour');
   expect(localStorage.getItem('kaulana.sky')).toBe('blue-hour');
   button('Reset').click();
   await vi.waitFor(() => expect(button('Reset')).toBeUndefined());
   selected('Hawaiian');
+  expect(document.querySelector('.menu-islands')?.getAttribute('data-tradition')).toBe('Hawaiian');
   selected('South');
   selected('12-hour');
   expect(localStorage.getItem('kaulana.sky')).toBe('deep-night');

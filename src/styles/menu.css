@@ -253,7 +253,8 @@
   overflow: auto;
   scrollbar-width: thin;
   scrollbar-color: #90668066 transparent;
-  padding: 0 clamp(16px, 6cqw, 28px) calc(24px + env(safe-area-inset-bottom));
+  --menu-gutter: clamp(16px, 6cqw, 28px);
+  padding: 0 var(--menu-gutter) calc(24px + env(safe-area-inset-bottom));
   overscroll-behavior: contain;
 }
 .menu-scroll :is(h2, small) {
@@ -425,4 +426,34 @@
 .menu-scroll a:hover,
 .menu-scroll [aria-current] {
   color: var(--pink);
+}
+
+.menu-islands {
+  position: relative;
+  aspect-ratio: 624 / 827;
+  margin: 12px calc(-1 * var(--menu-gutter)) 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(transparent, black 10% 92%, transparent),
+    linear-gradient(to right, transparent, black 6% 94%, transparent);
+  mask-composite: intersect;
+}
+.menu-islands::before,
+.menu-islands::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat url("../assets/islands-sunset.jpg");
+}
+.menu-islands::after {
+  background-image: url("../assets/islands-midnight.jpg");
+  opacity: 0;
+}
+.menu-islands[data-tradition="Gregorian"]::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-islands::after {
+    transition: opacity 700ms ease-in-out;
+  }
 }

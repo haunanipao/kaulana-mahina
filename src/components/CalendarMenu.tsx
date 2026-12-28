@@ -202,6 +202,7 @@ export function CalendarMenu({
             </a>
           ))}
         </nav>
+        <div className="menu-islands" aria-hidden="true" data-tradition={controls.tradition} />
       </div>
     </>
   );
