@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { format } from 'date-fns';
 import { formatInTimeZone } from 'date-fns-tz';
-import { crossings, observe, places, validPlace } from './observations';
-import { getCurrentNightDate, getMajorMoonPhasesForMonth, getPinnedLunarIndex } from '../utils/lunarMath';
+import { liveMoonDate, crossings, observe, places, validPlace } from './observations';
+import { getMajorMoonPhasesForMonth, getPinnedLunarIndex } from '../utils/lunarMath';
 
 const honolulu = places.find(p => p.name === 'Honolulu')!;
 const auckland = places.find(p => p.name === 'Auckland')!;
@@ -49,11 +49,11 @@ describe('observing place', () => {
     }
   });
 
-  it('applies the 6 am boundary at the observing place', () => {
+  it('uses the legacy boundary without sunset data', () => {
     const now = new Date('2027-01-22T16:59:00Z');
-    expect(getCurrentNightDate(now, auckland.zone).getDate()).toBe(22);
-    expect(getCurrentNightDate(new Date(+now + 60000), auckland.zone).getDate()).toBe(23);
-    expect(getCurrentNightDate(new Date(+now + 60000), honolulu.zone).getDate()).toBe(22);
+    expect(liveMoonDate(now, auckland.zone, 'Hawaiian', null).getDate()).toBe(22);
+    expect(liveMoonDate(new Date(+now + 60000), auckland.zone, 'Hawaiian', null).getDate()).toBe(23);
+    expect(liveMoonDate(new Date(+now + 60000), honolulu.zone, 'Hawaiian', null).getDate()).toBe(22);
   });
 
   it('rejects bad coordinates and unknown zones', () => {
@@ -122,5 +122,27 @@ describe('days without a rise or set', () => {
     expect(observe(new Date(2027, 0, 14), honolulu)).toMatchObject({
       moon: null, moonset: null, nextSet: { day: '15 Jan 2027' }, sun: null,
     });
+  });
+});
+
+describe('moon timekeeping', () => {
+  for (const place of [honolulu, auckland]) {
+    it('changes at successive local sunsets in ' + place.name, () => {
+      const first = crossings(new Date(2026, 11, 31, 12), place).sunset!;
+      const next = crossings(new Date(2027, 0, 1, 12), place).sunset!;
+      const night = (time: Date, dusk: Date) =>
+        format(liveMoonDate(time, place.zone, 'Hawaiian', dusk), 'yyyy-MM-dd');
+      expect(night(new Date(+first - 1), first)).toBe('2026-12-30');
+      expect(night(first, first)).toBe('2026-12-31');
+      expect(night(new Date(+next - 1), next)).toBe('2026-12-31');
+      expect(night(next, next)).toBe('2027-01-01');
+    });
+  }
+  it('changes only Gregorian at Honolulu midnight on New Year’s Day', () => {
+    const midnight = new Date('2027-01-01T10:00:00Z');
+    const sunset = crossings(new Date(2027, 0, 1, 12), honolulu).sunset!;
+    expect(liveMoonDate(new Date(+midnight - 1), honolulu.zone, 'Gregorian', null)).toEqual(new Date(2026, 11, 31, 12));
+    expect(liveMoonDate(midnight, honolulu.zone, 'Gregorian', null)).toEqual(new Date(2027, 0, 1, 12));
+    expect(liveMoonDate(midnight, honolulu.zone, 'Hawaiian', sunset)).toEqual(new Date(2026, 11, 31, 12));
   });
 });

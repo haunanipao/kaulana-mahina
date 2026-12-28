@@ -2,7 +2,7 @@ import type { TimeFormat } from "../utils/timeUtils";
 import { usePreference } from "../hooks/usePreference";
 import { useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, Info, Moon, X } from "lucide-react";
+import { ArrowRight, Info, Moon, RotateCcw, X } from "lucide-react";
 import { StarField } from "./Background";
 import { Matariki } from "./Matariki";
 import { palettes, paletteIds, type Palette } from "../data/palettes";
@@ -13,6 +13,9 @@ export type PaletteControls = {
   onPalette: (value: Palette) => void;
 };
 export type MenuProps = PaletteControls & {
+  onReset?: () => void;
+  tradition: "Hawaiian" | "Gregorian";
+  onTradition: (value: "Hawaiian" | "Gregorian") => void;
   south: boolean;
   mobile: boolean;
   timeFormat: TimeFormat;
@@ -102,7 +105,27 @@ export function CalendarMenu({
         {help && (
           <GettingStarted mobile={mobile} dismiss={() => showHelp(false)} />
         )}
-        <h2 id="hemi-title">Hemisphere</h2>
+        <div className="menu-section-heading">
+          <h2 tabIndex={-1} id="settings-title">Moon Calendar Settings</h2>
+          {controls.onReset && (
+            <button type="button" aria-label="Reset moon calendar settings" onClick={() => {
+              document.getElementById("settings-title")?.focus({ preventScroll: true });
+              controls.onReset?.();
+            }}>
+              <RotateCcw size={14} aria-hidden /> Reset
+            </button>
+          )}
+        </div>
+        <h2 id="tradition-title">Moon Timekeeping Tradition</h2>
+        <div className="hemi-toggle" role="group" aria-labelledby="tradition-title">
+          {(["Hawaiian", "Gregorian"] as const).map(mode => (
+            <button key={mode} type="button" aria-pressed={controls.tradition === mode}
+              onClick={() => controls.onTradition(mode)}>
+              {mode}
+            </button>
+          ))}
+        </div>
+        <h2 id="hemi-title">Hemisphere Perspective</h2>
         <div className="hemi-toggle" role="group" aria-labelledby="hemi-title">
           {["North", "South"].map((name, i) => (
             <button
@@ -113,13 +136,13 @@ export function CalendarMenu({
               <Moon
                 aria-hidden
                 size={17}
-                style={{ transform: i ? "rotate(-90deg)" : "rotate(90deg)" }}
+                style={{ transform: i ? "rotate(-90deg)" : "scaleX(-1) rotate(-90deg)" }}
               />
               {name}
             </button>
           ))}
         </div>
-        <h2 id="time-format-title">Time format</h2>
+        <h2 id="time-format-title">Time Format</h2>
         <div className="hemi-toggle" role="group" aria-labelledby="time-format-title">
           {(["12", "24"] as const).map(mode => (
             <button
@@ -133,7 +156,7 @@ export function CalendarMenu({
           ))}
         </div>
         <h2 id="palette-title">
-          Appearance <output>{palettes[palette]}</output>
+          Appearance Preference <output>{palettes[palette]}</output>
         </h2>
         <div
           className="sky-options"
@@ -156,7 +179,7 @@ export function CalendarMenu({
         <div className="menu-rule" aria-hidden>
           ✦
         </div>
-        <h2>Explore</h2>
+        <div className="menu-section-heading"><h2>Explore</h2></div>
         <nav aria-label="Explore">
           {sections.map(([id, label]) => (
             <a
