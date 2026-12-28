@@ -1,6 +1,6 @@
 import { Body, Observer, SearchRiseSet } from 'astronomy-engine';
 import { addDays, startOfDay } from 'date-fns';
-import { fromZonedTime, toZonedTime } from 'date-fns-tz';
+import { fromZonedTime } from 'date-fns-tz';
 
 export interface Place {
   name: string;
@@ -124,15 +124,6 @@ function horizon(date: Date, place: Place) {
 export function crossings(date: Date, place: Place) {
   const { today, rise, set, dusk } = horizon(date, place);
   return { moonrise: today(rise), moonset: today(set), sunset: today(dusk) };
-}
-
-// A Hawaiian night carries the date of its opening sunset.
-// With no sunset (including polar days), retain the legacy 6 am boundary.
-export function liveMoonDate(now: Date, zone: string, tradition: "Hawaiian" | "Gregorian", sunset: Date | null) {
-  const wall = toZonedTime(now, zone);
-  const previous = tradition === "Hawaiian" && (sunset ? now < sunset : wall.getHours() < 6);
-  wall.setHours(12, 0, 0, 0);
-  return previous ? addDays(wall, -1) : wall;
 }
 
 export function observe(date: Date, place: Place) {

@@ -9,7 +9,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { MOON_DATA } from "../data/moons";
-import { getCalendarMoonAppearance, getMajorMoonPhase, getMajorMoonPhasesForMonth, getMoonAppearance, getNearestDatesByIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
+import { getCurrentNightDate, rolloverHour, getCalendarMoonAppearance, getMajorMoonPhase, getMajorMoonPhasesForMonth, getMoonAppearance, getNearestDatesByIndex, getPinnedLunarIndex, parseCalendarDate, parseSharedMoonIndex } from "../utils/lunarMath";
 import { Background } from "../components/Background";
 import type { PaletteControls } from "../components/CalendarMenu";
 import { Navigation } from "../components/Navigation";
@@ -24,7 +24,7 @@ import { usePreference } from "../hooks/usePreference";
 import { useMoonObservations, useObserver } from "../hooks/useMoonObservations";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { fromZonedTime, toZonedTime } from "date-fns-tz";
-import { crossings, liveMoonDate, placeLabel, places } from "../services/observations";
+import { placeLabel, places } from "../services/observations";
 import { addDays, format, isSameDay, subDays } from "date-fns";
 import { useSearchParams } from "react-router";
 
@@ -50,18 +50,14 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
   const moments = useMemo(() => {
     if (!preview || !place) return null;
     const day = parseCalendarDate(anchor)!;
-    const dusk = crossings(day, place).sunset;
-    const midnight = addDays(day, 1);
-    midnight.setHours(0, 0, 0, 0);
-    const start = fromZonedTime(midnight, zone);
-    return [dusk && new Date(+dusk - 60000), dusk && new Date(+dusk + 60000),
-      new Date(+start - 60000), new Date(+start + 60000)];
+    return [rolloverHour.Gregorian, rolloverHour.Hawaiian].flatMap(hour => {
+      day.setHours(hour, 0, 0, 0);
+      const boundary = fromZonedTime(day, zone);
+      return [new Date(+boundary - 60000), boundary];
+    });
   }, [preview, place, anchor, zone]);
-  const now = moments?.[step] ?? moments?.[2] ?? realNow;
-  const today = format(toZonedTime(now, zone), "yyyy-MM-dd");
-  const sunset = useMemo(() => place && tradition === "Hawaiian"
-    ? crossings(parseCalendarDate(today)!, place).sunset : null, [today, place, tradition]);
-  const liveKey = format(liveMoonDate(now, zone, tradition, sunset), "yyyy-MM-dd");
+  const now = moments?.[step] ?? realNow;
+  const liveKey = format(getCurrentNightDate(now, zone, tradition), "yyyy-MM-dd");
   const selectedDate = useMemo(() => browsedDate ?? parseCalendarDate(liveKey)!, [browsedDate, liveKey]);
   const formattedDate = format(selectedDate, 'yyyy-MM-dd');
   const times = useMoonObservations(selectedDate, place);
@@ -75,9 +71,10 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
     const refresh = () => setNow(new Date());
     refresh();
     const timer = window.setInterval(refresh, 15_000);
-    const tomorrow = addDays(parseCalendarDate(today)!, 1);
-    tomorrow.setHours(tradition === "Hawaiian" && !sunset ? 6 : 0, 0, 0, 0);
-    const boundary = sunset && +sunset > Date.now() ? sunset : fromZonedTime(tomorrow, zone);
+    // Before 6 am the next Hawaiian boundary is still this morning.
+    const next = addDays(parseCalendarDate(liveKey)!, 1);
+    next.setHours(rolloverHour[tradition], 0, 0, 0);
+    const boundary = fromZonedTime(next, zone);
     const rollover = window.setTimeout(refresh, Math.max(0, +boundary - Date.now() + 1));
     document.addEventListener("visibilitychange", refresh);
     return () => {
@@ -85,7 +82,7 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, [preview, browsedDate, today, sunset, tradition, zone]);
+  }, [preview, browsedDate, liveKey, tradition, zone]);
 
   const goToTonight = () => {
     setNow(new Date());
@@ -182,9 +179,9 @@ export const MoonDial = ({floating, ...paletteControls}: {floating: boolean} & P
         border:"1px solid #a98ace",borderRadius:16,font:"14px/1.5 system-ui",textAlign:"center"}}>
         <div aria-live="polite">{place && placeLabel(place)} · {format(toZonedTime(now, zone), timeFormat === "12" ? "MMM d, h:mm a" : "MMM d, HH:mm")} · {tradition}</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(4, 1fr)",gap:4,margin:"8px 0"}}>
-          {["Sunset −1m", "Sunset +1m", "11:59 pm", "12:01 am"].map((label,i) => (
-            <button key={label} disabled={!moments[i]} aria-pressed={moments[i] === now}
-              style={{padding:"8px 0",borderRadius:8,background:moments[i] === now ? "#7849aa" : "#392952",opacity:moments[i]?1:0.4}}
+          {(timeFormat === "12" ? ["11:59 pm", "12:00 am", "5:59 am", "6:00 am"] : ["23:59", "00:00", "05:59", "06:00"]).map((label,i) => (
+            <button key={label} aria-pressed={moments[i] === now}
+              style={{padding:"8px 0",borderRadius:8,background:moments[i] === now ? "#7849aa" : "#392952"}}
               onClick={() => { setStep(i); setSearchParams({clock:"1"}, {replace:true}); }}>{label}</button>
           ))}
         </div>

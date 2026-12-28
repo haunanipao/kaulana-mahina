@@ -6,7 +6,7 @@ import App from './App';
 
 it('uses IP perspective and remembers menu choices across visits', async () => {
   vi.useFakeTimers({toFake:['Date']});
-  vi.setSystemTime(new Date('2026-12-28T10:47:00Z'));
+  vi.setSystemTime(new Date('2026-12-28T21:16:00Z'));
   const host = document.createElement('div');
   document.body.append(host);
   vi.stubGlobal('matchMedia', () => ({matches:false, addEventListener(){}, removeEventListener(){}}));
@@ -25,7 +25,7 @@ it('uses IP perspective and remembers menu choices across visits', async () => {
   const root = await open();
   const selected = (label:string) => expect(button(label).getAttribute('aria-pressed')).toBe('true');
   await vi.waitFor(() => selected('South'));
-  expect(host.textContent).toContain('28 December 2026');
+  expect(host.textContent).toContain('29 December 2026');
   expect(host.textContent).toContain('Auckland, Aotearoa/NZ');
   selected('Hawaiian');
   expect(document.querySelector('.menu-islands')?.getAttribute('data-tradition')).toBe('Hawaiian');
@@ -61,18 +61,22 @@ it('uses IP perspective and remembers menu choices across visits', async () => {
   const current = () => host.querySelector('[aria-live="polite"]')?.textContent;
   const night = () => host.textContent?.match(/Night of [^.]*/)?.[0];
   await vi.waitFor(() => expect(current()).toContain('Auckland'));
-  const before = night();
-  expect(before).toBeTruthy();
-  button('Sunset +1m').click();
-  await vi.waitFor(() => expect(night()).not.toBe(before));
-  const evening = night();
-  button('12:01 am').click();
-  await vi.waitFor(() => expect(current()).toContain('12:01 AM'));
-  expect(night()).toBe(evening);
+  const check = async (label: string, date: number) => {
+    button(label).click();
+    await vi.waitFor(() => {
+      expect(current()?.toLowerCase()).toContain(label);
+      expect(night()).toContain(date + ' December 2026');
+    });
+  };
+  await check('11:59 pm', 28);
+  await check('12:00 am', 28);
+  await check('5:59 am', 28);
+  await check('6:00 am', 29);
   button('Try Gregorian').click();
-  await vi.waitFor(() => expect(night()).not.toBe(evening));
-  button('11:59 pm').click();
-  await vi.waitFor(() => expect(night()).toBe(evening));
+  await check('11:59 pm', 28);
+  await check('12:00 am', 29);
+  await check('5:59 am', 29);
+  await check('6:00 am', 29);
   clock.unmount();
   vi.useRealTimers();
   vi.unstubAllGlobals();

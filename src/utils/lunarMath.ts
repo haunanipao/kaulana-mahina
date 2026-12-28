@@ -12,10 +12,13 @@ const CYCLE = 29.530588 * 24 * 60 * 60 * 1000;
 // Using 12:00 PM as the anchor prevents "boundary hop" errors.
 const REFERENCE_DATE = new Date(2026, 3, 18, 12, 0, 0).getTime();
 
-/** Keep the previous night's date until 6 a.m. in the observing time zone. */
-export const getCurrentNightDate = (now: Date, zone?: string): Date => {
+// Calendar convention in the observing zone, independent of solar events.
+export const rolloverHour = { Hawaiian: 6, Gregorian: 0 } as const;
+export const getCurrentNightDate = (
+  now: Date, zone?: string, tradition: keyof typeof rolloverHour = 'Hawaiian',
+): Date => {
   const wall = local(now, zone);
-  const date = addDays(wall, wall.getHours() < 6 ? -1 : 0);
+  const date = addDays(wall, wall.getHours() < rolloverHour[tradition] ? -1 : 0);
   date.setHours(12, 0, 0, 0);
   return date;
 };
